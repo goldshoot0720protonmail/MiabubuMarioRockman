@@ -18,12 +18,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Resources/arcade-shell.js" />
+    <!-- 外殼腳本與網頁共用同一份（放在專案根目錄），以固定資源名內嵌給原生端注入。 -->
+    <EmbeddedResource Include="../arcade-shell.js">
+      <LogicalName>MiabubuArcade.Resources.arcade-shell.js</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
   <!-- 遊戲本體原封不動複製到輸出目錄的 Game/ 底下，外殼以 file:// 載入。 -->
   <ItemGroup>
-    <Content Include="../*.html;../*.css;../*.js;../assets/**/*.png;../assets/**/*.js;../rockman/*.html;../rockman/*.css;../rockman/*.js;../rockman/assets/**/*.png;../rockman/assets/**/*.js;../rockman/level-data/*.js;../rockman/level-data/*.png">
+    <Content Include="../*.html;../*.css;../*.js;../manifest.webmanifest;../assets/**/*.png;../assets/**/*.js;../rockman/*.html;../rockman/*.css;../rockman/*.js;../rockman/assets/**/*.png;../rockman/assets/**/*.js;../rockman/level-data/*.js;../rockman/level-data/*.png">
       <Link>Game/$([System.String]::Copy('%(Identity)').Substring(3))</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

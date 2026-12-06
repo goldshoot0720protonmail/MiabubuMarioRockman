@@ -1,14 +1,27 @@
-// MiabubuArcade 外殼腳本 —— 由 Avalonia 外殼注入每一個遊戲頁面。
-// 任務：
-//   1. 把頁面的全螢幕請求轉給原生視窗（WKWebView 沒有 requestFullscreen）。
-//   2. 鍵盤重新綁定：改寫 KeyboardEvent 的 code / key 存取子，遊戲邏輯不必修改。
-//   3. 手把：輪詢 Gamepad API，合成鍵盤事件餵給遊戲。
-//   4. 與原生端雙向訊息（invokeCSharpAction / InvokeScript）。
+// Miabubu 外殼腳本 —— 網頁與 Avalonia 桌面外殼共用同一份。
+//   * 瀏覽器（http/https）：手把支援、P 鍵暫停、遊戲頁的全螢幕與快捷鍵維持原生行為。
+//   * 桌面外殼（file://，由 Avalonia 注入）：額外把全螢幕與快捷鍵轉給原生視窗。
+// 頁面若沒有 invokeCSharpAction（瀏覽器），所有送給原生端的訊息都會被忽略。
 (() => {
   try {
-    if (window.__arcadeShell) return;
-    const shell = (window.__arcadeShell = { version: 1 });
+    const bridge = typeof invokeCSharpAction === 'function';
+    const existing = window.__arcadeShell;
+    if (existing) {
+      // 頁面自己載入的那一份若已經是原生模式（或仍在純瀏覽器環境），就不重來。
+      // 若原生橋接是後來才出現的（桌面外殼注入），就讓舊實例失效並重新初始化成原生模式。
+      if (existing.hosted || !bridge) return;
+      try {
+        existing.setGamepad(false, { silent: true });
+        existing.setRemap(null);
+      } catch (e) { /* 舊實例收尾失敗不影響新的 */ }
+    }
+
+    const hosted = bridge;
+    const shell = (window.__arcadeShell = { version: 2, hosted });
+    // 重新初始化後，舊實例的所有進入點都必須失效，否則會出現兩套手把輪詢同時送鍵。
+    const active = () => window.__arcadeShell === shell;
     const send = (payload) => {
+      if (!hosted) return;
       try { invokeCSharpAction(JSON.stringify(payload)); } catch (e) { /* 原生端不在就忽略 */ }
     };
     const game = /\/rockman\//i.test(location.pathname) ? 'rockman' : 'mario';
@@ -19,39 +32,44 @@
     const $ = (id) => document.getElementById(id);
     const shown = (el) => !!el && !el.hidden;
 
-    // ───────── 1. 原生全螢幕橋接 ─────────
+    // ───────── 1. 全螢幕橋接（只有桌面外殼需要） ─────────
+    // 瀏覽器本來就有 requestFullscreen，覆寫它會把網頁版全螢幕弄壞，所以只在原生外殼裡安裝。
     let fsElement = null;
     const fireFullscreenChange = () => document.dispatchEvent(new Event('fullscreenchange'));
     const defineGetter = (target, name, getter) => {
       try { Object.defineProperty(target, name, { configurable: true, get: getter }); } catch (e) { /* 已經有不可設定的屬性就算了 */ }
     };
-    defineGetter(document, 'fullscreenElement', () => fsElement);
-    defineGetter(document, 'fullscreenEnabled', () => true);
+    if (hosted) {
+      defineGetter(document, 'fullscreenElement', () => fsElement);
+      defineGetter(document, 'fullscreenEnabled', () => true);
 
-    Element.prototype.requestFullscreen = function () {
-      fsElement = this;
-      shell.state.fullscreen = true;
-      send({ type: 'fullscreen', on: true });
-      fireFullscreenChange();
-      return Promise.resolve();
-    };
-    Element.prototype.webkitRequestFullscreen = Element.prototype.requestFullscreen;
-    document.exitFullscreen = function () {
-      if (!fsElement) return Promise.resolve();
-      fsElement = null;
-      shell.state.fullscreen = false;
-      send({ type: 'fullscreen', on: false });
-      fireFullscreenChange();
-      return Promise.resolve();
-    };
-    // 洛克人頁面在 fullscreenEnabled 為 false 時會把全螢幕按鈕藏起來，原生端一定做得到全螢幕，所以打開它。
-    const fullButton = $('full');
-    if (fullButton) fullButton.hidden = false;
+      Element.prototype.requestFullscreen = function () {
+        fsElement = this;
+        shell.state.fullscreen = true;
+        send({ type: 'fullscreen', on: true });
+        fireFullscreenChange();
+        return Promise.resolve();
+      };
+      Element.prototype.webkitRequestFullscreen = Element.prototype.requestFullscreen;
+      document.exitFullscreen = function () {
+        if (!fsElement) return Promise.resolve();
+        fsElement = null;
+        shell.state.fullscreen = false;
+        send({ type: 'fullscreen', on: false });
+        fireFullscreenChange();
+        return Promise.resolve();
+      };
+      // 洛克人頁面在 fullscreenEnabled 為 false 時會把全螢幕按鈕藏起來，原生端一定做得到全螢幕，所以打開它。
+      const fullButton = $('full');
+      if (fullButton) fullButton.hidden = false;
+    }
 
     // 原生端狀態改變時（選單、系統 Esc 離開全螢幕）同步回頁面。
     shell.syncFullscreen = (on) => {
+      if (!active()) return;
       on = !!on;
       shell.state.fullscreen = on;
+      if (!hosted) return;
       if (!!fsElement === on) return;
       fsElement = on ? ($('machine') || $('cab') || document.documentElement) : null;
       fireFullscreenChange();
@@ -90,6 +108,7 @@
       });
     }
     shell.setRemap = (table) => {
+      if (!active()) return;
       remap = table && Object.keys(table).length ? table : null;
       shell.state.remap = !!remap;
     };
@@ -227,9 +246,11 @@
       for (const code of [...held]) if (!want.has(code)) { dispatchKey('keyup', code); held.delete(code); }
       for (const code of want) if (!held.has(code)) { dispatchKey('keydown', code); held.add(code); }
     };
+
     let looping = false;
     // 輪詢一定要有保護：一次例外就會讓手把功能永久停擺，使用者只會覺得「手把壞了」。
     const safePoll = () => {
+      if (!active()) return;
       try {
         poll();
       } catch (error) {
@@ -242,38 +263,54 @@
       else looping = false;
     };
     shell.poll = safePoll;
-    shell.setGamepad = (on) => {
-      shell.state.gamepad = !!on;
+
+    const padToggle = $('gamepad');
+    const store = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* 無痕模式等情況 */ } };
+    const load = (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+    shell.setGamepad = (on, options) => {
+      if (!active()) return;
+      on = !!on;
+      shell.state.gamepad = on;
+      if (padToggle && padToggle.checked !== on) padToggle.checked = on;
       if (on && !looping) { looping = true; requestAnimationFrame(loop); }
       if (!on) releaseAll();
+      if (options && options.silent) return;
+      if (hosted) send({ type: 'gamepad', on });
+      else store('miabubu.gamepad', on ? 'on' : 'off');
     };
+    if (padToggle) {
+      padToggle.addEventListener('change', () => shell.setGamepad(padToggle.checked));
+    }
     window.addEventListener('blur', releaseAll);
     document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
 
-    // ───────── 4. 外殼快捷鍵轉發 ─────────
+    // ───────── 4. 外殼快捷鍵轉發（只有桌面外殼需要） ─────────
     // Windows／Linux 的 WebView 會吃掉 Ctrl 組合鍵，所以由頁面轉發給原生端；
-    // macOS 由系統選單的 key equivalent 處理，兩邊都到時原生端會去重。
-    const shortcuts = {
-      Digit1: 'mario', Digit2: 'rockman', KeyR: 'reload', Comma: 'settings',
-      KeyF: 'fullscreen', KeyG: 'gamepad', KeyQ: 'quit', F11: 'fullscreen',
-    };
-    window.addEventListener('keydown', (e) => {
-      if (e.altKey || !(e.metaKey || e.ctrlKey)) return;
-      const name = shortcuts[e.code];
-      if (!name) return;
-      e.preventDefault();
-      send({ type: 'shortcut', name });
-    }, true);
+    // 瀏覽器不能攔截這些組合鍵（Ctrl+R 重新整理、Ctrl+F 尋找都要留給使用者）。
+    if (hosted) {
+      const shortcuts = {
+        Digit1: 'mario', Digit2: 'rockman', KeyR: 'reload', Comma: 'settings',
+        KeyF: 'fullscreen', KeyG: 'gamepad', KeyQ: 'quit', F11: 'fullscreen',
+      };
+      window.addEventListener('keydown', (e) => {
+        if (e.altKey || !(e.metaKey || e.ctrlKey)) return;
+        const name = shortcuts[e.code];
+        if (!name) return;
+        e.preventDefault();
+        send({ type: 'shortcut', name });
+      }, true);
+    }
 
     // ───────── 5. 原生端 API ─────────
     shell.configure = (cfg) => {
-      if (!cfg) return;
-      if ('gamepad' in cfg) shell.setGamepad(cfg.gamepad);
+      if (!active() || !cfg) return;
+      if ('gamepad' in cfg) shell.setGamepad(cfg.gamepad, { silent: true });
       if ('remap' in cfg) shell.setRemap(cfg.remap);
       if ('fullscreen' in cfg) shell.syncFullscreen(cfg.fullscreen);
     };
     shell.status = () => JSON.stringify({
       game,
+      hosted,
       href: location.href,
       title: document.title,
       focus: document.hasFocus(),
@@ -285,6 +322,16 @@
       stats: shell.stats,
     });
     shell.ping = () => 'pong';
+
+    // ───────── 6. 預設值 ─────────
+    if (hosted) {
+      // 原生端注入後會立刻用 configure 覆寫，這裡只是先給合理的初值。
+      shell.setGamepad(true, { silent: true });
+    } else {
+      // 瀏覽器：P 一律可以暫停（iOS 全螢幕沒有 Esc）；手把開關記在 localStorage。
+      shell.setRemap({ KeyP: { code: 'Escape', key: 'Escape' } });
+      shell.setGamepad(load('miabubu.gamepad') !== 'off', { silent: true });
+    }
 
     send({ type: 'ready', game, title: document.title });
   } catch (error) {

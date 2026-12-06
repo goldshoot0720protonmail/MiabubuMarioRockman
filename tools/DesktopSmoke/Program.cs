@@ -81,6 +81,7 @@ sealed class Smoke : Application
 
         var status = Json(await Script(view, "__arcadeShell.status()"));
         Check(status.GetProperty("game").GetString() == "mario", "起始遊戲是瑪利歐", status.GetProperty("href").GetString());
+        Check(status.GetProperty("hosted").GetBoolean(), "頁面以原生外殼模式初始化");
         Check(window.ShellLog.Any(line => line.Contains("\"type\":\"ready\"")), "收到頁面的 ready 訊息");
         Check(window.Title.Contains("喵布布"), "視窗標題取自頁面", window.Title);
         Check(NativeMenu.GetMenu(window) is not null || window.Content is Grid, "選單已建立");

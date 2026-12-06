@@ -110,3 +110,11 @@ main{padding:24px 0 32px}.cab{background:var(--ink);border:3px solid var(--ink);
 #art-style:focus-visible,#auto-scope:focus-visible{outline:2px solid #ffd174;outline-offset:2px}
 
 @media(max-width:560px){.cab .rail{height:auto;min-height:36px;flex-wrap:wrap;row-gap:1px}.rail-end{flex-wrap:wrap;justify-content:flex-end}}
+
+/* 跨裝置：瀏海與 home 指示器的安全區域、觸控手勢、選取行為 */
+:root{--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overscroll-behavior:none}
+body{-webkit-tap-highlight-color:transparent;padding-left:var(--safe-left);padding-right:var(--safe-right);padding-bottom:var(--safe-bottom)}
+.viewport,.viewport canvas,.pad{touch-action:none}
+.cab,.nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
