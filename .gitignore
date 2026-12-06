@@ -1,3 +1,11 @@
 .DS_Store
 /miabubumario*.mp4
 /miabuburockman*.mp4
+
+# .NET 建置與打包輸出
+bin/
+obj/
+build/
+
+# WorkBuddy 本機工作紀錄（不進版控）
+.workbuddy-ai/
