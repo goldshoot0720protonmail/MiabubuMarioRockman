@@ -1,4 +1,4 @@
-# MiabubuMario
+# MiabubuRockman
 
 喵布布的瑪利歐與洛克人瀏覽器遊戲。瑪利歐收錄 1-1 至 8-4，洛克人收錄六大頭目和四個威利城堡關卡。
 
@@ -6,4 +6,4 @@
 
 選好關卡後，可在「自動遊玩」旁選擇「單一關卡」或「連續關卡」。「測試無敵」預設關閉。
 
-[下載四支全程自動遊玩影片](https://github.com/subser111t/MiabubuMario/releases/tag/autoplay-2026-12-06)。檔名含 `_new` 的影片使用新版構圖。
+[下載四支全程自動遊玩影片](https://github.com/goldshoot0720protonmail/MiabubuRockman/releases/tag/autoplay-2026-12-06)。檔名含 `_new` 的影片使用新版構圖。
