@@ -7,7 +7,14 @@
   <meta name="theme-color" content="#f5f0df">
   <title>喵布布大冒險｜Miabubu Arcade</title>
   <link rel="icon" href="assets/miabubu-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="喵布布">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="arcade-shell.js"></script>
   <script defer src="assets/world-atlas.js"></script>
   <script defer src="level.js"></script>
   <script defer src="assets/courses/layouts.js"></script>
@@ -22,6 +29,7 @@
   <script defer src="render.js"></script>
   <script defer src="audio.js"></script>
   <script defer src="main.js?v=5"></script>
+  <script defer src="pwa.js" data-root="./"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -55,6 +63,7 @@
           <select id="auto-scope" aria-label="自動遊玩範圍" title="自動遊玩範圍" autocomplete="off"><option value="series">連續關卡</option><option value="single">單一關卡</option></select>
           <label class="invincibility" for="autoplay" title="自動操作角色，取消勾選即可接手"><input id="autoplay" type="checkbox" autocomplete="off">自動遊玩</label>
           <label class="invincibility" for="invincible"><input id="invincible" type="checkbox" autocomplete="off">測試無敵</label>
+          <label class="invincibility" for="gamepad" title="使用手把操作：方向鍵或左搖桿移動、A 跳躍、X 衝刺、Start 暫停"><input id="gamepad" type="checkbox" autocomplete="off" checked>手把</label>
           <span class="best"><svg aria-hidden="true"><use href="#i-trophy"/></svg>最高分 <b id="best">000000</b></span>
           <button type="button" id="pause" class="square" aria-label="暫停遊戲" title="暫停遊戲" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
           <button type="button" id="full" class="square" aria-label="全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>

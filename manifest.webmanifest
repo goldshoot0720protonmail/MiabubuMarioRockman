@@ -1,0 +1,19 @@
+{
+  "name": "喵布布遊戲機 Miabubu Arcade",
+  "short_name": "喵布布",
+  "description": "喵布布的瑪利歐與洛克人遊戲機：瑪利歐收錄 1-1 至 8-4，洛克人收錄六大頭目與威利城堡。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f0df",
+  "theme_color": "#f5f0df",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
