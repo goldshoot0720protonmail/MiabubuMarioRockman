@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="扮演三花貓喵布布，挑戰八個世界的平原、地下通道與城堡。">
+  <meta name="theme-color" content="#f5f0df">
+  <title>喵布布大冒險｜Miabubu Arcade</title>
+  <link rel="icon" href="assets/miabubu-icon.png">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="assets/world-atlas.js"></script>
+  <script defer src="level.js"></script>
+  <script defer src="assets/courses/layouts.js"></script>
+  <script defer src="courses.js"></script>
+  <script defer src="mario-hazards.js"></script>
+  <script defer src="artwork.js"></script>
+  <script defer src="characters.js"></script>
+  <script defer src="test-mode.js"></script>
+  <script defer src="assets/courses/autoplay.js"></script>
+  <script defer src="mario-autoplay.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="main.js?v=5"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 4l1 6q0 3-2 3-1 0-4-3H8q-3 3-4 3-2 0-2-3l1-6q1-4 4-4zM7 9v5m-2.5-2.5h5M15 10h.01M18 13h.01"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5q0 6-5 6T7 9zM7 6H3v2q0 4 5 4m9-6h4v2q0 4-5 4m-4 3v4m-4 1h8"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m1 1q3-3 7-1t7 0v9q-4 2-7 0t-7 1"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand"><img src="assets/miabubu-icon.png" width="46" height="40" alt=""><span>Miabubu <b>Arcade</b></span></div>
+      <div class="mast-actions">
+      <a class="atlas-link" href="rockman/">洛克人</a>
+      <button id="sound" class="tool" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sound"/></svg><span>音效開啟</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="machine" id="machine" aria-label="喵布布大冒險遊戲機">
+      <div class="rail">
+        <div class="world-label"><svg aria-hidden="true"><use href="#i-flag"/></svg><span id="world-label" lang="en">World 1-1</span></div>
+        <div class="rail-tools">
+          <select id="art-style" aria-label="遊戲構圖" title="遊戲構圖"><option value="old">舊版構圖</option><option value="new">新版構圖</option></select>
+          <select id="auto-scope" aria-label="自動遊玩範圍" title="自動遊玩範圍" autocomplete="off"><option value="series">連續關卡</option><option value="single">單一關卡</option></select>
+          <label class="invincibility" for="autoplay" title="自動操作角色，取消勾選即可接手"><input id="autoplay" type="checkbox" autocomplete="off">自動遊玩</label>
+          <label class="invincibility" for="invincible"><input id="invincible" type="checkbox" autocomplete="off">測試無敵</label>
+          <span class="best"><svg aria-hidden="true"><use href="#i-trophy"/></svg>最高分 <b id="best">000000</b></span>
+          <button type="button" id="pause" class="square" aria-label="暫停遊戲" title="暫停遊戲" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <button type="button" id="full" class="square" aria-label="全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="screen" width="1320" height="720" tabindex="-1" aria-label="喵布布橫向闖關遊戲">請使用支援 Canvas 的瀏覽器遊玩。</canvas>
+        <div class="hud" id="hud" hidden>
+          <div><span>分數</span><b id="score">000000</b></div>
+          <div><span>金幣</span><b id="coins">00</b></div>
+          <div><span>生命</span><b id="lives">03</b></div>
+          <div><span>時間</span><b id="time">400</b></div>
+        </div>
+        <div class="cover" id="cover">
+          <div class="cover-art" role="img" aria-label="穿黑外套的三花貓喵布布躍過磚塊和綠水管"></div>
+          <div class="cover-info">
+            <h1><span>喵布布</span><br><strong>大冒險</strong></h1>
+            <p>穿過水管與磚塊，<br>跳上終點的旗桿！</p>
+            <button class="primary" id="start" type="button" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span>載入中</span></button>
+            <span class="enter-hint">或按 <kbd>Enter</kbd> 開始</span>
+          </div>
+        </div>
+        <div class="overlay" id="overlay" hidden>
+          <div class="message">
+            <h2 id="messageTitle"></h2>
+            <p id="messageText"></p>
+            <button class="primary" type="button" id="action"></button>
+            <button class="secondary" type="button" id="back">返回標題</button>
+          </div>
+        </div>
+      </div>
+      <div class="game-options" id="game-options">
+        <label><img id="avatar-icon" width="32" height="32" alt="">出戰角色 <select id="avatar"></select></label>
+        <label>起始關卡 <select id="course"></select></label>
+        <a id="map-link" class="atlas-link" href="assets/world-1-1-map.png" target="_blank" rel="noopener">1-1 地圖</a>
+      </div>
+      <div class="touch" id="touch" aria-label="觸控手把" hidden>
+        <div><button type="button" data-key="left" aria-label="向左"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-key="right" aria-label="向右"><svg aria-hidden="true"><use href="#i-right"/></svg></button><button type="button" data-key="down" aria-label="蹲下或進入水管"><svg aria-hidden="true"><use href="#i-down"/></svg></button></div>
+        <div><button type="button" data-key="run">衝刺</button><button class="jump" type="button" data-key="jump">跳躍</button></div>
+      </div>
+    </section>
+    <section class="manual" aria-labelledby="controls-title">
+      <h2 id="controls-title"><svg aria-hidden="true"><use href="#i-pad"/></svg>遊戲操作</h2>
+      <p class="touch-help">用方向鍵移動，長按跳躍可跳得更高。站在水管中央按下，可進入密道。</p>
+      <ul>
+        <li><span><button type="button" data-key="left" aria-label="向左移動" title="按住向左移動（← 或 A）" disabled>←</button><button type="button" data-key="right" aria-label="向右移動" title="按住向右移動（→ 或 D）" disabled>→</button></span>移動</li>
+        <li><button type="button" data-key="jump" aria-label="跳躍" disabled>Space</button>跳躍</li>
+        <li><button type="button" data-key="run" aria-label="衝刺或發射火球" disabled>Shift</button>衝刺／火球</li>
+        <li><button type="button" data-key="down" aria-label="蹲下或進入水管" disabled>↓</button>蹲下／水管</li>
+        <li><button type="button" id="manual-pause" aria-label="暫停或繼續遊戲" disabled>Esc</button>暫停</li>
+      </ul>
+    </section>
+    <noscript>請開啟 JavaScript 來載入關卡。</noscript>
+    <p class="sr-only" role="status" id="announce"></p>
+  </main>
+</body>
+</html>
