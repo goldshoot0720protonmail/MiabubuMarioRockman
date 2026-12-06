@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 打包桌面 App。
-#   tools/build-desktop.sh macos     → build/MiabubuArcade-macOS-arm64.zip（內含 MiabubuArcade.app）
-#   tools/build-desktop.sh windows   → build/MiabubuArcade-win-x64.zip
-#   tools/build-desktop.sh all       → 兩者都做
+#   tools/build-desktop.sh macos [arm64|x64]   → build/MiabubuArcade-macOS-<arch>.zip（內含 MiabubuArcade.app）
+#   tools/build-desktop.sh windows             → build/MiabubuArcade-win-x64.zip
+#   tools/build-desktop.sh all                 → macOS arm64、macOS x64、Windows 全部都做
 # 產物會放進 build/（已列入 .gitignore）。
 set -euo pipefail
 
@@ -12,12 +12,13 @@ OUT="$ROOT/build"
 VERSION="1.0.0"
 
 build_macos() {
-  local rid="osx-arm64"
-  local publish="$OUT/macos/publish"
-  local app="$OUT/macos/MiabubuArcade.app"
+  local arch="${1:-arm64}"
+  local rid="osx-${arch}"
+  local publish="$OUT/macos-$arch/publish"
+  local app="$OUT/macos-$arch/MiabubuArcade.app"
 
   echo "==> 發佈 macOS（${rid}）"
-  rm -rf "$OUT/macos"
+  rm -rf "$OUT/macos-$arch"
   dotnet publish "$PROJECT" -c Release -r "$rid" --self-contained true -o "$publish" -v q --nologo
 
   echo "==> 組裝 .app"
@@ -25,7 +26,7 @@ build_macos() {
   cp -R "$publish/." "$app/Contents/MacOS/"
 
   # 圖示：從 512px 的應用圖示產生完整 iconset
-  local iconset="$OUT/macos/AppIcon.iconset"
+  local iconset="$OUT/macos-$arch/AppIcon.iconset"
   mkdir -p "$iconset"
   for size in 16 32 128 256 512; do
     sips -z "$size" "$size" "$ROOT/assets/icon-512.png" --out "$iconset/icon_${size}x${size}.png" >/dev/null
@@ -57,7 +58,7 @@ PLIST
   echo "==> 簽章（ad-hoc，本機可直接開啟）"
   codesign --force --deep --sign - "$app" >/dev/null 2>&1 || echo "（ad-hoc 簽章失敗，App 仍可在本機執行）"
 
-  local zip="$OUT/MiabubuArcade-macOS-arm64.zip"
+  local zip="$OUT/MiabubuArcade-macOS-${arch}.zip"
   rm -f "$zip"
   ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
   echo "==> 完成：$zip"
@@ -83,8 +84,8 @@ build_windows() {
 }
 
 case "${1:-all}" in
-  macos) build_macos ;;
+  macos) build_macos "${2:-arm64}" ;;
   windows) build_windows ;;
-  all) build_macos; build_windows ;;
-  *) echo "用法：tools/build-desktop.sh [macos|windows|all]" >&2; exit 2 ;;
+  all) build_macos arm64; build_macos x64; build_windows ;;
+  *) echo "用法：tools/build-desktop.sh [macos [arm64|x64]|windows|all]" >&2; exit 2 ;;
 esac

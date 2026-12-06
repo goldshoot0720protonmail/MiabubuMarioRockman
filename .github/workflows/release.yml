@@ -21,11 +21,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          # macos-14 的 arm64 runner 在部分帳號下不可用，改用 macos-13 並交叉發佈兩種架構。
+          - os: macos-13
             target: macos
+            args: arm64
             artifact: MiabubuArcade-macOS-arm64.zip
+          - os: macos-13
+            target: macos
+            args: x64
+            artifact: MiabubuArcade-macOS-x64.zip
           - os: windows-latest
             target: windows
+            args: ''
             artifact: MiabubuArcade-win-x64.zip
     runs-on: ${{ matrix.os }}
     steps:
@@ -37,7 +44,7 @@ jobs:
 
       - name: 打包 macOS
         if: matrix.target == 'macos'
-        run: ./tools/build-desktop.sh macos
+        run: ./tools/build-desktop.sh macos ${{ matrix.args }}
 
       - name: 打包 Windows
         if: matrix.target == 'windows'
@@ -72,10 +79,10 @@ jobs:
           files: artifacts/*.zip
           generate_release_notes: true
           body: |
-            桌面版（macOS Apple Silicon 與 Windows x64）。
+            桌面版（macOS Apple Silicon、macOS Intel 與 Windows x64）。
 
-            - macOS：解壓後把 `MiabubuArcade.app` 拖進「應用程式」。首次開啟若被 Gatekeeper 擋下，
-              請在 App 上按右鍵 →「打開」。
+            - macOS：解壓後把 `MiabubuArcade.app` 拖進「應用程式」。Apple Silicon 用 `arm64`、
+              Intel 用 `x64`。首次開啟若被 Gatekeeper 擋下，請在 App 上按右鍵 →「打開」。
             - Windows：解壓後執行 `MiabubuArcade.exe`。需要先安裝 Microsoft Edge WebView2 Runtime。
 
             手機與平板請直接用瀏覽器開啟遊戲並「加入主畫面／安裝應用程式」。
