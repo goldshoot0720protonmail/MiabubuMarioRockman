@@ -577,7 +577,7 @@ public sealed class GameWindow : Window
     {
         try
         {
-            var path = Path.Combine(AppContext.BaseDirectory, "Game", "assets", "miabubu-icon.png");
+            var path = Path.Combine(AppContext.BaseDirectory, "Game", "assets", "icon-192.png");
             return File.Exists(path) ? new WindowIcon(path) : null;
         }
         catch (Exception)

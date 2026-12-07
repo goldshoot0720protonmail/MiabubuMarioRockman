@@ -9,7 +9,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT="$ROOT/desktop/MiabubuArcade.csproj"
 OUT="$ROOT/build"
-VERSION="1.0.0"
+VERSION="$(dotnet msbuild "$PROJECT" -nologo -getProperty:Version)"
 
 build_macos() {
   local arch="${1:-arm64}"
