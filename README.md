@@ -8,7 +8,7 @@
 
 大冒險與洛克人統一使用新版構圖。「自動遊玩」可選「單一關卡」或「連續關卡」，關閉開關即可接手。點齒輪可切換手把與「測試無敵」，其中「測試無敵」預設關閉。
 
-[下載過往的全程自動遊玩影片](https://github.com/goldshoot0720protonmail/MiabubuRockman/releases/tag/autoplay-2026-12-06)，檔名含 `_new` 的影片採用新版構圖。
+[下載過往的全程自動遊玩影片](https://github.com/subser111t/MiabubuMario/releases/tag/autoplay-2026-12-06)，檔名含 `_new` 的影片採用新版構圖。
 
 ## 喵布布洛克人系列
 
