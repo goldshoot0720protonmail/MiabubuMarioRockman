@@ -1,0 +1,118 @@
+# 系列美術與參考資料
+
+## 選單素材
+
+`menu*.png` 是從使用者上傳的 19 張畫面取樣的遊戲圖塊。各篇依序收錄標題、選關，X4 另有選角。遊戲內的游標、頭目選取、解鎖狀態、文字與進度由程式控制。X2 截圖中七座空白螢幕使用本作的機甲圖。桌面與瀏覽器不在取樣區內。
+
+已打包的圖塊可直接遊玩。若持有原始截圖且需要重新匯入，可用安裝了 pngjs 的 Node 執行 `tools/pack_ring_refs.cjs`，依 2、3、4、5、6、X、X2、X3、X4 順序傳入各篇標題與選關截圖，最後傳入 X4 選角圖。
+
+## 影片
+
+2～6 的建議挑戰順序參考影片章節。[二代](https://www.youtube.com/watch?v=NvCiNkcBYts)、[三代](https://www.youtube.com/watch?v=BxRR-SlLPfA)、[四代](https://www.youtube.com/watch?v=9XDMjfsIpic)、[五代](https://www.youtube.com/watch?v=xtvyB6ZuWwE)、[六代](https://www.youtube.com/watch?v=EPU-kBTX9FY)。
+
+X 系列介面依提供的截圖製作，流程另行編排。對照連結為 [X](https://www.youtube.com/watch?v=uYBtawJRDug)、[X2 截圖所示網址](https://www.youtube.com/watch?v=4HW4scbQZXg)、[X3](https://www.youtube.com/watch?v=1GAIZ-woRvY)、[X4](https://www.youtube.com/watch?v=MuspQDD77bY)。遊戲沒有載入影片或影片音軌。
+
+## 生成美術
+
+封面以專案中的喵布布為主角。二代的 classic 圖集依使用者上傳的頭像設計機甲。其餘圖集為新繪場景與守衛。以下保留各項生成指示。
+
+### cover.png
+
+Create a single premium Japanese action arcade game key visual, ultra-wide horizontal 2.7:1 landscape banner. No text. The supplied image is a reference sprite strip of our original protagonist. Draw ONE character once, a gorgeous dynamic detailed modern anime key illustration of the same round young calico cat with white fur, orange and black patches, white fluffy cheeks, lively bright green eyes, pink inner ears, blue round headphones, in a black tech bomber jacket over a cream hood, black gloves and bright blue futuristic powered sneakers. Big head and small body. Dashing mid-air toward viewer and LEFT, confident determined grin, a huge foreshortened bright cobalt blue and cyan glowing round sci-fi energy gauntlet pointing toward lower left, other arm back, long bright red-orange scarf streaming right, striped calico tail. Hand-inked sharp navy outlines, sculpted cel shadows, highlights, vivid electric cyan rimlighting. Key art for a spectacular original anime platform game. The cat is very large on the RIGHT half of the frame, face centered at (72% across, 41% down). Keep ears comfortably inside the frame. Leave left 43 percent open, dark deep cobalt night sky with sparse stars and diagonal light streaks, for later text overlay. Background is a spectacular deep ultramarine starry night, a giant bright pale blue crescent planet and orbital ring behind the cat on right, soaring angular futuristic high rise city skyline with glowing turquoise and tangerine windows down at bottom, wisps of blue cloud, comet trails, dynamic luminous speed lines and sparking stars shooting diagonally, glowing light streak at feet. Punchy vivid linework and cel shaded anime art on a dramatic perspective. Full bleed edge to edge. No letters, no logo, no interface, no borders, no watermark, no second figure or repeated poses, no panels.
+
+### coverX.png
+
+Using this provided illustration as reference of our original kitten, create a completely new second ultra wide 2.7:1 landscape video game banner, no text, premium modern Japanese anime action key visual in sharp linework. The same confident adorable calico kitten with big green eyes and headphones now wears gleaming pearly white, black and bright teal futuristic space armor, a small star on chest, luminous emerald gauntlets and thruster sneakers, long tangerine scarf trailing right. Dramatic pose dashing and wall-jumping to the left with one outstretched clenched fist, foreshortened. ONE cat only, huge, face and body and fist confined to RIGHT half, ears safely inside frame, face at 73% across. Background: moon base with a sweeping mint green illuminated planetary horizon and giant ringed gas planet, lavender and indigo star-filled sky and radiant pink and cyan space meteor streaks. LEFT 43 percent dark indigo negative space with only stars and subtle sweeping effects to allow future logo overlay. Exciting and polished professional half-tone cel shading, glossy armor detail, bright and saturated cyan highlights. No words, no typography, no text, no border.
+
+### worlds.png
+
+A production asset sheet made of exactly NINE different beautiful seamless videogame scenic backgrounds. Landscape 16:9 whole image, a mathematical grid of 3 columns x 3 rows, nine equal horizontal 16:9 rectangle panels. Fill to all four edges. Each scene touches adjacent scenes with a straight hard cut at the exact thirds. ZERO borders, gutters, lines or dividers, NO text. Style is premium 32-bit pixel art for a retro futuristic arcade action platform game. Crisp clusters of pixels, vibrant cel-shaded anime skies, glowing focal elements, large bold iconic shapes. Atmospheric layering with a lighter distant horizon. All are wide side-scrolling stage BACKGROUNDS only, middle distance and far distance, so no walkable foreground, no characters or objects in foreground, NO platforms, no UI. In each panel leave open sky in top half and a relatively calm band of color in the lower third, where the game will be drawn. Each scene uses its own color key:
+Top left: bright azure blue sky with beautiful sunlit cumulus clouds, floating futuristic airship port suspended in the sky, far-off white and turquoise aircraft, utopian spires and blue mountains.
+Top center: deep vermilion volcanic world, black industrial iron towers with brilliantly glowing orange lava waterfalls.
+Top right: emerald electric green rainforest with giant ancient trees, overgrown sci-fi ruins and sunbeams.
+Middle left: cobalt stormy city of electric towers and industrial neon-yellow glowing lights, golden lightning over purple clouds.
+Middle center: mysterious violet cavern filled with luminous gigantic lavender amethyst crystals, sparkling dust and stalactites.
+Middle right: turquoise underwater world, pale aqua sunbeams through the surface above, submerged city with domes, seaweed and silhouetted tiny fish.
+Bottom left: vivid pink magical twilight skyline with distant pink skyscrapers and a glowing high speed monorail bridge against stars and a peach sun.
+Bottom center: Icy blue alpine world with snow-capped mountain peaks, white scientific observatory domes and green aurora sky.
+Bottom right: epic dark blue gothic space citadel with glowing crimson pyramidal spires, glowing fiery solar eclipse with red corona and deep starry indigo sky.
+No other panels. Exact equal 3 by 3 grid edge to edge.
+
+### earth.png
+
+A production asset sheet made of exactly NINE different beautiful seamless videogame scenic backgrounds. Landscape 16:9 whole image, a mathematical grid of 3 columns x 3 rows, nine equal horizontal 16:9 rectangle panels. Fill to all four edges. Each scene touches adjacent scenes with a straight hard cut at the exact thirds. ZERO borders, gutters, lines or dividers, NO text. Style is premium 32-bit pixel art for a retro futuristic arcade action platform game. Crisp clusters of pixels, vibrant cel-shaded anime skies, glowing focal elements, large bold iconic shapes. Atmospheric layering with a lighter distant horizon. All are wide side-scrolling stage BACKGROUNDS only, middle distance and far distance, so no walkable foreground, no characters or objects in foreground, NO platforms, no UI. In each panel leave open sky in top half and a relatively calm band of color in the lower third, where the game will be drawn. Each scene uses its own color key:
+Top left: warm golden Egyptian desert giant pyramids and sandstone sunset ruins.
+Top center: cherry red retro futuristic tall pagodas in a blooming pink cherry blossom forest with misty violet mountains.
+Top right: vibrant green prehistoric fern jungle and hidden large turquoise waterfalls, giant sauropod dinosaurs in distance.
+Middle left: moody petrol teal rusting industrial clock tower metropolis, giant brass gears and golden light through pipes.
+Middle center: bright sea green Caribbean coast beach cliffs with distant futuristic white buildings, white clouds and huge waves.
+Middle right: deep ocean trench with glowing fuchsia corals, mysterious violet sea creatures and sunken ruins, soft blue rays.
+Bottom left: midnight East Asian bamboo grove with fireflies and a huge round yellow moon.
+Bottom center: pale arctic fjord with navy and blue icy fortress spires and icebergs, glittering sun.
+Bottom right: imposing dark crimson metallic palace over a desert canyon with a swirling red portal in the sky.
+Exactly 3 x 3 pictures, evenly sized panels, zero text, no grid lines.
+
+### space.png
+
+A production asset sheet made of exactly NINE different beautiful seamless videogame scenic backgrounds. Landscape 16:9 whole image, a mathematical grid of 3 columns x 3 rows, nine equal horizontal 16:9 rectangle panels. Fill to all four edges. Each scene touches adjacent scenes with a straight hard cut at the exact thirds. ZERO borders, gutters, lines or dividers, NO text. Style is premium 32-bit pixel art for a retro futuristic arcade action platform game. Crisp clusters of pixels, vibrant cel-shaded anime skies, glowing focal elements, large bold iconic shapes. Atmospheric layering with a lighter distant horizon. All are wide side-scrolling stage BACKGROUNDS only, middle distance and far distance, so no walkable foreground, no characters or objects in foreground, NO platforms, no UI. In each panel leave open sky in top half and a relatively calm band of color in the lower third, where the game will be drawn. Each scene uses its own color key:
+Top left: distant neon cyberpunk city megatowers, violet pink neon haze blue skyscrapers.
+Top center: volcanic alien planet volcanic rocks, outer space moons and pools of magma.
+Top right: luminous emerald green bio lab in the jungle, glass spheres in a tree forest.
+Middle left: yellow thunderstorm high in the clouds on a futuristic orbital weather station.
+Middle center: dark abandoned industrial moon base with a blue earthrise and laser antennae towers.
+Middle right: inside of immense aqua glass tube looking out at alien underwater leviathan and luminous deep sea.
+Bottom left: surreal world of floating bright pink crystal shards and violet clouds.
+Bottom center: futuristic white science fiction floating ruins and mountains, morning sky, god rays.
+Bottom right: dark futuristic citadel towers flanking an enormous luminous purple black hole with a thin glowing magenta accretion disc.
+Exactly 3 x 3 pictures, evenly sized panels, zero text, no grid lines.
+
+### classic.png
+
+User-provided reference: the in-game grid of eight pixel heads in the center of the uploaded screenshot. Adapt those eight specific heads into a GAME SPRITE ATLAS, one original custom colorful little full-body mech suit per head, with the same helmets as the reference and new articulated limbs. Strict transparent background! Square sheet 3x3. ALL NINE sprites are equally sized and separated on a perfect 3 columns x 3 rows equal square grid with 10% padding per cell, occupying centers at x=16.67%,50%,83.33% and y=16.67%,50%,83.33%. No frame, no boxes, no text, no browser, no scenery, no backgrounds, no numbers. Pixel art, crisp 16-bit arcade sprites, thick outlines, chunky chibi proportions, action poses in 3/4 view facing LEFT, big heads and short bodies.
+Top left: green bubble scuba helmet robot with round goggles and flippers. Top center: blue round body wind robot with yellow fan turbine for chest. Top right: red racing robot with large golden V helmet and red running boots.
+Middle left: red and yellow box-shaped heat robot with red face and yellow hood. Middle center: replace the W logo with a new original floating robotic black orb with bright blue luminous W insignia, encased in golden mechanical floating armor. Middle right: orange log-shaped wood robot with leafy shoulder pads.
+Bottom left: red metallic robot with silver circular saw head ornament. Bottom center: blue white ice-blue visor robot with shining forehead lens and blue boots. Bottom right: red robot with white helmet and two pointed drill hands.
+Use only the game imagery. Each separate hero a full body miniature robot carefully centered in its own space, a standalone game asset.
+
+### guardians.png
+
+Create a square TRANSPARENT BACKGROUND videogame sprite sheet. Precisely 3 equal columns x 3 equal rows on an invisible regular square grid, nine DIFFERENT compact chibi mechanized animal guardians, exactly one isolated full-body sprite in each cell. Each character centered on a third of image width and height, identical size, fits inside its own square with about 10% blank margin on all sides. Their centers are x = 16.67%, 50%, 83.33% and y = 16.67%, 50%, 83.33%. No drawn grid, no keylines between cells, no words or text, no shadows on the ground, no environment, no visual effects outside their bodies. A cohesive set of highly polished colorful 32-bit arcade pixel art sprites, metallic segmented plating, thick dark indigo pixel outlines, glossy sharp white highlights, high contrast cel shading, glowing eyes in black visors. Chunky expressive silhouettes with cutely fierce faces, big heads and small bodies, side view three quarters facing LEFT, intricate mechanical details that read at tiny size. All brand new original designs. Each sprite is a self-contained hovering compact mini boss.
+Top row left to right: (1) bright cyan and white robot falcon, angular spread feather wings with yellow beak; (2) orange and vermilion volcano robot bull, large curved gold horns, heavy mechanical feet; (3) mint green robot mantis with curved leaf-shaped forearms and antennae.
+Middle row left to right: (4) golden yellow and black bumblebee robot with white wings and pink glowing eyes; (5) lavender and deep purple robotic bat with large ears and little swept up wings; (6) turquoise and sapphire deep sea robotic anglerfish, large white jaw and glowing lure.
+Bottom row left to right: (7) coral pink and white robot rabbit with tall ears, chunky jet boots; (8) pearl ice blue and silver powerful robot polar bear with large forearms; (9) an imposing dark navy and crimson robot lion with spiky golden mane, gold crown and a glowing red diamond core. Equal sizes. Nine full body solo sprites, clean and completely separated by transparent gutters.
+
+### 其餘守衛圖集
+
+A transparent square videogame spritesheet, exactly THREE rows and THREE columns, 9 completely different original animal robot guardians, one per cell. All 9 are separate full body colorful detailed pixel art sprites. Transparent background. Strictly regular grid, centers x=16.67%,50%,83.33%, y=16.67%,50%,83.33%. Each sprite centered in its own identical square with 10% padding all around. No drawn grid, no shadows or backgrounds, no captions, no lettering or numbers. ONE solitary vivid glossy chibi animal mech in each cell. Slightly fierce cute expressive robotic faces, chunky proportions with big heads, metallic plated armor with glowing eyes, each looking to LEFT in 3/4 view, dramatic and crisp 32 bit arcade pixel art with dark ink outlines white highlights and high color contrast. Perfectly square sheet of 9 isolated sprites with discernibly unique silhouettes.
+
+#### guardians3.png
+
+Top row: red rust raccoon with copper gear tail, ocean blue sailfish, gold and rust scarab beetle. Middle row: green armored cactus gecko, purple sand scorpion, orange brass desert camel. Bottom row: pink long legged flamingo, silver desert jackal, regal Egyptian dark blue and gold sphinx with pharaoh crown.
+
+#### guardians4.png
+
+Top row: scarlet koi fish, teal sea turtle, bright yellow pufferfish. Middle row: coral-red hermit crab, mint green seahorse, navy orca. Bottom row: violet squid, silver swordfish, enormous iridescent sea dragon king with gold trident crown.
+
+#### guardians5.png
+
+Top row: white porcelain arctic fox with red festival ribbons, emerald bamboo panda, blue wind crane. Middle row: yellow and navy striped tiger, lilac curious tanuki, green and gold dragonfly. Bottom row: pink blossom deer, black raven with icy eyes, red gold fire phoenix empress.
+
+#### guardians6.png
+
+Top row: fiery red triceratops, brilliant yellow pterodactyl, green stegosaurus. Middle row: purple giant snail, blue crocodile, orange sabertooth tiger. Bottom row: bubblegum pink dodo, white wooly mammoth with large tusks, powerful black and gold tyrannosaurus with blazing violet eyes.
+
+#### guardiansX.png
+
+Top row: cyan winged wolf, crimson ram with spiral horns, green cobra. Middle row: gold and onyx jaguar, purple owl, azure hammerhead shark. Bottom row: pink lynx, silver gorilla, giant majestic black and crimson dragon with neon cyan trim and wings.
+
+#### guardiansX2.png
+
+Top row: lemon green dart frog, red cap mushroom with feet, turquoise lizard. Middle row: amber stag beetle, violet wolf spider, scarlet parrot. Bottom row: magenta butterfly, platinum white chameleon, dark armored wasp queen with long glowing golden antennae.
+
+#### guardiansX3.png
+
+Top row: blue alien space cat, orange rocket dolphin, green alien praying beetle. Middle row: golden comet hedgehog, purple galaxy jellyfish, cyan space whale. Bottom row: vibrant pink axolotl, silver owl with broad wings, black white and gold robot angel with six wings and a radiant halo.
+
+#### guardiansX4.png
+
+Top row: sapphire armored griffin, red blazing salamander, mint winged horse. Middle row: fierce golden kirin with horn, violet three-headed dog, turquoise ice yeti. Bottom row: rose-colored unicorn, platinum eagle, a final villain crowned menacing obsidian and fire red two-headed hydra with wings and golden horns.

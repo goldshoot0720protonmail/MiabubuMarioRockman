@@ -242,6 +242,7 @@ public sealed class GameWindow : Window
         {
             NativeItem("喵布布大冒險", new KeyGesture(Key.D1, Command), "mario"),
             NativeItem("喵布布洛克人", new KeyGesture(Key.D2, Command), "rockman"),
+            NativeItem("喵布布洛克人系列", new KeyGesture(Key.D4, Command), "rockman2"),
             new NativeMenuItemSeparator(),
             NativeItem("重新載入", new KeyGesture(Key.R, Command), "reload"),
             NativeItem("設定…", new KeyGesture(Key.OemComma, Command), "settings"),
@@ -287,6 +288,7 @@ public sealed class GameWindow : Window
         var games = new MenuItem { Header = "遊戲" };
         games.Items.Add(ManagedItem("喵布布大冒險", new KeyGesture(Key.D1, Command), "mario"));
         games.Items.Add(ManagedItem("喵布布洛克人", new KeyGesture(Key.D2, Command), "rockman"));
+        games.Items.Add(ManagedItem("喵布布洛克人系列", new KeyGesture(Key.D4, Command), "rockman2"));
         games.Items.Add(new Separator());
         games.Items.Add(ManagedItem("重新載入", new KeyGesture(Key.R, Command), "reload"));
         games.Items.Add(ManagedItem("設定…", new KeyGesture(Key.OemComma, Command), "settings"));
@@ -341,6 +343,7 @@ public sealed class GameWindow : Window
         {
             case "mario": SwitchGame("mario"); break;
             case "rockman": SwitchGame("rockman"); break;
+            case "rockman2": SwitchGame("rockman2"); break;
             case "reload": Reload(); break;
             case "settings": OpenSettings(); break;
             case "fullscreen": ToggleFullscreen(); break;
@@ -369,16 +372,17 @@ public sealed class GameWindow : Window
         "　← → 移動　↓ 蹲下／進入水管　Space 跳躍　Shift 衝刺／火球　Esc 暫停\n\n" +
         "喵布布洛克人\n" +
         "　← → ↑ ↓ 移動　Space 跳躍　X 射擊　E／Q 切換武器　Esc 暫停\n\n" +
+        "洛克人系列　方向鍵選關　Enter 確認　Z 二段跳　X 攻擊　C 特技　Q／E 換能力\n\n" +
         "手把（可在設定裡關閉）\n" +
         "　十字鍵或左搖桿移動　A 跳躍／確認　X 衝刺或射擊　Start 暫停\n\n" +
         "外殼快捷鍵\n" +
-        "　Cmd／Ctrl + 1 瑪利歐　+ 2 洛克人　+ R 重新載入　+ F 全螢幕　+ G 開關手把　+ , 設定\n" +
+        "　Cmd／Ctrl + 1 瑪利歐　+ 2 洛克人　+ 4 洛克人系列　+ R 重新載入　+ F 全螢幕　+ G 開關手把　+ , 設定\n" +
         "　全螢幕時按 P 一樣可以暫停（macOS 的 Esc 會被系統拿去離開全螢幕）";
 
     static string AboutText =>
         $"Miabubu Arcade {typeof(GameWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"}\n\n" +
         "以 Avalonia 與系統原生 WebView 包裝的喵布布遊戲機。\n" +
-        "收錄喵布布大冒險（1-1 至 8-4）與喵布布洛克人（六大頭目與威利城堡）。";
+        "收錄喵布布大冒險（1-1 至 8-4）與喵布布洛克人（六大頭目與威利城堡），以及洛克人系列。";
 
     // ───────── WebView 事件 ─────────
 

@@ -41,7 +41,13 @@ public static class GameCatalog
             new("prev", "上一個武器", ["KeyQ"]),
         ]);
 
-    public static IReadOnlyList<GameDefinition> All { get; } = [Mario, Rockman];
+    public static GameDefinition RockmanSeries { get; } = new(
+        "rockman2",
+        "喵布布洛克人系列",
+        Path.Combine("rockman2", "index.html"),
+        [.. Rockman.Actions, new("tech", "滑壘／噴射／衝刺", ["KeyC"])]);
+
+    public static IReadOnlyList<GameDefinition> All { get; } = [Mario, Rockman, RockmanSeries];
 
     public static GameDefinition Find(string? id) =>
         All.FirstOrDefault(game => game.Id == id) ?? Mario;
@@ -51,6 +57,7 @@ public static class GameCatalog
     {
         if (uri is not { IsFile: true }) return null;
         var path = uri.LocalPath.Replace('\\', '/');
+        if (path.Contains("/rockman2/", StringComparison.OrdinalIgnoreCase)) return RockmanSeries;
         return path.Contains("/rockman/", StringComparison.OrdinalIgnoreCase) ? Rockman : Mario;
     }
 }

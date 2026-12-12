@@ -38,6 +38,7 @@ const ArcadeUI = (() => {
       <nav aria-label="切換遊戲">
         <a href="${base}index.html" ${rock ? '' : 'aria-current="page"'}>${icon('flag')}大冒險</a>
         <a href="${base}rockman/index.html" ${rock ? 'aria-current="page"' : ''}>${icon('bolt')}洛克人</a>
+        <a href="${base}rockman2/index.html">${icon('pad')}洛克人系列</a>
       </nav>
       <div class="mast-actions">
         ${rock ? '' : `<span class="best" title="最高分">${icon('trophy')}<span>最高分</span> <b id="best">000000</b></span>`}

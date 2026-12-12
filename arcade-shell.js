@@ -24,7 +24,8 @@
       if (!hosted) return;
       try { invokeCSharpAction(JSON.stringify(payload)); } catch (e) { /* 原生端不在就忽略 */ }
     };
-    const game = /\/rockman\//i.test(location.pathname) ? 'rockman' : 'mario';
+    const game = document.getElementById('cab')?.dataset?.game === 'rockman2' || /\/rockman2\//i.test(location.pathname) ? 'rockman2' :
+      /\/rockman\//i.test(location.pathname) ? 'rockman' : 'mario';
     shell.game = game;
     shell.stats = { keydown: 0, keyup: 0, activate: 0 };
     shell.state = { gamepad: false, remap: false, fullscreen: false };
@@ -165,6 +166,7 @@
         dispatchKey('keyup', 'Enter');
         return true;
       }
+      if (game === 'rockman2' && shown($('menu'))) return click($('play'));
       if (shown($('title'))) return click($('play'));
       if (shown($('menu'))) {
         const active = document.activeElement;
@@ -205,7 +207,8 @@
       if (game === 'mario') {
         if (s.x || s.y || s.rb || s.rt) want.add('ShiftLeft');
       } else {
-        if (s.x || s.y) want.add('KeyX');
+        if (s.x || (s.y && game !== 'rockman2')) want.add('KeyX');
+        if (s.y && game === 'rockman2') want.add('KeyC');
         if (s.rb || s.rt) want.add('KeyE');
         if (s.lb || s.lt) want.add('KeyQ');
       }
@@ -226,7 +229,7 @@
         if (!pads?.[index] || pads[index].connected === false) previous.delete(index);
       }
       if (!pads?.length) return releaseAll();
-      const settingsOpen = $('preferences')?.open;
+      const settingsOpen = $('preferences')?.open || $('restore')?.open;
       const menu = settingsOpen || inMenu();
       let pause = false, confirm = false, move = 0;
       want.clear();
@@ -241,6 +244,13 @@
         if (now.start && !before.start) pause = true;
         if (menu) {
           if (now.a && !before.a) confirm = true;
+          if (game === 'rockman2') {
+            if (now.left && !before.left) move = 'ArrowLeft';
+            if (now.right && !before.right) move = 'ArrowRight';
+            if (now.up && !before.up) move = 'ArrowUp';
+            if (now.down && !before.down) move = 'ArrowDown';
+            continue;
+          }
           if ((now.left && !before.left) || (now.up && !before.up)) move--;
           if ((now.right && !before.right) || (now.down && !before.down)) move++;
         } else {
@@ -254,6 +264,10 @@
           dispatchKey('keydown', 'Escape');
           dispatchKey('keyup', 'Escape');
         } else if (confirm) activate();
+        else if (move && game === 'rockman2' && shown($('menu'))) {
+          dispatchKey('keydown', move);
+          dispatchKey('keyup', move);
+        }
         else if (move && game === 'rockman' && shown($('menu'))) moveFocus(Math.sign(move));
         return;
       }
@@ -316,7 +330,7 @@
     // 瀏覽器不能攔截這些組合鍵（Ctrl+R 重新整理、Ctrl+F 尋找都要留給使用者）。
     if (hosted) {
       const shortcuts = {
-        Digit1: 'mario', Digit2: 'rockman', KeyR: 'reload', Comma: 'settings',
+        Digit1: 'mario', Digit2: 'rockman', Digit4: 'rockman2', KeyR: 'reload', Comma: 'settings',
         KeyF: 'fullscreen', KeyG: 'gamepad', KeyQ: 'quit', F11: 'fullscreen',
       };
       window.addEventListener('keydown', (e) => {

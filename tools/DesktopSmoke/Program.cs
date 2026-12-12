@@ -177,6 +177,16 @@ sealed class Smoke : Application
         Check(File.Exists(_settingsPath), "設定檔已寫出");
         var reloaded = ArcadeSettings.Load();
         Check(reloaded.LastGame == "rockman", "設定檔記住最後玩的遊戲", reloaded.LastGame);
+        window.SwitchGame("rockman2");
+        Check(await WaitFor(() => Task.FromResult(window.ShellReady), 20000), "洛克人系列外殼就緒");
+        Check(await Script(view, "__arcadeShell.game") == "rockman2", "系列頁使用獨立的按鍵配置");
+        Check(await WaitFor(async () => await Script(view, "document.getElementById('play').disabled") == "false", 20000),
+            "載入系列選單");
+        await Script(view, "document.getElementById('play').click()");
+        Check(await Script(view, "document.querySelectorAll('#stages button').length") == "9", "顯示八位頭目與要塞");
+        await Script(view, "document.getElementById('play').click()");
+        Check(await WaitFor(async () => await Script(view, "document.getElementById('arena').hidden") == "false", 5000),
+            "系列頁進入關卡");
         Check(window.LastError is null, "過程中沒有錯誤", window.LastError);
     }
 
