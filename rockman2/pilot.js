@@ -3,11 +3,13 @@
 // Uses the same movement, double jump and shooting inputs as a human player.
 function ringPilot(game){
   const {p,map,boss,bolts}=game;
-  const keys={fire:true};
+  // Release a full charge for one tick. A stored charge can't fire in melee mode.
+  const melee=game.zero&&!game.power;
+  const keys={fire:melee||p.charge<1};
   if(boss){
     const dx=boss.x-p.x;
     keys.left=dx<0;keys.right=dx>=0;
-    if(game.zero&&!game.power){
+    if(melee){
       // Close the gap for the short slash, timing the jump for elevated targets.
       if(Math.abs(dx)<33)keys.left=keys.right=false;
       keys.jumpPressed=!!p.floor&&boss.y<221&&Math.abs(dx)<180;
@@ -21,8 +23,18 @@ function ringPilot(game){
     if(p.jumps===1&&p.vy>0&&p.vy<100&&Math.abs(dx)<87)keys.jumpPressed=true;
     return keys;
   }
-  keys.right=true;
   const f=p.floor;
+  // Stay inside the base platform (at least 192 px wide) while aiming for
+  // the star. The ledge is 27 px below it, so save the second jump if clear.
+  const star=map.drops.find(d=>d.kind==='star'&&!game.stars.has(d.x)&&Math.abs(d.x-p.x)<90);
+  if(star){
+    const dx=star.x-p.x;
+    keys.left=dx < -8;
+    keys.right=dx > 8;
+    keys.jumpPressed=f ? !f.thin : p.jumps===1 && p.vy>=-100 && p.y>star.y+27;
+    return keys;
+  }
+  keys.right=true;
   const g=game.zone.scene===5?1010:1180;
   if(!f){
     // Predict the first reachable platform on the descending arc. A second jump
@@ -36,10 +48,13 @@ function ringPilot(game){
     if(p.vy>=0 && end>landing.x+landing.w-40 && p.x>landing.x+38)keys.right=false;
     return keys;
   }
-  const next=map.path[map.path.indexOf(f)+1];
   const edge=f.x+f.w-p.x;
+  if(f.thin){
+    keys.jumpPressed=edge<20;
+    return keys;
+  }
+  const next=map.path[map.path.indexOf(f)+1];
   if(f.kind==='!'&&edge>170&&edge<210)keys.jumpPressed=true;
   if(next && edge<=24 && (next.x>f.x+f.w||next.y<f.y))keys.jumpPressed=true;
-  if(f.thin && edge<20)keys.jumpPressed=true;
   return keys;
 }
