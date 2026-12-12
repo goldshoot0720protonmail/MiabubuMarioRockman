@@ -1,0 +1,35 @@
+<g id="arms" fill="none" stroke="#704329" stroke-width="14" stroke-linecap="round">
+  <path d="M224 170Q204 196 234 199">
+    <animate attributeName="d" times="0 0.1 0.3 0.68 0.86" values="M224 170Q204 196 234 199;M224 170Q204 196 234 199;M224 170Q200 166 234 155;M224 170Q200 166 234 155;M224 170Q204 196 234 199" ease="in-out"/>
+  </path>
+  <path d="M288 170Q308 196 278 199">
+    <animate attributeName="d" times="0 0.1 0.3 0.68 0.86" values="M288 170Q308 196 278 199;M288 170Q308 196 278 199;M288 170Q312 166 278 155;M288 170Q312 166 278 155;M288 170Q308 196 278 199" ease="in-out"/>
+  </path>
+</g>
+<g id="cup">
+  <animateTransform attributeName="transform" type="translate" times="0 0.1 0.3 0.68 0.86" values="0 0;0 0;0 -44;0 -44;0 0" ease="in-out"/>
+  <g id="steam" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+    <path d="M249 174q-4-5 0-10t0-10" opacity="0">
+      <animate attributeName="opacity" values="0;.7;0" dur="2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 2;0 -8" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M262 172q4-5 0-10t0-10" opacity="0">
+      <animate attributeName="opacity" values="0;.7;0" begin="1s" dur="2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 2;0 -8" begin="1s" dur="2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <path id="cup-body" d="M234 182H278L273 206Q256 214 239 206Z" fill="url(#celadon)" stroke="#5d8c78" stroke-width="1"/>
+  <path d="M236.6 190Q256 196 275.4 190" fill="none" stroke="#e9c46a" stroke-width="1.6"/>
+  <ellipse cx="256" cy="182" rx="22" ry="5" fill="#eaf4ec" stroke="#8fb8a4" stroke-width="1"/>
+  <ellipse id="tea-surface" cx="256" cy="182.6" rx="18.5" ry="3.6" fill="url(#tea)"/>
+  <ellipse id="ripple" cx="256" cy="182.6" rx="4" ry="1" fill="none" stroke="#fdf6cf" stroke-width="1.4" opacity="0">
+    <animate attributeName="rx" values="4;19" begin="3.3s" dur="0.4s" fill="freeze"/>
+    <animate attributeName="ry" values="1;3.6" begin="3.3s" dur="0.4s" fill="freeze"/>
+    <animate attributeName="opacity" values="1;0" begin="3.3s" dur="0.4s" fill="freeze"/>
+  </ellipse>
+  <g id="paws">
+    <ellipse cx="234" cy="196" rx="7.5" ry="8" fill="#5f3823"/>
+    <ellipse cx="278" cy="196" rx="7.5" ry="8" fill="#5f3823"/>
+    <path d="M236 191.5h4M236 195.5h4.5M236 199.5h4M276 191.5h-4M276 195.5h-4.5M276 199.5h-4" stroke="#3f2416" stroke-width="1" stroke-linecap="round"/>
+  </g>
+</g>

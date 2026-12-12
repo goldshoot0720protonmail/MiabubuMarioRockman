@@ -1,0 +1,545 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288" width="100%" height="100%" style="background:#0c0f14;cursor:pointer">
+<title>茶裡有榜首味</title>
+<desc>仿 Qwen-SVG 的單檔有聲動畫：水獺喝了一口茶，「咦？茶裡有榜首味！」接著茶裡跳出一頂皇冠。</desc>
+<!-- CodeImage：以 <path>、漸層與 <g> 畫出房間、水獺與茶杯 -->
+<!-- CodeVideo：<animateTransform>、<animate>、<set> 依秒數寫動作，總長 4.4 秒 -->
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3c3a1"/><stop offset="1" stop-color="#899c7c"/></linearGradient>
+  <linearGradient id="wainscot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74876a"/><stop offset="1" stop-color="#5f7157"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc7e6"/><stop offset=".6" stop-color="#e4f0e8"/><stop offset="1" stop-color="#fde6bd"/></linearGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c178"/><stop offset="1" stop-color="#5e9150"/></linearGradient>
+  <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9513a"/><stop offset=".3" stop-color="#d9825f"/><stop offset=".55" stop-color="#b65e41"/><stop offset=".8" stop-color="#de8c68"/><stop offset="1" stop-color="#a24c33"/></linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9764"/><stop offset="1" stop-color="#9c6338"/></linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+  <radialGradient id="fur" cx=".42" cy=".3" r=".8"><stop offset="0" stop-color="#a57352"/><stop offset="1" stop-color="#6a4029"/></radialGradient>
+  <radialGradient id="face" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#f7ead4"/><stop offset="1" stop-color="#e0c6a2"/></radialGradient>
+  <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4d6bd"/><stop offset=".35" stop-color="#fffaf1"/><stop offset="1" stop-color="#d3c1a2"/></linearGradient>
+  <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2e08a"/><stop offset="1" stop-color="#9fbb58"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a6"/><stop offset=".45" stop-color="#ffcf45"/><stop offset="1" stop-color="#d98d17"/></linearGradient>
+  <linearGradient id="celadon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7eac97"/><stop offset=".4" stop-color="#bfe0cf"/><stop offset="1" stop-color="#6f9d88"/></linearGradient>
+  <radialGradient id="vignette" cx=".5" cy=".42" r=".72"><stop offset=".62" stop-color="#0c0f14" stop-opacity="0"/><stop offset="1" stop-color="#0c0f14" stop-opacity=".5"/></radialGradient>
+  <clipPath id="glass"><rect x="172" y="28" width="168" height="136"/></clipPath>
+  <clipPath id="mouth-clip"><ellipse cx="256" cy="132.5" rx="6.5" ry="1"><animate attributeName="ry" dur="4.4s" fill="freeze" values="0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;5;5.7;6;6;5.9;4.9;2.4;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;2.7;3.6;5.5;5.4;5.1;5.3;6;5.9;5.1;6;5.7;4.9;2;2.6;5.6;5.3;5.7;3.5;3;5.2;5.3;5;4;4.6;5.8;5.6;4.9;4.2;3.4;1.6;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8"/></ellipse></clipPath>
+  <path id="sparkle" d="M0-6L1.4-1.4 6 0 1.4 1.4 0 6-1.4 1.4-6 0-1.4-1.4Z" fill="#fff7c8"/>
+</defs>
+<g id="room">
+  <rect width="512" height="288" fill="url(#wall)"/>
+  <rect y="178" width="512" height="40" fill="url(#wainscot)"/>
+  <path d="M0 178H512" stroke="#5c6d52" stroke-width="2"/>
+  <path d="M40 182V218M120 182V218M200 182V218M312 182V218M392 182V218M472 182V218" stroke="#5c6d52" stroke-width="1.2" opacity=".6"/>
+  <g id="window">
+    <rect x="164" y="20" width="184" height="152" rx="3" fill="#efe5cf"/>
+    <g clip-path="url(#glass)">
+      <rect x="172" y="28" width="168" height="136" fill="url(#sky)"/>
+      <circle cx="306" cy="60" r="20" fill="#fff6d2" opacity=".35"/>
+      <circle cx="306" cy="60" r="12" fill="#fff6d2"/>
+      <g fill="#fff" opacity=".9">
+        <path d="M184 62q4-8 12-5 5-7 13-1 8-1 8 6H184z"/>
+        <path d="M262 46q3-6 9-4 4-5 10 0 6 0 6 4h-25z"/>
+      </g>
+      <path d="M172 116q30-22 64-10t60-8 44 6V164H172z" fill="#a9c8b8"/>
+      <path d="M172 136q40-22 88-8t80-6V164H172z" fill="url(#hill)"/>
+      <g fill="none" stroke="#4f8044" stroke-width="2.2" stroke-linecap="round" opacity=".55">
+        <path d="M174 146q40-18 86-6t80-4"/>
+        <path d="M174 155q42-16 88-4t78-3"/>
+        <path d="M174 163q42-13 90-2t76-2"/>
+      </g>
+    </g>
+    <path d="M256 28V164M172 98H340" stroke="#efe5cf" stroke-width="5"/>
+    <rect x="172" y="28" width="168" height="136" fill="none" stroke="#cdbd9c" stroke-width="1.5"/>
+    <rect x="156" y="168" width="200" height="9" rx="2" fill="#e9dcc0"/>
+    <rect x="158" y="176" width="196" height="3" fill="#b4a27d"/>
+  </g>
+  <g id="curtain-l">
+    <path d="M136 12H198C196 52 186 96 172 124 184 150 196 182 200 216H128C132 182 142 150 152 124 144 94 138 54 136 12Z" fill="url(#curtain)"/>
+    <g fill="none" stroke="#9c4a30" stroke-width="1.4" opacity=".55">
+      <path d="M152 14C154 60 158 100 160 122M178 14C176 60 170 100 166 122"/>
+      <path d="M158 128C152 160 146 190 144 216M168 128C174 160 180 190 184 216"/>
+    </g>
+    <rect x="148" y="120" width="30" height="8" rx="4" fill="#e7bd5a"/>
+    <path d="M163 128v10" stroke="#e7bd5a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <use href="#curtain-l" transform="matrix(-1 0 0 1 512 0)"/>
+  <rect x="124" y="8" width="264" height="5" rx="2.5" fill="#7a5a3e"/>
+  <circle cx="124" cy="10.5" r="4.5" fill="#9b7452"/>
+  <circle cx="388" cy="10.5" r="4.5" fill="#9b7452"/>
+  <g id="scroll">
+    <path d="M72 20V30" stroke="#6b4a32"/>
+    <rect x="52" y="30" width="40" height="5" rx="2" fill="#6b4a32"/>
+    <rect x="55" y="35" width="34" height="92" fill="#f3ead5"/>
+    <rect x="58" y="38" width="28" height="86" fill="none" stroke="#c9b48c" stroke-width=".8"/>
+    <text x="72" y="80" font-size="24" text-anchor="middle" fill="#3b2a1f" font-weight="700" font-family="'Songti TC','Noto Serif TC','PMingLiU',serif">茶</text>
+    <rect x="75" y="104" width="7" height="7" fill="#c0392b"/>
+    <rect x="52" y="127" width="40" height="5" rx="2" fill="#6b4a32"/>
+  </g>
+  <g id="shelf">
+    <rect x="398" y="110" width="88" height="5" rx="1.5" fill="#86603f"/>
+    <path d="M410 115l6 10M474 115l-6 10" stroke="#86603f" stroke-width="2.5"/>
+    <path d="M412 96h20l-3 14h-14z" fill="#c8704a"/>
+    <path d="M422 96c-8-6-14-14-12-22 6 4 10 12 12 22zM422 96c2-10 8-18 16-20 0 9-7 16-16 20zM422 96c-2-8 0-16 4-22 3 7 1 15-4 22z" fill="#6f9f58"/>
+    <rect x="448" y="86" width="22" height="24" rx="3" fill="#3f6e5e"/>
+    <rect x="446" y="82" width="26" height="6" rx="2" fill="#2f5548"/>
+    <rect x="451" y="92" width="16" height="11" rx="1.5" fill="#efe2c2"/>
+    <text x="459" y="101" font-size="8" text-anchor="middle" fill="#2f5548" font-weight="700" font-family="'Songti TC','Noto Serif TC',serif">茶</text>
+  </g>
+</g>
+<g id="light">
+  <g fill="url(#beam)" opacity=".16">
+    <animate attributeName="opacity" values=".12;.2;.12" dur="4.4s" repeatCount="indefinite"/>
+    <path d="M226 28h34L150 288H92z"/>
+    <path d="M284 28h18L216 288h-38z"/>
+  </g>
+  <g fill="#fff8de" opacity=".7">
+    <circle cx="198" cy="110" r="1"><animateTransform attributeName="transform" type="translate" values="0 0;-8 12;0 0" dur="4.4s" repeatCount="indefinite"/></circle>
+    <circle cx="214" cy="150" r=".8"><animateTransform attributeName="transform" type="translate" values="0 0;6 -10;0 0" dur="3.7s" repeatCount="indefinite"/></circle>
+    <circle cx="180" cy="196" r="1.1"><animateTransform attributeName="transform" type="translate" values="0 0;-6 -8;0 0" dur="4.1s" repeatCount="indefinite"/></circle>
+    <circle cx="246" cy="62" r=".8"><animateTransform attributeName="transform" type="translate" values="0 0;5 9;0 0" dur="3.3s" repeatCount="indefinite"/></circle>
+  </g>
+</g>
+<g id="otter" aria-label="喝茶的水獺">
+  <!-- CodeImage：棕色水獺，奶油色臉與肚皮、綠色圍巾，以路徑與漸層繪成 -->
+  <path id="tail" d="M300 264C342 264 372 246 380 222C384 211 373 207 369 218C361 238 336 248 306 250Z" fill="#5a3522"/>
+  <path id="body" d="M222 150C196 160 186 214 190 288H322C326 214 316 160 290 150Z" fill="url(#fur)"/>
+  <ellipse id="belly" cx="256" cy="242" rx="40" ry="54" fill="#e9d3b0"/>
+  <g id="scarf">
+    <path d="M214 145Q256 166 298 145L300 158Q256 181 212 158Z" fill="#4f8f6b"/>
+    <path d="M226 153.5l3 9M244 158l2 9.5M266 158l-2 9.5M286 153.5l-3 9" stroke="#e8dcc0" stroke-width="3"/>
+    <path d="M282 160L295 189L285 192L276 163Z" fill="#457f5f"/>
+    <path d="M286 191.5l-1 5M290 190.5l0 5M294 189.5l1 5" stroke="#457f5f" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="head-move">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 2.5;0 2.5;0 0;0 -5;0 -2;0 0;0 0;0 3;0 -1.5;0 0;0 0" dur="4.4s" fill="freeze" keyTimes="0;0.0273;0.0727;0.1545;0.1909;0.2091;0.2841;0.3636;0.75;0.7682;0.8;0.8364;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g id="head-tilt">
+      <animateTransform attributeName="transform" type="rotate" values="0 256 150;0 256 150;2 256 150;2 256 150;0 256 150;-10 256 150;-10 256 150;4 256 150;0 256 150;0 256 150;-3 256 150;-3 256 150;5 256 150;-3 256 150;2 256 150;0 256 150;0 256 150" dur="4.4s" fill="freeze" keyTimes="0;0.0273;0.0727;0.1545;0.1955;0.2227;0.2955;0.3409;0.3818;0.6591;0.7045;0.75;0.7773;0.8136;0.85;0.8864;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+      <g id="head-bob">
+        <animateTransform attributeName="transform" type="translate" dur="4.4s" fill="freeze" values="0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0.3;0 0.8;0 1.2;0 1.4;0 1.4;0 1.3;0 0.9;0 0.4;0 0.1;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0.1;0 0.3;0 0.7;0 1;0 1.2;0 1.1;0 1.2;0 1.3;0 1.3;0 1.3;0 1.3;0 1.2;0 0.8;0 0.5;0 0.6;0 0.9;0 1.2;0 1;0 0.8;0 0.7;0 0.9;0 1.1;0 1;0 0.9;0 1;0 1.2;0 1.2;0 1;0 0.8;0 0.5;0 0.2;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0"/>
+        <g id="ears">
+          <circle cx="212" cy="80" r="11" fill="#6b412a"/><circle cx="212" cy="80" r="5.5" fill="#3e2518"/>
+          <circle cx="300" cy="80" r="11" fill="#6b412a"/><circle cx="300" cy="80" r="5.5" fill="#3e2518"/>
+        </g>
+        <ellipse id="skull" cx="256" cy="110" rx="52" ry="45" fill="url(#fur)"/>
+        <path id="face-mask" d="M214 120C212 100 226 92 240 98C248 102 264 102 272 98C286 92 300 100 298 120C298 144 278 154 256 154C234 154 214 144 214 120Z" fill="url(#face)"/>
+        <g id="brows" fill="#efdcbc"><ellipse cx="236" cy="91" rx="5" ry="3"/><ellipse cx="276" cy="91" rx="5" ry="3"/></g>
+        <g id="blush" fill="#ef8f7f" opacity=".35">
+          <animate attributeName="opacity" values=".35;.35;.7;.7" dur="4.4s" fill="freeze" keyTimes="0;0.75;0.7955;1"/>
+          <ellipse cx="222" cy="130" rx="7" ry="4"/><ellipse cx="290" cy="130" rx="7" ry="4"/>
+        </g>
+        <g id="eyes-open">
+          <set attributeName="opacity" to="0" begin="0.3s"/>
+          <set attributeName="opacity" to="1" begin="0.72s"/>
+          <set attributeName="opacity" to="0" begin="0.88s"/>
+          <set attributeName="opacity" to="1" begin="1.32s"/>
+          <set attributeName="opacity" to="0" begin="3.32s"/>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0;0 0;1 2.5;1 2.5;0 0;0 0;0 -2.5;0 -2.5" dur="4.4s" fill="freeze" keyTimes="0;0.3;0.3295;0.3682;0.3977;0.6591;0.6932;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+            <ellipse cx="236" cy="108" rx="5.2" ry="6.6" fill="#22140d"/><circle cx="238" cy="105.4" r="1.9" fill="#fff"/>
+            <ellipse cx="276" cy="108" rx="5.2" ry="6.6" fill="#22140d"/><circle cx="278" cy="105.4" r="1.9" fill="#fff"/>
+          </g>
+        </g>
+        <g id="eyes-sip" opacity="0" fill="none" stroke="#22140d" stroke-width="2.2" stroke-linecap="round">
+          <set attributeName="opacity" to="1" begin="0.3s"/>
+          <set attributeName="opacity" to="0" begin="0.72s"/>
+          <path d="M230 107Q236 112 242 107M270 107Q276 112 282 107"/>
+        </g>
+        <g id="eyes-wide" opacity="0">
+          <set attributeName="opacity" to="1" begin="0.88s"/>
+          <set attributeName="opacity" to="0" begin="1.32s"/>
+          <path d="M227 92Q236 84 245 91M267 91Q276 84 285 92" fill="none" stroke="#3e2518" stroke-width="2" stroke-linecap="round"/>
+          <g fill="#fff" stroke="#22140d" stroke-width="1.4"><circle cx="236" cy="107" r="8.5"/><circle cx="276" cy="107" r="8.5"/></g>
+          <g fill="#22140d"><circle cx="236" cy="107.5" r="4.2"/><circle cx="276" cy="107.5" r="4.2"/></g>
+          <g fill="#fff"><circle cx="237.6" cy="105.8" r="1.4"/><circle cx="277.6" cy="105.8" r="1.4"/></g>
+        </g>
+        <g id="eyes-happy" opacity="0" fill="none" stroke="#22140d" stroke-width="2.4" stroke-linecap="round">
+          <set attributeName="opacity" to="1" begin="3.32s"/>
+          <path d="M230 110Q236 102 242 110M270 110Q276 102 282 110"/>
+        </g>
+        <g id="whiskers" stroke="#fbf3e4" stroke-width="1" stroke-linecap="round" opacity=".9">
+          <path d="M231 126L205 121M231 130L203 131M232 134L207 140M281 126L307 121M281 130L309 131M280 134L305 140"/>
+        </g>
+        <g id="whisker-dots" fill="#9b7257"><circle cx="243" cy="127" r=".9"/><circle cx="239" cy="130.5" r=".9"/><circle cx="244" cy="132" r=".9"/><circle cx="269" cy="127" r=".9"/><circle cx="273" cy="130.5" r=".9"/><circle cx="268" cy="132" r=".9"/></g>
+        <g id="mouth-closed" fill="none" stroke="#3a2218" stroke-width="1.6" stroke-linecap="round">
+          <set attributeName="opacity" to="0" begin="0.93s"/>
+          <set attributeName="opacity" to="1" begin="1.3s"/>
+          <set attributeName="opacity" to="0" begin="1.58s"/>
+          <set attributeName="opacity" to="1" begin="2.82s"/>
+          <set attributeName="opacity" to="0" begin="3.32s"/>
+          <path d="M249 129Q252.5 133 256 129Q259.5 133 263 129"/>
+        </g>
+        <g id="mouth-open" opacity="0">
+          <set attributeName="opacity" to="1" begin="0.93s"/>
+          <set attributeName="opacity" to="0" begin="1.3s"/>
+          <set attributeName="opacity" to="1" begin="1.58s"/>
+          <set attributeName="opacity" to="0" begin="2.82s"/>
+          <g clip-path="url(#mouth-clip)">
+            <rect x="248" y="124" width="16" height="17" fill="#5b1f1d"/>
+            <ellipse cx="256" cy="139" rx="5.5" ry="3.6" fill="#e07a73"/>
+          </g>
+          <ellipse cx="256" cy="132.5" rx="6.5" ry="1" fill="none" stroke="#3a2218" stroke-width="1.2"><animate attributeName="ry" dur="4.4s" fill="freeze" values="0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;5;5.7;6;6;5.9;4.9;2.4;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;2.7;3.6;5.5;5.4;5.1;5.3;6;5.9;5.1;6;5.7;4.9;2;2.6;5.6;5.3;5.7;3.5;3;5.2;5.3;5;4;4.6;5.8;5.6;4.9;4.2;3.4;1.6;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8;0.8"/></ellipse>
+        </g>
+        <g id="mouth-smile" opacity="0">
+          <set attributeName="opacity" to="1" begin="3.32s"/>
+          <path d="M247.5 128.5Q256 141 264.5 128.5Q256 131 247.5 128.5Z" fill="#5b1f1d" stroke="#3a2218" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M251.5 134.6Q256 132.4 260.5 134.6Q256 138.6 251.5 134.6Z" fill="#e07a73"/>
+        </g>
+        <g id="nose">
+          <path d="M256 124V129" stroke="#3a2218" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M249 117Q256 113 263 117Q263 123 256 125Q249 123 249 117Z" fill="#2b1810"/>
+          <ellipse cx="253.5" cy="116.6" rx="2.2" ry="1.1" fill="#fff" opacity=".55"/>
+        </g>
+        <g id="crown" opacity="0">
+  <set attributeName="opacity" to="1" begin="3.3s"/>
+  <animateMotion path="M256 196C258 140 330 70 256 68" begin="3.3s" dur="0.45s" fill="freeze" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines="0.3 0 0.3 1"/>
+  <g>
+    <animateTransform attributeName="transform" type="scale" values="0.5;1;1.2 0.8;1" keyTimes="0;0.6;0.8;1" begin="3.3s" dur="0.75s" fill="freeze"/>
+    <path d="M-15 0V-14L-7.5-6 0-17 7.5-6 15-14V0Z" fill="url(#gold)" stroke="#b06f12" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="-15" y="-3.6" width="30" height="3.6" fill="#e9a21f" stroke="#b06f12" stroke-width=".8"/>
+    <circle cx="0" cy="-7.6" r="2.3" fill="#e2463b"/>
+    <g fill="#fff3a6"><circle cx="-15" cy="-14.5" r="1.8"/><circle cx="0" cy="-17.5" r="1.8"/><circle cx="15" cy="-14.5" r="1.8"/></g>
+  </g>
+</g>
+<g id="sparkles" opacity="0">
+  <set attributeName="opacity" to="1" begin="3.3s"/>
+  <use href="#sparkle" transform="translate(230 58)"><animateTransform attributeName="transform" type="scale" values="0.2;1;0.2" begin="3.3s" dur="0.8s" repeatCount="indefinite" additive="sum"/></use>
+  <use href="#sparkle" transform="translate(284 50)"><animateTransform attributeName="transform" type="scale" values="0.2;1.2;0.2" begin="3.5s" dur="0.8s" repeatCount="indefinite" additive="sum"/></use>
+  <use href="#sparkle" transform="translate(262 36)"><animateTransform attributeName="transform" type="scale" values="0.2;0.8;0.2" begin="3.7s" dur="0.8s" repeatCount="indefinite" additive="sum"/></use>
+</g>
+      </g>
+    </g>
+  </g>
+</g>
+<g id="arms" fill="none" stroke="#704329" stroke-width="14" stroke-linecap="round">
+  <path d="M224 170Q204 196 234 199">
+    <animate attributeName="d" values="M224 170Q204 196 234 199;M224 170Q204 196 234 199;M224 170Q200 166 234 155;M224 170Q200 166 234 155;M224 170Q204 196 234 199;M224 170Q204 196 234 199" dur="4.4s" fill="freeze" keyTimes="0;0.0227;0.0682;0.1545;0.1955;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+  </path>
+  <path d="M288 170Q308 196 278 199">
+    <animate attributeName="d" values="M288 170Q308 196 278 199;M288 170Q308 196 278 199;M288 170Q312 166 278 155;M288 170Q312 166 278 155;M288 170Q308 196 278 199;M288 170Q308 196 278 199" dur="4.4s" fill="freeze" keyTimes="0;0.0227;0.0682;0.1545;0.1955;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+  </path>
+</g>
+<g id="cup">
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -44;0 -44;0 0;0 0" dur="4.4s" fill="freeze" keyTimes="0;0.0227;0.0682;0.1545;0.1955;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+  <g id="steam" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+    <path d="M249 174q-4-5 0-10t0-10" opacity="0">
+      <animate attributeName="opacity" values="0;.7;0" dur="2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 2;0 -8" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M262 172q4-5 0-10t0-10" opacity="0">
+      <animate attributeName="opacity" values="0;.7;0" begin="1s" dur="2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 2;0 -8" begin="1s" dur="2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <path id="cup-body" d="M234 182H278L273 206Q256 214 239 206Z" fill="url(#celadon)" stroke="#5d8c78" stroke-width="1"/>
+  <path d="M236.6 190Q256 196 275.4 190" fill="none" stroke="#e9c46a" stroke-width="1.6"/>
+  <ellipse cx="256" cy="182" rx="22" ry="5" fill="#eaf4ec" stroke="#8fb8a4" stroke-width="1"/>
+  <ellipse id="tea-surface" cx="256" cy="182.6" rx="18.5" ry="3.6" fill="url(#tea)"/>
+  <ellipse id="ripple" cx="256" cy="182.6" rx="4" ry="1" fill="none" stroke="#fdf6cf" stroke-width="1.4" opacity="0">
+    <animate attributeName="rx" values="4;19" begin="3.3s" dur="0.4s" fill="freeze"/>
+    <animate attributeName="ry" values="1;3.6" begin="3.3s" dur="0.4s" fill="freeze"/>
+    <animate attributeName="opacity" values="1;0" begin="3.3s" dur="0.4s" fill="freeze"/>
+  </ellipse>
+  <g id="paws">
+    <ellipse cx="234" cy="196" rx="7.5" ry="8" fill="#5f3823"/>
+    <ellipse cx="278" cy="196" rx="7.5" ry="8" fill="#5f3823"/>
+    <path d="M236 191.5h4M236 195.5h4.5M236 199.5h4M276 191.5h-4M276 195.5h-4.5M276 199.5h-4" stroke="#3f2416" stroke-width="1" stroke-linecap="round"/>
+  </g>
+</g>
+<g id="pop-lines" visibility="hidden" stroke="#fff" stroke-width="3.2" stroke-linecap="round">
+  <set attributeName="visibility" to="visible" begin="0.9s"/>
+  <set attributeName="visibility" to="hidden" begin="1.45s"/>
+  <path d="M196 74l-11-9M190 90l-14-3M206 60l-6-12"/>
+</g>
+<g id="huh" transform="translate(326 72)" visibility="hidden">
+  <set attributeName="visibility" to="visible" begin="0.96s"/>
+  <set attributeName="visibility" to="hidden" begin="1.8s"/>
+  <g>
+    <animateTransform attributeName="transform" type="scale" values="0;1.25;1" keyTimes="0;0.6;1" begin="0.96s" dur="0.22s" fill="freeze"/>
+    <text y="11" font-size="34" font-weight="900" text-anchor="middle" fill="#fff" stroke="#1b2a49" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="'Arial Rounded MT Bold','PingFang TC',sans-serif">?</text>
+  </g>
+</g>
+<rect id="vignette-layer" width="512" height="288" fill="url(#vignette)" pointer-events="none"/>
+<!-- CodeLanguage：字幕依語音的起音時間逐字彈出 -->
+<g id="subtitle" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#f4fbff" stroke="#16324f" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+  <g transform="translate(184.5 264)" visibility="hidden"><set attributeName="visibility" to="visible" begin="0.96s"/><g><animateTransform attributeName="transform" type="scale" values="0.3;1.18;1" keyTimes="0;0.6;1" begin="0.96s" dur="0.2s" fill="freeze"/><text y="8">咦</text></g></g>
+  <g transform="translate(217.5 264)" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.63s"/><g><animateTransform attributeName="transform" type="scale" values="0.3;1.18;1" keyTimes="0;0.6;1" begin="1.63s" dur="0.2s" fill="freeze"/><text y="8">茶</text></g></g>
+  <g transform="translate(239.5 264)" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.78s"/><g><animateTransform attributeName="transform" type="scale" values="0.3;1.18;1" keyTimes="0;0.6;1" begin="1.78s" dur="0.2s" fill="freeze"/><text y="8">裡</text></g></g>
+  <g transform="translate(261.5 264)" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.93s"/><g><animateTransform attributeName="transform" type="scale" values="0.3;1.18;1" keyTimes="0;0.6;1" begin="1.93s" dur="0.2s" fill="freeze"/><text y="8">有</text></g></g>
+  <g transform="translate(283.5 264)" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.13s"/><g><animateTransform attributeName="transform" type="scale" values="0.3;1.18;1" keyTimes="0;0.6;1" begin="2.13s" dur="0.2s" fill="freeze"/><text y="8" fill="#ffd54a">榜</text></g></g>
+  <g transform="translate(305.5 264)" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.33s"/><g><animateTransform attributeName="transform" type="scale" values="0.3;1.18;1" keyTimes="0;0.6;1" begin="2.33s" dur="0.2s" fill="freeze"/><text y="8" fill="#ffd54a">首</text></g></g>
+  <g transform="translate(327.5 264)" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.51s"/><g><animateTransform attributeName="transform" type="scale" values="0.3;1.18;1" keyTimes="0;0.6;1" begin="2.51s" dur="0.2s" fill="freeze"/><text y="8">味</text></g></g>
+</g>
+<g id="hint" display="none" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <rect x="350" y="10" width="152" height="24" rx="12" fill="#10151f" opacity=".72"/>
+  <text id="hint-text" x="426" y="26.4" font-size="12" fill="#fff" text-anchor="middle">點一下畫面播放聲音</text>
+</g>
+<!-- CodeAudio：<cosine> 為各窗量化 MDCT 係數，<band> 為噪聲能量包絡，由下方 <script> 解碼後以 Web Audio 播放 -->
+<metadata id="code-audio">
+<audio xmlns="urn:audio-mdct" profile="mdct-r16000-h512-q9" rate="16000" samples="70400" duration="4.4s" noiseGain="0.7" peak="0.99">
+<g id="mdct-main">
+<g at="0.768s" gainDb="-12">
+<cosine at="0.96s" gainOffsetDb="-10" bins="0:-2,-1,1,1,0,-1,-1,0,1,0,-1,-1,1,2,-1,-5,-7,-9,-8,-6,-2,2,1,-2,-1,0,-1,1,1,1,-1,0,3,4,4,3,1,-2,-2,0,1,0,-1,-1 50:1,1,1,0,-1,-1 67:-1 238:-1 254:-1,0,1,1,1,1 262:-1,-1,-1 267:1,1 273:1,1,1 287:-1,-1,-1,-1 307:-1,-1 321:1,1,1 327:1,1 339:1,1,1 344:1 353:-1 358:-1,-1,-1,-1,-1,-1,-1 367:-1,-1,-1,-1,-1,0,1,1,1,1,1 384:-1,-1,-1,-1,-1,-1"/>
+<cosine at="0.992s" gainOffsetDb="0" bins="11:-1,-1,2,2,-2,0,9,-3,2,-1,-1 26:1 29:-1,0,1,2,5,2,1,-1 48:-1,-1,-2,1 236:1,1,-1,0,-1,1,-1,0,-1,0,1,1,1,1,1,1,1,-1,-1,1,-1,1,0,1 262:-1,-1,-1,-1,-1,-1,-1,-1,-1,1,0,1,-1 279:1,1,1,1,1,0,1,1,-1 291:1 297:-1 303:1,1 310:-1 319:-1,-1 328:1,0,1,0,1,1 337:1,-1 342:1 345:-1 348:-1,-1 354:1,1 360:1,1,-1,0,-1,1 370:1,1,-1 375:1,0,1,0,-1,0,-1,1 388:1 392:-1"/>
+</g>
+<g at="1.024s" gainDb="-9">
+<cosine at="1.024s" gainOffsetDb="-2" bins="10:1,-1,-1,1,2,5,9,-4,3,-1,-1 29:-1,-1,0,-5,-4,1,1 48:2,1 239:-1,-2,-1,0,-1,-1,2,-1,0,-1,1 253:1,0,1,2,2,1,1,2,-2,-1,1,0,1,-1,1 271:-1,-2,-1,-1,-1,-1,1 289:-1,-1,0,-1,0,1 304:1,1 309:-1,0,1 314:-1,1 321:1,1 325:1,-1 332:1 337:-1,-1 343:-1 347:1,-1,-1 352:1,-1,-2,-1,0,-1,1,1,1 363:-1,-1,1 369:1,1,1 375:1,1,-1,0,-1,-1,1,-1,0,-1 390:1,1 396:-1 402:-1 452:1"/>
+<cosine at="1.056s" gainOffsetDb="-4" bins="11:1,0,-1,-2,9,4,-4,1,2,0,-1 31:-3,-6,4,-2,-2,-1 47:1,-1,-2,-1 239:-1,2,0,-2,-2,1 247:1,1,2,1,0,-1,-1,-1,1,-2,-1,3,0,-2,0,-1,-2,-2,-2,-2,-1,-1 272:2,-2,-1,1,1 289:1,-2,0,1 296:1 303:1,0,2,-1,-1 312:1,1,1,1 322:2,-1,-1 330:1,2,1,1,1 337:-1 341:-1 344:-1,1,1,1,0,1,-1,0,-2,-2,-1 361:-1,0,-1,-1,-1,-1,-1,0,1,1,0,2,1 377:1,1,0,-1 384:1,1 388:-1 396:1"/>
+<cosine at="1.088s" gainOffsetDb="0" bins="14:-2,3,-9,1,0,-2 30:1,-2,3,-6,-2,-1,-2 50:-1,1 234:-1,1,1,-2,-1,-1,-2,-1,-1,-1,1,-1,1,-1,2,-2,1,-2,2,1,-2,-1,-1,-2,-2,-1,-1,1 269:2,-1,-1,0,-1,-1 281:1,-1 285:1,-1,-1,1 291:1,1 298:-1,1 302:-1,0,1 309:-1 320:1,0,-1,0,-1,-1 329:-1 332:-1,-1 336:1,-1,0,1,0,1,0,1,0,-1,0,-1,1,-1 352:1,-1,-1,-1,0,-1 361:-1 367:1,0,1,-1,-1,1,-1,1,-1,-1 382:-1 386:-1,-1,1 393:-1"/>
+<cosine at="1.12s" gainOffsetDb="-5" bins="0:-1 12:1,1,-2,-3,9,-8,-5,-1,1,1 30:-1,1,2,-4,5,5,2,0,-1 50:1,-2,1 224:-1 241:-1,-4,-2 253:1,-1,1,0,-1,1,3,-3,-2 273:-1,1,-2,2,1,-1 292:-1,1,2,-1 307:1,-1,1,-1,2,1,-1 324:1,-1,1,-1,2,2 337:-1,-1,1,0,-2,0,-1,-1,2,-1 349:1 354:-1,-1,2,2,-2,0,-1,1,0,-1,2,2,2,-1 370:-2,-2 374:-1,-2,0,-1,0,1,0,1,-1,0,1,-1,1,-1 390:-1,-1 397:1,1 432:-1 449:-1"/>
+<cosine at="1.152s" gainOffsetDb="0" bins="7:1 11:1,0,-1,-1,1,-3,9,1,3,1,-1,-1 30:-1,0,1,1,3,-4,-1,-1,0,1 51:-1,1,1,1 225:-1,1 241:-1,2,-2,-1,0,1,0,1,1,1,1,1,1,1 258:-1,2,-2,2 266:-1,-1,-1 276:-1,2,-1,0,1 283:1 293:1,-1,1,0,-1 303:1 311:1,-1,1,1 320:-1 328:-1,1,-1 337:-1,0,-1 345:-1,0,1,0,-1 352:-1 356:1,0,-1,1,-1,2,-1,1,-1,0,1,1 370:1,-1,1,-1,1,-1,-1,-1,-1 381:-1,1,-1,1 388:1,0,1 399:-1 451:-1"/>
+<cosine at="1.184s" gainOffsetDb="-10" bins="1:1 7:1,-1 12:-1,0,3,-3,-1,8,9,-7,-3,-1,0,-1,-1 28:-1,1,1,0,-1,2,-3,3,-5,4,2,1,1 50:1,-1,1,0,1,-1,1,1 238:-1,1,-1 244:1,-1,1,-2,1,-1 255:-1,1,-1,1 262:-1,1,0,1,-1 276:-1,1 281:-1,0,1 286:-1 291:1,-1,1 298:1,-1,1,-1,1 311:-1,1 332:-1,0,-1,1,0,1,-1,1,-1,1,-1,1 347:1,-1 352:1,-1,1,-1,0,1,-1 362:-1,0,1,-2,1 369:1,-1,1,-1,-1,1,-1 384:1,-1"/>
+<cosine at="1.216s" gainOffsetDb="-13" bins="0:-1,1,-1,0,-1,1,0,1,-1,1,1,-1,1,1,2,-2,-2,5,-9,8,-4,3,1,1,-1,1,1,-1,-1,-1,0,-1,-1,1,-1,-1,1,-2,2,-1,-1,1 45:1,1 49:1 55:-1,1,-1,1,-1 233:1 245:1,-1,1,-1 263:-1,0,1,-1,1 282:1 351:-1 369:1,-1"/>
+<cosine at="1.248s" gainOffsetDb="-39" bins="2:-1,0,1,-2,1 10:-2,3,-3,2,-4,6,-6,2,7,-9,7,-3,-5,5,-3,3,-4,4,-3,2,-2,2,0,-1,1,-2,2,-2,2,-1,2,-2,2,-2,2,-1,1 49:1,-2,2,-2,2,-2,2,-2,1 63:-1,1,-1,1,-1,1,-1,1,-1,1 76:-1,1,-1,1,-1,1,-1,1,-1 90:1,-1,1,-1,1,-1,1,-1 104:-1,1,-1,1,-1,1,-1 118:1,-1,1,-1,1,-1 133:1,-1,1,-1 147:-1,1,-1"/>
+</g>
+<g at="1.536s" gainDb="-15">
+<cosine at="1.6s" gainOffsetDb="-21" bins="240:-4,-4 255:4,4,4 262:4,4 271:4,4 275:-4 295:-5,-7,-7,-6,-4 306:-4,-5,-5 311:-4,-6,-6,-5,0,-5,-6,-6,-5 323:-4,-4 332:-4,-5,-5 338:-5,-5,0,4,5,5,4,4,5,5,4,0,-4 356:4,6,6,0,-4,-4,-4 366:4,5,5,6,8,8,8,7,4,0,-5,-7,-8,-9,-8,-5 387:5,5 391:-4,-5,-6,-5 397:4,5,5,5,4 414:4,4 446:4,4,4,4,4,4,5,5,5,5 458:-4 461:5,5,5 470:-5,-6,-5 475:4,5,4"/>
+<cosine at="1.632s" gainOffsetDb="-21" bins="159:5,4 170:-4 235:-4 239:-5,0,5,-5,0,-5 247:4 251:-5 256:5,0,5 266:-5,0,5,-6 273:-6,6,-4,0,6 280:-5 283:7 286:6,0,-4,0,5,5 295:-6,7,4,-5,0,-6,0,-4,0,5 307:4 311:-5,0,7,-7,6 319:-6,5,0,-5 325:-4,5 330:-5 334:-7,5,0,-4,5,0,-5,6,-4 348:-6,6,-5,6,-6,0,7,0,-6,0,6,-8,8,0,5,0,-8,9,0,-8,5,8,-8,-5,5,0,-5 377:4,0,4,-7,6 385:6 393:4 444:-5 449:5 455:-4 458:-5,7,-8,4,5,0,-5,6,-5,5,0,-6,5 473:5,-5,0,-4,6 480:-5,5"/>
+<cosine at="1.664s" gainOffsetDb="-10" bins="14:2,3,-2,-5,-5,5,9,9,7,2,-3,0,-2 30:-2,0,2 36:-2,0,3 41:-3,-3,-3 52:-2,2 57:2 61:2,2 78:-2,-4,-5,-5,-4,-2,2,0,2,-2 93:2,0,-2 98:4,5,6,6,5,5,3,-3 110:2 113:2 117:-3 120:-2,-3,-5,-4,-2 128:-2,0,2,0,-3,3,-2,-2,3,4,3,-4,-7,-7,-4,0,5,3,-3 152:-2,0,3,-3,-2,0,2,3,5,5,4,3,2,0,-2,2 219:2 224:2 239:-2 242:-2 260:2 269:2,-2 275:2 281:-2 284:2 289:2 292:2 297:2,2 304:-2,2"/>
+<cosine at="1.696s" gainOffsetDb="-3" bins="17:-2,2,-5,8,-4,3,-1 38:2,3,-4,3,-2 58:-4,-5,3,-3,2 78:2,-3,-3,2 95:-1,2,-3,-9,-7,6,-5,4,-2 117:-2,5,6,-4,4,-3,2 134:1,-2,-2,6,5,-8,4,-4,3,-3,2 156:1,-2,-5,-3,2,-2,1 178:2 216:1,2,-2,0,1 236:-1,-2,0,1,-2,1,-1 256:2,2,-1 261:-1 275:1,-2,-4,-1,1,-2,2,0,2,-1 289:2 294:1,-2,0,3,2,-2,1 311:-2,-1 316:2 319:2,0,-1,0,-1,-1 329:2 332:1 337:-2"/>
+<cosine at="1.728s" gainOffsetDb="-4" bins="17:-2,0,-5,9,5,2,-2,-2 38:-2,4,-4,-4,-3 57:-2,4,-5,0,4,3,2 79:4,-4,-4,-4,-3,-2 97:-4,7,-8,-5,5,6,6,5,3,2 117:2,-2,-4,5,3,-3,-5,-5,-4,-2 136:-2,5,-9,9,0,-5,-5,-4,-3,0,-2,-2,-2 157:-2,0,2,-3,0,2,2 217:2,-2,2 222:-2 237:-2,2 257:2,-2 276:2,-2,2,2,-3,0,2 285:-2,-2 290:2,2,2,0,-2,-2,0,-2,2,-2,0,2 304:-3,-2,2,2,0,2,0,2,0,2,0,2,2,2,0,-2"/>
+<cosine at="1.76s" gainOffsetDb="0" bins="17:-1,2,2,6,-9,-4 25:1 40:2,-2,-6,-3,-2 60:1,0,5,-4,-3,-1 78:-1,1,1,-3,3,2,-3,-2,-1 97:1,-1,-1,2,-3,3,-3,4,-3 118:1,-1,0,2,-2,3,-3,4,-4,0,1,1 132:-1,-1 138:1,0,-2,2,0,-2,3,-3,3,-1,-3,-1 165:1,-1,1,0,-1 228:-1,1 232:1 274:1,-2 278:-1,1,-1,1,-1,0,-1,1,-2,0,1,-1,2,-2,3,-2,-2,0,2,-1,2,-2,1 304:1,1,-1,0,1 311:1,-1 381:-1 390:-2,-1 400:1"/>
+</g>
+<g at="1.792s" gainDb="-10">
+<cosine at="1.792s" gainOffsetDb="-1" bins="3:-1,1,0,-1 12:1,-1,0,1,1,-1,-2,2,3,9,-4,2,1,-1 28:1,0,-1,1,0,-1 37:1,1,-1,-1,2,-2,3,-2 57:1,-1,0,-1,1,-2,2,-2,2,-1,-1 80:1,0,-1,1,-1,1,0,1,-1,1 107:-1,1,-1 126:1,-1,1,-1,1,-1,1,1,-1,1 147:1,0,-1,1,-1,0,1,-1,1,-1,0,1 274:1,-1 284:-1,1,-1,1 295:-1,1 307:-1,1,-1 366:1 376:-1,1,-1,1 382:-1 385:-1,1 394:-1,1,-1,0,1,-1"/>
+<cosine at="1.824s" gainOffsetDb="-2" bins="4:-1,1 9:-1,-1,0,1,-1,0,1,1,-1,1,2,-3,9,7,4,-1,-1,1,1,0,-1 39:-1,1,1,-2,-3,-2,-2,-1,1 53:-1,-1 63:1,1,0,1 216:1,1,1 229:1,1 237:1,1,1,1,0,-1 249:1,1,1 254:-1,-1,0,1,1,-1,-1,-2,-1,-1 272:1,1,1,1 280:1,1,1,1,1,1,0,-1 290:-1,-1,-1,-1,0,1 301:-1 348:-1,-1,-1,-1,-1 358:-1,-1,-1 363:-1 366:1 369:-1,-1 373:1,1 378:1,1,1,1 390:-1,-1,-1,-1 405:-1"/>
+<cosine at="1.856s" gainOffsetDb="0" bins="5:1,-1 11:-1 19:1,-1,6,9,0,-1 37:-1 40:-1,1,-1,3,-3 65:1,1 217:1,-1,1 239:-1,2,-3,-2,-1,-1,-1 255:1,-1,1,-1,0,1,-1,-2,3,3,2,1,1,-1 272:1,-1 279:-1,1,0,-1,1,1,-2,-2,-1,0,-1,0,1 294:1,-1,1,0,1,0,1 303:1 307:1,-1,-1,0,-1 327:-1,0,1 341:-1,-1 350:-1,-1,-1 360:-1 363:-1,-1,1,1,-1,0,1,-1 373:2,1,0,1,1 384:1,1,1,1,0,-1,1,-1,0,1,-1,-1,-1 406:-1,-1,0,1 416:1,1"/>
+<cosine at="1.888s" gainOffsetDb="-1" bins="4:1 19:-1,-2,5,9,-2,-1,1,0,-1 35:1,0,-1,0,1 43:2,-3,1 220:-1 240:1,-1,2,-3,-2,1,-1 261:-1,1,0,-2,-1,3,0,-1,1 283:1 286:1,-2,-1,1,0,-1,0,-1,1 299:1,-1 307:1,-1,1,-1,-1 317:1,0,1,0,-1,1 329:-1,1,-1,0,1,1 339:-1,-1,0,-1,1,-1,1,1,-1,-1,1,0,-1,1,-1,1,1,1 359:-1,0,1,-1,1,1,0,-1,1,0,-1,0,1,-1,1,1,-1,0,-1 381:-1,0,-1,1,1,1,0,1,0,1 394:1,-1,0,-1,1 418:1"/>
+<cosine at="1.92s" gainOffsetDb="-2" bins="4:1 11:1 16:-1,0,1,-1,-2,-2,9,-2,-1,1,1,-1,-1 37:1,-1,0,1,0,-1,1,-2,1 55:-1 66:-1 241:1,-1,0,-1,1,-1 262:-1,-1,1,-1,1,-1,1 287:-1,1,-1 311:1,-1 319:1,-1 323:-1,1 330:1,-1 334:1,-1,1 342:1,-1,1,0,1,-1 352:-1,0,1,-1,1,-1,1,0,-1,1,-1,1,0,-1,1,-1,1,0,1,1,-1 375:-1,1,-1,-1,1 383:-1,1,-1,0,1,0,-1,0,-1 398:1"/>
+<cosine at="1.952s" gainOffsetDb="-3" bins="3:1,1 12:1,-1,-1,0,-1,-2,-3,-4,-5,-9,6,-3,-1,1,0,-1,0,-1 32:-1,0,1,1,-1,-2,-2,-1,1,1,1,1,-1,1 55:1 225:1,1 234:1 237:1,0,1,0,-1,-1,0,1,1,1,1,-1,-1,-1,-1,-1,-1 256:-1 260:1,-1,0,-1,1,0,1 280:1 289:1,1 300:1 304:-1 355:1,-1 362:1,0,-1,-1 372:1 378:1 401:1"/>
+<cosine at="1.984s" gainOffsetDb="-4" bins="13:-1,2,3,5,6,9,7,-9,5,-3,1,1 30:1,0,-2,-4,-4,-5,-5,-6,-4,5,2,-2,-1,-1,1,1,-1,-2,0,2,3,3,3,3,2,3,2,0,-1 65:1,0,-1,-1,-1,-1,-1 132:1 136:-1,-1 219:1,1,0,1,0,-1,0,1 230:-1,1,1,0,-1 238:-2,0,2 243:1,-2,-1,1,0,1 252:1,1 258:-2 262:1,1,-1,-1 269:-1,-1 276:1,0,-1,0,-1,-1 289:1,0,-1 294:-1 298:-1 338:1 350:1,1 363:-1,1,1,-1,1 370:-1,1,1 375:-1,0,1 381:1,1,-1"/>
+<cosine at="2.016s" gainOffsetDb="-8" bins="11:2,2,3,5,9,-4,-5,4,3,-4,2,0,-2,-3,-2,2,4,4,-2,-6,-5,6,-4,-3,4,-3,0,3,-4,-4,-5,-5,-4,2,6,5,-5,-6,6,-3,-3,5,0,4,2,3,4,3,2,-3,-3,2,3,-2,-3,0,-3 70:-2,-2,-2,-2,0,2 79:3,2,0,2,2,2,2,2,2,0,-2,-2 95:2,2 99:-2,-3,-2,0,2,2,0,-2,-2 110:-2,-2 115:2,0,2,0,-2 122:2,0,-2,2,2,-2,0,2,-2 133:-2,2 146:2 263:2 268:-2,2 352:2"/>
+</g>
+<g at="2.048s" gainDb="-12">
+<cosine at="2.048s" gainOffsetDb="-8" bins="3:2 9:-1,0,5,2,-8,6,-3,0,2,-2,-2,2,2,3,5,9,8,-8,7,-6,5,-3,2,2,1,-3,-5,-6,3,7,-5,4,-3,4,-4,4,-3,-3,0,-4,-8,-8,5,2,-4,5,-4,3,-2,-1,3,3,3,-3,-4,3,0,-2,3,-3,2,0,1,2,3,4,-2,-3,3,-2,0,2,-2,2,-2,0,-2,0,4,2,-3,2,2,-3,4,-3,3,-3,3,-3 103:-2,2,-1 114:2,-2,0,1,-2 304:1,-1 317:1 340:1 355:-1 358:2"/>
+<cosine at="2.08s" gainOffsetDb="-11" bins="0:1,0,-1,0,1,0,-1,-1,2,-2,-2,9,-9,3,1,-1,0,-1,2,-2,-3,5,-5,-6,5,-2,-3,2,-1,1,-2,3,-2,-3,6,-7,7,-5,4,-1,-1,1,1,-2,3,-3,3,4,-6,6,-4,0,2,-1,-1,0,1,0,-2,3,-4,3,-3,2,-1 67:1,-1,1,-2,0,2,-2,1,1,-1,1,-1,1,0,-1,1,-1,2,-2,2,-1,-1,1,-1 95:-1,1 99:-1,1,-1 294:1,-1 311:-1,1,0,-1,1 333:1,-1,1,-1 342:1"/>
+<cosine at="2.112s" gainOffsetDb="-23" bins="0:1,1,-1,-1,1,-1,0,-1,1,2,-6,9,-7,3,1,-2,1,1,1,-1,-2,3,1,-1,-3,-1,2,1,-1,-1,1,0,-1,2,-2,2,-1,-1,0,1,-1,1 45:1,-1,1 50:1,-1 56:1,-1,1,-1,-1,1 81:1"/>
+<cosine at="2.144s" gainOffsetDb="-14" bins="0:2,1 4:-2,-2,-2,0,1,0,-2,-3,-3,-3,-5,-7,-8,-9,-7,-5,-3 23:-1,-2 27:-1,-2,-2 32:-3,-4,-5,-4,-3,-2,-2,-2 42:-1,-1,-2,-1,2,4,5,6,5,4,3,2,2 62:-2,0,3,5,5,5,5,4,3,2,1 77:1,-1,-3,-4,-4,-2,3,3,3,2 93:2,2,0,-3,-5,-5,-4,-3,-1 110:2,2,1,-3,-4,-4,-3,-2,-1,-1 127:1,2,1,0,-2,-2,-1 147:1 281:-1,-1,-1 295:-2,-2,-2,-1 303:1"/>
+<cosine at="2.176s" gainOffsetDb="-4" bins="11:-2,2,-1,-2,-9,5,3,-2 30:-2,-2,6,-2,2,-2,1 45:-1,3,5,-1,-4,3,-3,3,-2,1,-1 60:-1 63:-3,-6,2,-1,-1,2,-2 75:-1,0,1,-3,-4,0,4,-4,3,-2 92:1,0,-2,3,6,3,-3,3,-3,2 109:-1,3,5,5,-3,1,2,-3,2 126:2,3,0,-2,2,-1 143:-2,-2 271:-1 285:1,-2,1,2,1 292:1,-2,1 299:1 303:2,3,1 308:-1 318:1,2,1 324:-1 330:2,-1 335:-1,-2,-1 345:-1,0,2,1 356:-1,-2,-1"/>
+<cosine at="2.208s" gainOffsetDb="-4" bins="10:1,0,-1,0,2,-9,8,4,0,-2,-2,0,1 31:-3,6,1,2,2 45:1,-2,5,-5,-4,-4,-2,-2,0,1 62:2,-1,-4,2,2,1 70:-1 76:-1,0,3,-4,5,-1 84:-1 94:1,-2,4,-4,-3,-1,-1,-1 109:1,-3,4,-4,-4,1,3,2,2,1 126:-2,3,-3,1,2,1 145:1 286:1,-2,2,-2,0,1 304:1,-2,2,1,-2,-1,0,1 318:-1,2,-1,1,2,-1,-2,0,1,1 335:1,0,1 346:2,-1 350:1,0,1,-1,0,1,2,-1,-1,-1,0,1 371:1"/>
+<cosine at="2.24s" gainOffsetDb="-1" bins="12:-1,-1,3,-4,6,-9,1,5,3,-2,-2,0,1 30:1,-1,-1,2,-2,-1,3,1,-2,-1,0,1 46:-1,2,-2,1,-1,2,-3,3,1,-2,-1,1,1,1 62:-1,0,1,-2,2,-2,2,-2,0,1,-2,-1,1,1,0,-1,0,-1,0,1,-1,2,-1,1,-1,0,1,-1,0,1,0,-1,0,1,-1,1,0,-1,1,-1 104:-1,1,-1,0,1,-1,-1,1,0,-1,2,-2,1,-1,1,-1,1,-1,1,0,-1,1,0,-1,1 133:1 140:1 310:1,-1 314:-1 331:1,0,1 340:-1"/>
+<cosine at="2.272s" gainOffsetDb="0" bins="2:1,0,-1,0,1 11:1,0,-1,-1,1,2,-4,5,-7,9,6,-1,0,1,1,-1,0,1,1,1,1,-1 35:1,-1,1,-2,2,-2,1,2,0,-1 54:-1,0,1,-1,1,-1,1,-1,-1,1,1 76:-1,1,-1,1,0,1 84:1 95:-1 144:1 147:1 281:-1 294:-1 297:1,0,-1 306:-1,1 312:1 315:-1 319:1,0,-1 324:1,1,0,-1 330:1 356:-1 362:-1 365:1 449:1,1 460:1 463:-1"/>
+</g>
+<g at="2.304s" gainDb="-16">
+<cosine at="2.304s" gainOffsetDb="-19" bins="14:4 18:5,-7,5,5,-7,4,5,-5 239:5,5,-4,-6 248:-4,-5,-4 255:5,5,0,-6 263:-5,-5 268:5,4,0,-5,-5,-5,-5,-4,-6,-6 281:4 284:5,6,6,0,-6,-6,-4,0,6,0,-5 299:-5,0,5,4,0,-4,-6,-5,4,0,-6,-5 313:-5 318:-6,-5 322:-4 327:-6,-5,5,0,-7,-6 344:-5,-9,-6,7,5,-6,-5 353:-6,-7,-6 358:-6,-5,-4,-7,-5,6 370:-7,-5,0,-5,-6 380:-5 390:-4,-4 436:4 444:5,0,-5 449:6,0,-4,0,-5,-7,-7 458:-5,0,-4,0,6,5 466:-6,-6 473:6,5"/>
+<cosine at="2.336s" gainOffsetDb="-17" bins="230:5,0,4,5,5,0,-5 239:6,5 245:6,-7,0,-5 254:-4,5,0,6,-6,6 264:-5,0,5 269:5,-5,0,6 277:5,-4 282:-6,0,5,0,-7,-4 290:-8 293:-5,0,7,0,-5,7,-7,-9,-6,0,-7,-5,-8,-6,0,6,8,0,-8,-6 315:-7,0,-5,-5 321:5,0,8,-7,-4,0,4,-5,-5 333:6,-5,6,6,0,6,-5,-4,5,-5,-6,-6 348:6,-7 352:6,-6 356:-7 363:-4,-7,-6,7,0,-9,0,8,5,-4,8 381:5,0,-5 389:-6,-6,0,5,5 403:5 419:-5 451:5,5,0,-6 457:6,0,-5,-6,0,-4,-5 471:-5,0,-6,0,4"/>
+<cosine at="2.368s" gainOffsetDb="-4" bins="8:2 15:2,-3,-3,5,8,9,5,-5,-4,3,2,-2,-2 30:2,2 38:2,5,6,6,5,3,-2,0,2,2 55:-2,2,3,0,-3,-4,-4,-3 79:-2,-2,-2,-2 100:-2,-2,-2 118:-2,-2,-2,-3,-3,-2 136:-2 139:2,2,2,3,2,-2 151:2 155:-2 168:2 227:-2 238:2 245:2 291:-2,2,-2,2 298:-2,2 303:-2,0,-2,0,-2 310:-2,0,-2 316:-2,0,-2 325:2 339:2 344:2,-2,2,-2 360:-2,2 365:-2 369:-2,2,-2 374:2,-2,2 387:2,-2 458:-2,2,-2,2 465:-2,2,-2,2"/>
+<cosine at="2.4s" gainOffsetDb="0" bins="12:1,0,-2,-4,-5,-7,-7,9,-6,5,-4,2 28:2,0,-2,-3,-4,-5,-5,-4,3,4,-4,-1,4,-3,2,0,2,2,0,-3,-4,-5,-5,-5,-4,3,5,3,-5,0,5,-4,3 63:-2,-2,-2,-2,-2,-2,-1,2,2,0,-2,-2,2,0,-2,3,0,2 83:1,2,2,2,2,0,-3,-3,0,3 95:2,0,-2,0,-2 102:2,3,3,2,-2,-3,-2,3,3,-2,-1,2,-2,0,2,-2,1 125:-1,0,2,0,-2,0,2,-2,0,2,-2,0,2,-2,2,-2 309:-2 331:1 355:-1"/>
+<cosine at="2.432s" gainOffsetDb="-5" bins="11:-2,2,6,9,-2,-5,3,2,-3,3,0,-2,0,1,2,0,-4,-7,-5,8,0,-4,5,-3,-2,3 40:-2,0,3,-5,-8,-5,7,-7,5,-2,2,-4,4,-4,3,2,-2,3,5,5,-2,-3,4,-4,1,2 68:2,-2,0,-3,-4,-4,2,2,-3,2,0,-2,3,-3,3,-3,2,0,2,3,-3,-3,2,0,-4,3,2,-3,4,-4,4,-4,3,-3,3,-2,0,2,-2,2 113:-1 118:1 284:-1 291:-1 301:-1,1,0,-2 312:-2 317:2 320:-2,2,-2 328:2 333:1"/>
+<cosine at="2.464s" gainOffsetDb="0" bins="1:-1 4:-1 8:-1,0,1,-1,4,9,-2,3,-2,1,1,-1,-1,1,0,-1,-1,-1,-6,-9,5,-5,4,-2,-1,1,1,-1,1,1,-2,1,6,5,-5,5,-4,2,1,-1,0,1,-1,-1,2,2,-4,-3,3,-3,3,-2,0,1 65:1,-1,1,2,-2,0,1,-1,1,1,-1 81:-1,1,0,-1,1,-1,1,-1,1,-1 96:-1 99:-1,1,-1,1 309:1,-1 314:1,0,-1,1,-1,1,0,1,-1 330:1,-1,1,-1,1,-1 340:1,-1,1,-1 356:-1"/>
+<cosine at="2.496s" gainOffsetDb="-6" bins="1:-1,1,0,-1,1,0,1,-1,-1,2,2,-7,8,8,4,-2,-2,1,1,1,-1,1,-1,2,-3,-1,9,-1,-2,2,1 34:1,1,-2,0,2,-3,5,-5,-2,1,-1 48:-1,-1,0,2,-3,3,-4,2,1,-1 60:-1,0,-1,1,0,-1,1,-1,2,-1,-1,1 80:1,-1 94:-1,1"/>
+<cosine at="2.528s" gainOffsetDb="0" bins="0:-1,-1,1,-1,-1 8:-1,1,1,-2,2,-1,9,3,2,2,1,-1,-1 23:-1,1,-2,1,1,-2,-4,-4,-4,-3,-3,-1,1,1,-1,-1,1,-1,1,-1,1,-2,-3,-3,-2,-1,1,1,1,-1,0,1,-1,1,-1,1,1,1,2,2,2,1,0,-1,-1,0,1 79:-1,-1,-1 92:-1,-1,-1"/>
+</g>
+<g at="2.56s" gainDb="-14">
+<cosine at="2.56s" gainOffsetDb="-3" bins="0:-1,0,-1 9:1,-1,0,-1,3,-5,8,-5,-7,-3,2,0,-1,-1,1,1 28:2,-3,5,-6,7,9,5,2,-1 40:-1 43:-1,1,-2,2,3,-7,-4,2,-1,-2,-1,1,-1,-1 59:1,-2,2,-2,2,2,-4,-4,-2 77:-1,1,-1,1,1,-3,-3,-2,-1 89:-1,-1,-1 95:1,-1,0,2,2,1,1,1,1,1,1,1,1 112:-1,-1,1,2,2,2,1,-1,-1,-1 130:1,1,1,0,-1 137:1 294:-1,-1 311:1 314:1,1 340:1 363:-1,-1"/>
+<cosine at="2.592s" gainOffsetDb="0" bins="13:-2,-3,2,-9,4,-3 29:2,4,4,-4,-5,4,-2,1 44:2,3,4,6,7,-7,3 59:2,2,2,0,2,3,2,-2 79:2,2,0,-2 95:2,2,0,-2,2,-2,2,0,-1,2,-2,2 112:2,0,-2,2,0,-2,2,-2,0,2,-1 126:1,1,1,0,-2,0,2,-2,0,2 143:2,2,0,-2,-2,1,1 160:2,2,0,-1 248:-2,-2,-2,-2 255:2,2,0,-1 261:-1,-2,-2,-1,-2,-2,-2,-2,-2,-2,0,2,2,0,-2 286:-1,0,1 340:1 348:2 354:-2 360:1,0,2,2,0,-2,-2 374:1"/>
+<cosine at="2.624s" gainOffsetDb="-4" bins="13:-5,2,9,-6,3 26:3,5,6,7,-7,5,-4,3 39:-3,-3,-2,-4,-6,-6,6,-3,0,-2,3 53:-2,-4,-5,-5,-6,-4,5,3,-5,4,-3 71:2,3,0,-3,0,3,-3,2 170:2 185:-2 200:2 204:-2,-2 211:2 215:-3,0,-2 221:-2,-3,-2,0,-2,-3,0,-2,-3 232:3,2,0,-3 239:-3,0,3,0,2,3,-2,0,-3 250:3 254:3,0,-2,2,0,-3,0,-2,0,2,-3,-2,-3,2,0,-3 274:3,2 278:-3,2,0,2,-2,0,2,2 289:-2 293:3 297:2 302:-2,-2 359:-2 363:2 373:-2 376:-2,2 380:-2 394:-2"/>
+<cosine at="2.656s" gainOffsetDb="-2" bins="10:-2,0,-3,-9,5,-3 23:2,4,5,-4,-3,3 36:3,4,4,-4,-4,5,-4,3,0,-2,0,2,3,4,5,6,3,-5,3,2,-2,0,2,-2 62:-2,0,2,2 68:2,-2 207:2,-2,0,-2,2 215:2,-2,-2,2,-2,2,0,-2 225:2,-2,0,3,-2,-3,-2,-2,0,2,-2 238:3,0,2 243:-3 247:2 251:2 254:2,2,-2 260:3 266:-2,2,2,-2 273:2 278:2,-2,3,2,0,-2,2,-2,2,2,-2,2 293:2,2,0,-2,2,0,2,0,-2 307:2 357:2,2 369:-2 374:2 378:2 382:-2 392:-2"/>
+<cosine at="2.688s" gainOffsetDb="-6" bins="10:4,2,-8,5,-3 20:3,4,7,9,-6,4,-3,2 32:-3,-4,2,6,-5,4,-4,3 42:-2,-3,-4,-6,-6,5,2,-4,3,0,-2,2,0,2,3,3,-3,-2,3,-2,2,-2,2 215:2 219:-2,2,3 226:-3,3 231:-2,-2,3 237:3,-4,-3,2,-2,-3,-3,-5 248:-3,2,0,-3,2,2,2,3,-3 263:-3 266:2,3,-3,2 273:2,0,-2 278:2,2,-2,2 287:-2,2,0,2,2,-2,0,2 297:2,2,-3,0,-2 306:2 310:3 345:3 370:2,2 382:2,-2 472:-2"/>
+<cosine at="2.72s" gainOffsetDb="-7" bins="9:-4,-8,5,-3,2 18:1,-4,-9,-7,6,-4,2,2 30:-4,-5,5,-4,3,-2 39:1,-3,-4,4,4,-4,3,0,-2,2 51:-2,-2,3 58:-2 63:1 220:-1,2 224:2,-2,0,1,-2,2,-2,0,3,-3,3,2,0,2,2,-2,3,2 245:3,-2,0,-2,2,-2,3,-3,2,-2,2,0,1,-1 261:2,-2,2 266:1,-2,2 274:-2 277:-2,2 283:-2,1 288:2 293:2,0,-2,2,-2,0,3,-2 304:-2 309:1 313:-2,2 319:2,-1 365:1 368:-2,0,2,-2,2 376:-1,0,2 384:-1,1,-1"/>
+<cosine at="2.752s" gainOffsetDb="-12" bins="4:1 7:2,2,-6,8,4,-3,-2,1,0,2,-1,2,-6,9,-7,-6,-3,1,-1 28:2,-3,5,-6,5,2,-2,-2 38:-1,-2,4,-5,5,-4,-2,3,2 50:1,-2,3,-3,2,1,-2 218:-1 226:1 229:1,-2,2,-2,2,-2,0,2,-2,1,1,-2,2,-2,1,-2,2,1,-1,0,1,-1,2,0,-2,0,2,-2,2,-2,0,-1,1 271:-1 279:-1,0,1,0,-1 286:1 293:1 302:-1,2,-1 312:1 316:-1 351:1 358:-1 362:-1,1 367:1 371:-1,1 376:1,-1,1 382:-1,1"/>
+<cosine at="2.784s" gainOffsetDb="-25" bins="2:-1,1,0,-2,2,-2,2,4,-7,9,-9,7,-2,-3,3,-2,0,3,-4,3,2,-5,4,-2,-3,3,0,-2,2,-1,-2,3,-3,3,-2,2,-2,1,1,-2,1,-1,1,0,-1,1,-1 51:1,-1,0,1,-1 59:-1,1,-1,1,0,-1,1,0,-1,1 71:1,0,-1,1 77:1,-1,0,1,-1,0,1,-1 87:-1 90:-1,1 94:1 97:1 100:1 110:-1 113:-1 116:-1 238:1,-1 242:-1 246:-1,0,1,-1,0,1,-2,1 269:-1,1,-1 274:1,-1 282:-1,1,-1 304:-1 333:-1,1,-1 365:-1,1"/>
+</g>
+<g at="3.072s" gainDb="-31">
+<cosine at="3.296s" gainOffsetDb="0" bins="79:-1,0,1,1,-1,-1,0,1,1,-1,-1,-1,1,1,1,-1,-2,-2,3,6,8,9,8,5,1,-3,-2,1,2,1,-1,-1,-1,1,1,1,-1,-1,0,1,1,0,-1"/>
+</g>
+<g at="3.328s" gainDb="-24">
+<cosine at="3.328s" gainOffsetDb="-4" bins="90:1,0,-1,1,0,-1,1,-2,-2,9,4,-6,2,2,-2,0,1"/>
+<cosine at="3.36s" gainOffsetDb="-1" bins="92:1,0,-1,1,1,-1,-2,5,-9,-3,-2,1,1,-1,-1,0,1 119:-1,0,1,0,-1,0,1,0,-1,-1,2,2,-3,-5,-5,-4,1,3,2,-1,-1,1,1,-1,-1,1,1,0,-1,0,1"/>
+<cosine at="3.392s" gainOffsetDb="0" bins="94:-1,-1,1,1,-2,-4,-8,3,-2,-1,1,1,-1 129:1,0,-1,1,-9,4,-1,1,-1 164:-1,0,1,0,-1 173:-1"/>
+<cosine at="3.424s" gainOffsetDb="-1" bins="93:1,0,-1,0,1,1,-6,2,4,1,-1,0,1,0,-1 130:-1,-1,1,-9,3,-1,1,1 154:1,0,-1,1,1,-1,0,1,-1,-1,2,-1,-3,3,7,7,4,-3,-2,2,1,-1,1,1,-1,0,1,-1,0,1 186:1"/>
+<cosine at="3.456s" gainOffsetDb="-2" bins="94:1,0,-1,1,2,-4,8,2,2,-1,-1,0,1 130:-1,-1,1,-9,-1,-1,1,1 161:-1,0,1,0,-1,1,4,4,-8,2,2,-1,-1,0,1"/>
+<cosine at="3.488s" gainOffsetDb="-2" bins="94:1,1,-1,-1,2,4,7,-3,1,1,-1,-1,1 130:-1,-1,1,-8,-3,-1,1 162:-1,-1,1,1,-2,-2,-9,7,-2,-1,1,1,-1,0,1"/>
+<cosine at="3.52s" gainOffsetDb="-1" bins="95:1,0,-1,-1,5,-3,-3,-1,1,0,-1 130:-1,0,1,-7,-4,-1,1 162:1,0,-1,1,2,-2,9,-1,2,-1,-1,0,1"/>
+<cosine at="3.552s" gainOffsetDb="-5" bins="94:-1,0,1,-1,-2,3,-8,-1,-2,0,1,0,-1 130:-1,0,2,-8,-5,-1,1 161:-1,-1,1,1,-1,-1,3,-9,-6,-2,1,1,-1,-1,1"/>
+</g>
+<g at="3.584s" gainDb="-30">
+<cosine at="3.584s" gainOffsetDb="-2" bins="93:1,-1,-1,1,1,-2,-5,-7,4,-2,-1,1,1,-1,-1 130:-1,0,2,-8,-7,-1,1,0,-1 159:-1,0,1,0,-1,0,1,-1,-4,2,9,-1,-2,0,1,0,-1,0,1"/>
+<cosine at="3.616s" gainOffsetDb="-3" bins="93:1,0,-1,-1,1,1,-6,6,4,1,-1,-1,1,0,-1 130:-1,0,2,-7,-7,0,1 161:-1,1,1,-1,-1,2,3,9,-8,2,1,-1,-1,1,1,-1"/>
+<cosine at="3.648s" gainOffsetDb="0" bins="94:1,0,-1,0,2,-2,7,-1,2,0,-1,0,1 130:-1,0,1,-5,-6,0,1 162:-1,0,1,0,-2,1,-9,3,-2,0,1,0,-1"/>
+<cosine at="3.68s" gainOffsetDb="-3" bins="95:1,-1,-1,1,5,5,-3,1,1,-1,-1 130:-1,0,1,-5,-7,1,1 162:1,-1,-1,1,2,-3,9,5,2,-1,-1,1,1"/>
+<cosine at="3.712s" gainOffsetDb="-7" bins="93:-1,-1,1,1,-1,-2,6,-7,-3,-2,1,1,-1,-1,1 130:-1,1,2,-5,-9,1,1 159:1,0,-1,0,1,0,-1,-1,4,-6,-9,-1,2,1,-1,0,1,0,-1"/>
+<cosine at="3.744s" gainOffsetDb="-8" bins="92:1,0,-1,0,1,1,-2,-1,-9,2,-2,-1,1,0,-1,0,1 130:-1,1,1,-3,-9,1,1 161:1,-1,-1,1,1,-2,-4,-7,8,-2,-2,1,1,-1,-1"/>
+<cosine at="3.776s" gainOffsetDb="-6" bins="95:-1,0,1,-1,-5,-4,3,-1,-1,0,1 131:1,1,2,-7,1,1 162:1,0,-1,-1,2,1,9,-5,2,1,-1,0,1"/>
+<cosine at="3.808s" gainOffsetDb="-7" bins="95:-1,-1,1,2,-4,6,3,1,-1,-1,1 131:1,1,3,-7,1,1 162:-1,1,1,-1,-2,2,-9,-4,-2,1,1,-1,-1"/>
+</g>
+<g at="3.84s" gainDb="-42">
+<cosine at="3.84s" gainOffsetDb="0" bins="92:-1,0,1,1,-1,-1,2,3,9,-3,2,1,-1,0,1 131:1,1,5,-9,1,1,-1 161:1,0,-1,-1,1,1,-4,8,8,2,-2,-1,1,1,-1,0,1"/>
+<cosine at="3.872s" gainOffsetDb="-1" bins="93:-1,0,1,0,-1,1,6,3,-4,0,1,0,-1,0,1 129:-1,0,1,1,6,-8,2,1,-1 159:1,0,-1,0,1,-1,-1,1,4,5,-9,2,2,-1,-1,0,1,0,-1"/>
+<cosine at="3.904s" gainOffsetDb="0" bins="94:-1,1,1,-1,-2,4,-7,-2,-2,1,1,-1,-1 131:1,1,6,-7,1,0,-1 162:-1,-1,1,1,-2,-2,-9,6,-2,-1,1,1,-1,0,1"/>
+<cosine at="3.936s" gainOffsetDb="0" bins="94:-1,0,1,1,-2,-3,-7,3,-1,-1,1,0,-1 131:1,0,6,-6,1,0,-1 162:1,0,-1,1,2,-2,9,1,2,-1,-1,0,1"/>
+<cosine at="3.968s" gainOffsetDb="-4" bins="93:1,0,-1,0,1,0,-6,1,4,1,-1,0,1,0,-1 131:1,-1,8,-7,1,0,-1 161:-1,-1,1,1,-1,-1,4,-9,-7,-2,2,1,-1,-1,1"/>
+<cosine at="4s" gainOffsetDb="-6" bins="92:-1,0,1,-1,-1,1,2,-4,8,2,2,-1,-1,0,1 131:1,-1,9,-6,2,0,-1 161:1,0,-1,0,1,-1,-4,-1,9,-1,-2,0,1,0,-1,0,1"/>
+<cosine at="4.032s" gainOffsetDb="-7" bins="94:1,1,-1,-1,2,4,8,-3,2,1,-1,-1,1 129:-1,0,1,-1,9,-5,1,-1,-1 161:-1,1,1,-1,-1,2,3,9,-8,2,1,-1,-1,1,1,-1"/>
+<cosine at="4.064s" gainOffsetDb="-5" bins="95:1,0,-1,-1,5,-3,-3,-1,1,0,-1 131:1,-1,7,-3,1,-1 162:-1,0,1,0,-2,1,-9,3,-2,0,1,0,-1"/>
+</g>
+<g at="4.096s" gainDb="-50">
+<cosine at="4.096s" gainOffsetDb="0" bins="94:-1,0,1,-1,-2,3,-8,-1,-2,1,1,0,-1 131:1,-1,8,-2,1,-1,-1 162:1,-1,-1,1,2,-3,9,6,2,-1,-1,1,1,-1"/>
+<cosine at="4.128s" gainOffsetDb="-3" bins="93:1,-1,-1,1,1,-2,-5,-7,4,-2,-1,1,1,-1,-1 130:1,1,-1,9,2,1,-1,-1 159:1,0,-1,0,1,0,-1,0,4,-5,-8,-1,2,0,-1,0,1,0,-1"/>
+<cosine at="4.16s" gainOffsetDb="-4" bins="93:1,0,-1,-1,1,1,-6,5,4,1,-1,-1,1,0,-1 130:1,1,-2,9,4,1,-1 161:1,-1,-1,1,1,-2,-3,-8,8,-2,-2,1,1,-1,-1"/>
+<cosine at="4.192s" gainOffsetDb="-4" bins="67:-1 71:1 75:-1 79:1 82:-1,-1,-1,0,1,1,1,0,-1,-1,-1,0,2,2,1,-1,-2,-5,7,-4,-2,-2,0,1,2,1,0,-1,-1 113:1 116:-1,-1 120:1,1,0,-1,-1,-1,1,2,2,1,-1,-3,-4,6,-1,-4,-3,1,2,2,1,-1,-2,-2,-1,1,2,1,0,-1,-1,-1,0,1,2,1,0,-1,-2,-1,1,2,2,1,-2,-3,-3,-4,9,-7,-2,-1,2,2,2,0,-2,-2,-1,0,1,1,1,0,-1,-1,-1,0,1,1 192:-1,-1 197:1"/>
+</g>
+</g>
+<g id="mdct-background">
+<band lo="0" hi="8" knots="0s:-100 0.928s:-100 0.992s:-64 1.056s:-60 1.152s:-66 1.216s:-76 1.248s:-100 1.568s:-100 1.6s:-78 1.632s:-82 1.664s:-60 1.824s:-68 1.888s:-62 1.952s:-70 1.984s:-59 2.048s:-61 2.08s:-84 2.112s:-86 2.144s:-66 2.176s:-59 2.304s:-64 2.336s:-78 2.368s:-62 2.432s:-60 2.496s:-75 2.624s:-59 2.752s:-68 2.816s:-100 4.416s:-100"/>
+<band lo="8" hi="16" knots="0s:-100 0.928s:-100 0.96s:-86 0.992s:-66 1.088s:-55 1.152s:-58 1.184s:-68 1.216s:-100 1.632s:-100 1.664s:-63 1.696s:-60 1.792s:-70 1.856s:-69 1.888s:-62 1.952s:-72 1.984s:-58 2.048s:-55 2.08s:-100 2.112s:-100 2.144s:-71 2.208s:-59 2.272s:-63 2.304s:-56 2.336s:-78 2.368s:-56 2.432s:-58 2.464s:-65 2.496s:-100 2.528s:-100 2.56s:-63 2.624s:-49 2.656s:-58 2.688s:-55 2.752s:-66 2.784s:-100 4.416s:-100"/>
+<band lo="16" hi="24" knots="0s:-100 0.96s:-100 0.992s:-63 1.088s:-55 1.152s:-62 1.184s:-88 1.216s:-100 1.6s:-89 1.632s:-72 1.664s:-100 1.696s:-56 1.728s:-52 1.76s:-55 1.792s:-100 1.824s:-100 1.856s:-60 1.92s:-70 1.952s:-100 1.984s:-100 2.016s:-50 2.112s:-100 2.144s:-66 2.208s:-60 2.24s:-63 2.272s:-89 2.304s:-55 2.368s:-100 2.4s:-100 2.432s:-59 2.464s:-68 2.496s:-100 2.528s:-81 2.56s:-61 2.656s:-52 2.688s:-52 2.72s:-62 2.752s:-100 2.784s:-80 2.816s:-100 4.416s:-100"/>
+<band lo="24" hi="32" knots="0s:-100 0.928s:-100 0.96s:-68 1.088s:-58 1.184s:-66 1.248s:-100 1.568s:-100 1.664s:-56 1.696s:-66 1.728s:-67 1.76s:-58 1.792s:-72 1.824s:-65 1.984s:-65 2.016s:-100 2.112s:-100 2.144s:-66 2.176s:-59 2.272s:-68 2.304s:-55 2.336s:-67 2.368s:-53 2.432s:-55 2.464s:-100 2.528s:-100 2.56s:-63 2.624s:-47 2.72s:-58 2.784s:-85 2.816s:-100 4.416s:-100"/>
+<band lo="32" hi="48" knots="0s:-100 0.928s:-100 0.96s:-72 1.024s:-63 1.056s:-69 1.088s:-61 1.12s:-70 1.184s:-67 1.248s:-100 1.568s:-100 1.632s:-64 1.728s:-56 1.792s:-66 1.888s:-62 1.952s:-69 1.984s:-100 2.016s:-54 2.048s:-61 2.08s:-100 2.112s:-88 2.144s:-62 2.208s:-59 2.272s:-70 2.304s:-61 2.336s:-74 2.368s:-57 2.4s:-56 2.432s:-65 2.464s:-100 2.496s:-76 2.528s:-100 2.56s:-65 2.592s:-53 2.624s:-50 2.688s:-50 2.816s:-100 4.416s:-100"/>
+<band lo="48" hi="64" knots="0s:-100 0.928s:-100 0.96s:-73 1.056s:-73 1.088s:-66 1.184s:-71 1.248s:-100 1.568s:-100 1.632s:-59 1.888s:-69 1.92s:-78 1.984s:-58 2.016s:-56 2.048s:-100 2.08s:-74 2.112s:-100 2.144s:-65 2.176s:-58 2.336s:-74 2.368s:-55 2.4s:-53 2.432s:-100 2.464s:-67 2.496s:-76 2.624s:-49 2.656s:-57 2.688s:-52 2.752s:-70 2.784s:-100 4.416s:-100"/>
+<band lo="64" hi="96" knots="0s:-100 0.928s:-100 0.96s:-76 1.12s:-70 1.248s:-100 1.568s:-100 1.6s:-81 1.632s:-59 1.728s:-60 1.952s:-76 1.984s:-59 2.016s:-51 2.048s:-58 2.112s:-100 2.144s:-67 2.176s:-60 2.24s:-60 2.336s:-79 2.4s:-53 2.496s:-79 2.624s:-51 2.816s:-100 3.392s:-85 3.552s:-100 4.416s:-100"/>
+<band lo="96" hi="128" knots="0s:-100 0.928s:-100 0.96s:-81 0.992s:-85 1.056s:-73 1.12s:-72 1.152s:-73 1.184s:-87 1.216s:-84 1.248s:-100 1.568s:-100 1.632s:-56 1.76s:-62 1.824s:-75 1.888s:-74 1.92s:-88 1.952s:-87 1.984s:-61 2.016s:-51 2.112s:-100 2.144s:-66 2.176s:-59 2.336s:-74 2.368s:-57 2.4s:-55 2.432s:-60 2.496s:-85 2.528s:-79 2.592s:-52 2.656s:-58 2.752s:-85 2.784s:-83 2.816s:-100 3.264s:-100 3.36s:-81 3.584s:-100 4.416s:-100"/>
+<band lo="128" hi="192" knots="0s:-100 0.928s:-100 1.088s:-75 1.152s:-77 1.184s:-100 1.568s:-100 1.632s:-56 1.696s:-64 1.728s:-58 1.952s:-100 1.984s:-60 2.016s:-56 2.08s:-100 2.112s:-100 2.144s:-74 2.176s:-67 2.208s:-64 2.272s:-72 2.304s:-63 2.4s:-59 2.464s:-89 2.528s:-100 2.592s:-55 2.624s:-51 2.752s:-100 2.784s:-85 2.816s:-100 3.328s:-100 3.424s:-80 3.584s:-100 4.416s:-100"/>
+<band lo="192" hi="256" knots="0s:-100 0.928s:-100 0.96s:-76 1.088s:-61 1.152s:-66 1.248s:-100 1.568s:-100 1.6s:-64 1.632s:-57 1.728s:-59 1.792s:-72 1.856s:-67 1.92s:-75 1.984s:-58 2.016s:-58 2.08s:-100 2.112s:-100 2.176s:-68 2.272s:-71 2.304s:-55 2.368s:-58 2.464s:-89 2.528s:-100 2.56s:-79 2.592s:-54 2.624s:-50 2.688s:-55 2.784s:-86 2.816s:-100 4.416s:-100"/>
+<band lo="256" hi="384" knots="0s:-100 0.928s:-100 0.96s:-72 1.088s:-55 1.184s:-68 1.248s:-100 1.568s:-100 1.6s:-57 1.728s:-56 1.792s:-69 1.856s:-62 1.952s:-69 2.016s:-54 2.048s:-61 2.112s:-100 2.144s:-68 2.176s:-61 2.272s:-69 2.304s:-54 2.336s:-51 2.432s:-62 2.496s:-86 2.528s:-89 2.592s:-54 2.624s:-52 2.72s:-60 2.784s:-86 2.816s:-100 4.416s:-100"/>
+<band lo="384" hi="512" knots="0s:-100 0.928s:-100 0.992s:-70 1.088s:-61 1.152s:-68 1.216s:-100 1.568s:-100 1.6s:-60 1.632s:-57 1.696s:-68 1.76s:-66 1.792s:-75 1.888s:-68 1.952s:-76 1.984s:-66 2.016s:-65 2.08s:-100 2.112s:-100 2.176s:-66 2.24s:-75 2.272s:-72 2.304s:-57 2.336s:-53 2.432s:-74 2.464s:-100 2.528s:-100 2.592s:-63 2.624s:-58 2.688s:-62 2.784s:-100 4.416s:-100"/>
+</g>
+</audio>
+</metadata>
+<script><![CDATA[
+// CodeAudio 解碼器：讀 <cosine> 量化係數與 <band> 噪聲包絡，逐窗做反 MDCT 後重疊相加。
+const CodeAudio = (() => {
+  const NS = "urn:audio-mdct";
+
+  function seededRandom(seed) {
+    return () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function decode(track) {
+    const profile = /^mdct-r(\d+)-h(\d+)-q(\d+)$/.exec(track.getAttribute("profile") || "");
+    if (!profile) throw new Error("不支援的 CodeAudio profile");
+    const [rate, hop, qmax] = profile.slice(1).map(Number);
+    const length = Number(track.getAttribute("samples"));
+    const noiseGain = Number(track.getAttribute("noiseGain"));
+    const peakLimit = Number(track.getAttribute("peak"));
+    const frames = Math.ceil(length / hop) + 1;
+    const frameOf = at => Math.round(parseFloat(at) * rate / hop);
+    const coef = Array.from({ length: frames }, () => new Float64Array(hop));
+    const coded = Array.from({ length: frames }, () => new Uint8Array(hop));
+
+    for (const block of track.getElementsByTagNameNS(NS, "g")) {
+      if (!block.hasAttribute("gainDb")) continue;
+      const gainDb = Number(block.getAttribute("gainDb"));
+      for (const row of block.getElementsByTagNameNS(NS, "cosine")) {
+        const t = frameOf(row.getAttribute("at"));
+        const scale = Math.pow(10, (gainDb + Number(row.getAttribute("gainOffsetDb"))) / 20);
+        for (const run of row.getAttribute("bins").split(" ")) {
+          const [start, values] = run.split(":");
+          values.split(",").forEach((value, i) => {
+            const q = Number(value), k = Number(start) + i;
+            if (!q) return;
+            coef[t][k] = Math.sign(q) * scale * Math.pow(Math.abs(q) / qmax, 2);
+            coded[t][k] = 1;
+          });
+        }
+      }
+    }
+
+    const random = seededRandom(20261211);
+    for (const band of track.getElementsByTagNameNS(NS, "band")) {
+      const lo = Number(band.getAttribute("lo")), hi = Number(band.getAttribute("hi"));
+      const knots = band.getAttribute("knots").split(" ").map(pair => {
+        const [at, level] = pair.split(":");
+        return [frameOf(at), Number(level)];
+      });
+      for (let t = 0, i = 0; t < frames; t++) {
+        while (i < knots.length - 2 && t > knots[i + 1][0]) i++;
+        const [t0, l0] = knots[i], [t1, l1] = knots[i + 1];
+        if (l0 <= -100 && l1 <= -100) continue;
+        const level = l0 + (l1 - l0) * (t - t0) / (t1 - t0);
+        const amplitude = noiseGain * Math.pow(10, level / 20) * Math.sqrt(3);
+        for (let k = lo; k < hi; k++) if (!coded[t][k]) coef[t][k] = amplitude * (2 * random() - 1);
+      }
+    }
+    return { rate, hop, length, peakLimit, samples: synthesize(coef, hop, length) };
+  }
+
+  // 第 t 窗以樣本 t·hop 為中心：y[n] = w[n]·Σ c[k]·cos(π(2n + 1 + hop)(2k + 1) / 4hop)
+  function synthesize(coef, hop, length) {
+    const width = 2 * hop, period = 8 * hop;
+    const cos = Float64Array.from({ length: period }, (_, j) => Math.cos(Math.PI * j / (4 * hop)));
+    const window = Float64Array.from({ length: width }, (_, n) => Math.sin(Math.PI * (n + 0.5) / width));
+    const mix = new Float64Array(length + 3 * hop);
+    const y = new Float64Array(width);
+    coef.forEach((c, t) => {
+      if (!c.some(v => v)) return;
+      y.fill(0);
+      for (let k = 0; k < hop; k++) {
+        const a = c[k];
+        if (!a) continue;
+        const step = 2 * (2 * k + 1);
+        for (let n = 0, j = ((1 + hop) * (2 * k + 1)) % period; n < width; n++) {
+          y[n] += a * cos[j];
+          j += step;
+          if (j >= period) j -= period;
+        }
+      }
+      for (let n = 0; n < width; n++) mix[t * hop + n] += y[n] * window[n];
+    });
+    return mix.slice(hop, hop + length);
+  }
+
+  function limit({ samples, peakLimit }) {
+    let peak = 0;
+    for (const v of samples) peak = Math.max(peak, Math.abs(v));
+    const gain = peakLimit && peak > peakLimit ? peakLimit / peak : 1;
+    return Float32Array.from(samples, v => v * gain);
+  }
+
+  return { NS, decode, limit };
+})();
+// 播放器：解碼 CodeAudio，讓聲音和 SMIL 時間軸一起從 0 秒開始。
+(() => {
+  const svg = document.documentElement;
+  const DURATION = 4.4;
+  const hint = document.getElementById("hint");
+  const hintText = document.getElementById("hint-text");
+  let context = null, buffer = null, source = null, endTimer = 0;
+
+  const showHint = text => { hintText.textContent = text; hint.removeAttribute("display"); };
+  const hideHint = () => hint.setAttribute("display", "none");
+
+  function prepareAudio() {
+    const track = document.getElementsByTagNameNS(CodeAudio.NS, "audio")[0];
+    const decoded = CodeAudio.decode(track);
+    const samples = CodeAudio.limit(decoded);
+    context = new AudioContext();
+    buffer = context.createBuffer(1, samples.length, decoded.rate);
+    buffer.copyToChannel(samples, 0);
+  }
+
+  function play(withSound) {
+    clearTimeout(endTimer);
+    if (source) { source.stop(); source = null; }
+    svg.setCurrentTime(0);
+    svg.unpauseAnimations();
+    if (!withSound) return showHint("點一下畫面播放聲音");
+    source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(context.destination);
+    source.start();
+    hideHint();
+    endTimer = setTimeout(() => showHint("點一下重播"), DURATION * 1000 + 200);
+  }
+
+  // 截圖與逐格輸出用：停在第 t 秒
+  function seek(t) {
+    clearTimeout(endTimer);
+    hideHint();
+    svg.pauseAnimations();
+    svg.setCurrentTime(t);
+  }
+
+  svg.addEventListener("click", async () => {
+    if (!context) return play(false);
+    await context.resume();
+    play(true);
+  });
+
+  try { prepareAudio(); } catch (error) { console.error("CodeAudio 解碼失敗", error); }
+  play(Boolean(context) && context.state === "running");
+  window.teaScene = { play, seek };
+})();
+]]></script>
+</svg>

@@ -1,0 +1,12 @@
+import re, xml.dom.minidom
+s=open('doraemon_tea.svg',encoding='utf-8').read()
+xml.dom.minidom.parseString(s.encode())
+ids=re.findall(r'id="([^"]+)"',s)
+css=re.search(r'<style>(.*?)</style>',s,re.S).group(1)
+print('bytes',len(s.encode()),'| rect',s.count('<rect'),'circle',s.count('<circle'),'path',s.count('<path'),'text',s.count('<text'))
+print('dup ids',[i for i in set(ids) if ids.count(i)>1])
+print('url refs missing',sorted(set(re.findall(r'url\(#([^)]+)\)',s))-set(ids)))
+print('css id rules missing',[i for i in set(re.findall(r'#([a-zA-Z][\w-]*)',css)) if i not in ids])
+print('keyframes not used',[k for k in re.findall(r'@keyframes (\w+)',css) if f'{k} ' not in css.replace('@keyframes '+k,'')])
+print('<image>',s.count('<image'),'foreignObject',s.count('foreignObject'))
+print('subtitle:', re.findall(r'<text[^>]*id="sub"[^>]*>([^<]+)</text>',s))

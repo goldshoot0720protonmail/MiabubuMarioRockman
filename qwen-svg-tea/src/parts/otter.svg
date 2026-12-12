@@ -1,0 +1,95 @@
+<g id="otter" aria-label="喝茶的水獺">
+  <!-- CodeImage：棕色水獺，奶油色臉與肚皮、綠色圍巾，以路徑與漸層繪成 -->
+  <path id="tail" d="M300 264C342 264 372 246 380 222C384 211 373 207 369 218C361 238 336 248 306 250Z" fill="#5a3522"/>
+  <path id="body" d="M222 150C196 160 186 214 190 288H322C326 214 316 160 290 150Z" fill="url(#fur)"/>
+  <ellipse id="belly" cx="256" cy="242" rx="40" ry="54" fill="#e9d3b0"/>
+  <g id="scarf">
+    <path d="M214 145Q256 166 298 145L300 158Q256 181 212 158Z" fill="#4f8f6b"/>
+    <path d="M226 153.5l3 9M244 158l2 9.5M266 158l-2 9.5M286 153.5l-3 9" stroke="#e8dcc0" stroke-width="3"/>
+    <path d="M282 160L295 189L285 192L276 163Z" fill="#457f5f"/>
+    <path d="M286 191.5l-1 5M290 190.5l0 5M294 189.5l1 5" stroke="#457f5f" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="head-move">
+    <animateTransform attributeName="transform" type="translate" times="0 0.12 0.32 0.68 0.84 0.92 1.25 1.6 3.3 3.38 3.52 3.68" values="0 0;0 0;0 2.5;0 2.5;0 0;0 -5;0 -2;0 0;0 0;0 3;0 -1.5;0 0" ease="in-out"/>
+    <g id="head-tilt">
+      <animateTransform attributeName="transform" type="rotate" times="0 0.12 0.32 0.68 0.86 0.98 1.3 1.5 1.68 2.9 3.1 3.3 3.42 3.58 3.74 3.9" values="0 256 150;0 256 150;2 256 150;2 256 150;0 256 150;-10 256 150;-10 256 150;4 256 150;0 256 150;0 256 150;-3 256 150;-3 256 150;5 256 150;-3 256 150;2 256 150;0 256 150" ease="in-out"/>
+      <g id="head-bob">
+        {{BOB_ANIM}}
+        <g id="ears">
+          <circle cx="212" cy="80" r="11" fill="#6b412a"/><circle cx="212" cy="80" r="5.5" fill="#3e2518"/>
+          <circle cx="300" cy="80" r="11" fill="#6b412a"/><circle cx="300" cy="80" r="5.5" fill="#3e2518"/>
+        </g>
+        <ellipse id="skull" cx="256" cy="110" rx="52" ry="45" fill="url(#fur)"/>
+        <path id="face-mask" d="M214 120C212 100 226 92 240 98C248 102 264 102 272 98C286 92 300 100 298 120C298 144 278 154 256 154C234 154 214 144 214 120Z" fill="url(#face)"/>
+        <g id="brows" fill="#efdcbc"><ellipse cx="236" cy="91" rx="5" ry="3"/><ellipse cx="276" cy="91" rx="5" ry="3"/></g>
+        <g id="blush" fill="#ef8f7f" opacity=".35">
+          <animate attributeName="opacity" times="0 3.3 3.5" values=".35;.35;.7"/>
+          <ellipse cx="222" cy="130" rx="7" ry="4"/><ellipse cx="290" cy="130" rx="7" ry="4"/>
+        </g>
+        <g id="eyes-open">
+          <set attributeName="opacity" to="0" begin="0.3s"/>
+          <set attributeName="opacity" to="1" begin="0.72s"/>
+          <set attributeName="opacity" to="0" begin="0.88s"/>
+          <set attributeName="opacity" to="1" begin="1.32s"/>
+          <set attributeName="opacity" to="0" begin="3.32s"/>
+          <g>
+            <animateTransform attributeName="transform" type="translate" times="0 1.32 1.45 1.62 1.75 2.9 3.05" values="0 0;0 0;1 2.5;1 2.5;0 0;0 0;0 -2.5" ease="in-out"/>
+            <ellipse cx="236" cy="108" rx="5.2" ry="6.6" fill="#22140d"/><circle cx="238" cy="105.4" r="1.9" fill="#fff"/>
+            <ellipse cx="276" cy="108" rx="5.2" ry="6.6" fill="#22140d"/><circle cx="278" cy="105.4" r="1.9" fill="#fff"/>
+          </g>
+        </g>
+        <g id="eyes-sip" opacity="0" fill="none" stroke="#22140d" stroke-width="2.2" stroke-linecap="round">
+          <set attributeName="opacity" to="1" begin="0.3s"/>
+          <set attributeName="opacity" to="0" begin="0.72s"/>
+          <path d="M230 107Q236 112 242 107M270 107Q276 112 282 107"/>
+        </g>
+        <g id="eyes-wide" opacity="0">
+          <set attributeName="opacity" to="1" begin="0.88s"/>
+          <set attributeName="opacity" to="0" begin="1.32s"/>
+          <path d="M227 92Q236 84 245 91M267 91Q276 84 285 92" fill="none" stroke="#3e2518" stroke-width="2" stroke-linecap="round"/>
+          <g fill="#fff" stroke="#22140d" stroke-width="1.4"><circle cx="236" cy="107" r="8.5"/><circle cx="276" cy="107" r="8.5"/></g>
+          <g fill="#22140d"><circle cx="236" cy="107.5" r="4.2"/><circle cx="276" cy="107.5" r="4.2"/></g>
+          <g fill="#fff"><circle cx="237.6" cy="105.8" r="1.4"/><circle cx="277.6" cy="105.8" r="1.4"/></g>
+        </g>
+        <g id="eyes-happy" opacity="0" fill="none" stroke="#22140d" stroke-width="2.4" stroke-linecap="round">
+          <set attributeName="opacity" to="1" begin="3.32s"/>
+          <path d="M230 110Q236 102 242 110M270 110Q276 102 282 110"/>
+        </g>
+        <g id="whiskers" stroke="#fbf3e4" stroke-width="1" stroke-linecap="round" opacity=".9">
+          <path d="M231 126L205 121M231 130L203 131M232 134L207 140M281 126L307 121M281 130L309 131M280 134L305 140"/>
+        </g>
+        <g id="whisker-dots" fill="#9b7257"><circle cx="243" cy="127" r=".9"/><circle cx="239" cy="130.5" r=".9"/><circle cx="244" cy="132" r=".9"/><circle cx="269" cy="127" r=".9"/><circle cx="273" cy="130.5" r=".9"/><circle cx="268" cy="132" r=".9"/></g>
+        <g id="mouth-closed" fill="none" stroke="#3a2218" stroke-width="1.6" stroke-linecap="round">
+          <set attributeName="opacity" to="0" begin="0.93s"/>
+          <set attributeName="opacity" to="1" begin="1.3s"/>
+          <set attributeName="opacity" to="0" begin="1.58s"/>
+          <set attributeName="opacity" to="1" begin="2.82s"/>
+          <set attributeName="opacity" to="0" begin="3.32s"/>
+          <path d="M249 129Q252.5 133 256 129Q259.5 133 263 129"/>
+        </g>
+        <g id="mouth-open" opacity="0">
+          <set attributeName="opacity" to="1" begin="0.93s"/>
+          <set attributeName="opacity" to="0" begin="1.3s"/>
+          <set attributeName="opacity" to="1" begin="1.58s"/>
+          <set attributeName="opacity" to="0" begin="2.82s"/>
+          <g clip-path="url(#mouth-clip)">
+            <rect x="248" y="124" width="16" height="17" fill="#5b1f1d"/>
+            <ellipse cx="256" cy="139" rx="5.5" ry="3.6" fill="#e07a73"/>
+          </g>
+          <ellipse cx="256" cy="132.5" rx="6.5" ry="1" fill="none" stroke="#3a2218" stroke-width="1.2">{{MOUTH_ANIM}}</ellipse>
+        </g>
+        <g id="mouth-smile" opacity="0">
+          <set attributeName="opacity" to="1" begin="3.32s"/>
+          <path d="M247.5 128.5Q256 141 264.5 128.5Q256 131 247.5 128.5Z" fill="#5b1f1d" stroke="#3a2218" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M251.5 134.6Q256 132.4 260.5 134.6Q256 138.6 251.5 134.6Z" fill="#e07a73"/>
+        </g>
+        <g id="nose">
+          <path d="M256 124V129" stroke="#3a2218" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M249 117Q256 113 263 117Q263 123 256 125Q249 123 249 117Z" fill="#2b1810"/>
+          <ellipse cx="253.5" cy="116.6" rx="2.2" ry="1.1" fill="#fff" opacity=".55"/>
+        </g>
+        {{CROWN}}
+      </g>
+    </g>
+  </g>
+</g>

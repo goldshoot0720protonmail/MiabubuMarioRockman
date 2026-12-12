@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b2340">
+  <title>Qwen-SVG｜咦 茶裡有榜首味</title>
+  <style>
+    :root { color-scheme: dark; font-family: "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif; background: #171323; color: #fff8e9; }
+    * { box-sizing: border-box; }
+    body { min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 10%, #4d4770 0, #252039 38%, #171323 78%); }
+    main { width: min(1080px, 100%); }
+    .frame { overflow: hidden; border: 1px solid rgb(255 246 218 / .28); border-radius: 22px; background: #2b2340; box-shadow: 0 24px 90px rgb(0 0 0 / .38); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 24px; border-bottom: 1px solid rgb(255 246 218 / .16); }
+    h1 { margin: 0; font-size: clamp(18px, 3vw, 26px); letter-spacing: .04em; }
+    header p { margin: 5px 0 0; color: #cfc8dd; font-size: 13px; }
+    .badge { flex: none; padding: 7px 11px; border: 1px solid #8bdcf7; border-radius: 999px; color: #bcecff; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+    .stage { padding: clamp(12px, 3vw, 28px); background: linear-gradient(145deg, #322844, #1d1930); }
+    .stage img { display: block; width: 100%; height: auto; border-radius: 13px; background: #f7f1e4; box-shadow: 0 12px 32px rgb(0 0 0 / .28); }
+    .controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 24px 20px; }
+    .controls p { margin: 0; color: #cfc8dd; font-size: 13px; }
+    button { border: 1px solid #f1c85b; border-radius: 999px; padding: 10px 16px; color: #271c29; background: #ffe27b; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+    button:hover { background: #fff0a8; }
+    button:focus-visible { outline: 3px solid #8bdcf7; outline-offset: 3px; }
+    @media (max-width: 620px) { body { padding: 10px; } header { align-items: flex-start; padding: 15px; } .badge { display: none; } .controls { padding: 14px 15px 17px; } .controls p { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="frame" aria-labelledby="page-title">
+      <header>
+        <div>
+          <h1 id="page-title">哆啦 A 夢的茶時間</h1>
+          <p>Qwen-SVG vector animation · 哆啦 A 夢說出指定台詞</p>
+        </div>
+        <span class="badge">SVG ANIMATION</span>
+      </header>
+      <div class="stage">
+        <img id="scene" src="doraemon_tea.svg" width="960" height="540" alt="哆啦 A 夢捧著熱茶，字幕：咦 茶裡有榜首味">
+      </div>
+      <div class="controls">
+        <p id="status" aria-live="polite">咦 茶裡有榜首味</p>
+        <button id="speak" type="button">🔊 播放台詞</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const scene = document.querySelector('#scene');
+    const speak = document.querySelector('#speak');
+    const status = document.querySelector('#status');
+    const line = '咦 茶裡有榜首味';
+
+    speak.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        status.textContent = '此瀏覽器不支援語音播放，字幕仍可正常觀看';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(line);
+      utterance.lang = 'zh-TW';
+      utterance.rate = .86;
+      utterance.pitch = 1.1;
+      utterance.onstart = () => { status.textContent = `播放中：${line}`; };
+      utterance.onend = () => { status.textContent = line; };
+      window.speechSynthesis.speak(utterance);
+    });
+  </script>
+</body>
+</html>

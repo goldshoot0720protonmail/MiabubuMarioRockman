@@ -1,0 +1,17 @@
+<g id="crown" opacity="0">
+  <set attributeName="opacity" to="1" begin="3.3s"/>
+  <animateMotion path="M256 196C258 140 330 70 256 68" begin="3.3s" dur="0.45s" fill="freeze" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines="0.3 0 0.3 1"/>
+  <g>
+    <animateTransform attributeName="transform" type="scale" values="0.5;1;1.2 0.8;1" keyTimes="0;0.6;0.8;1" begin="3.3s" dur="0.75s" fill="freeze"/>
+    <path d="M-15 0V-14L-7.5-6 0-17 7.5-6 15-14V0Z" fill="url(#gold)" stroke="#b06f12" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="-15" y="-3.6" width="30" height="3.6" fill="#e9a21f" stroke="#b06f12" stroke-width=".8"/>
+    <circle cx="0" cy="-7.6" r="2.3" fill="#e2463b"/>
+    <g fill="#fff3a6"><circle cx="-15" cy="-14.5" r="1.8"/><circle cx="0" cy="-17.5" r="1.8"/><circle cx="15" cy="-14.5" r="1.8"/></g>
+  </g>
+</g>
+<g id="sparkles" opacity="0">
+  <set attributeName="opacity" to="1" begin="3.3s"/>
+  <use href="#sparkle" transform="translate(230 58)"><animateTransform attributeName="transform" type="scale" values="0.2;1;0.2" begin="3.3s" dur="0.8s" repeatCount="indefinite" additive="sum"/></use>
+  <use href="#sparkle" transform="translate(284 50)"><animateTransform attributeName="transform" type="scale" values="0.2;1.2;0.2" begin="3.5s" dur="0.8s" repeatCount="indefinite" additive="sum"/></use>
+  <use href="#sparkle" transform="translate(262 36)"><animateTransform attributeName="transform" type="scale" values="0.2;0.8;0.2" begin="3.7s" dur="0.8s" repeatCount="indefinite" additive="sum"/></use>
+</g>

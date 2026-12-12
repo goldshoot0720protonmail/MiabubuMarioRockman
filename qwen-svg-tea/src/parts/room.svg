@@ -1,0 +1,74 @@
+<g id="room">
+  <rect width="512" height="288" fill="url(#wall)"/>
+  <rect y="178" width="512" height="40" fill="url(#wainscot)"/>
+  <path d="M0 178H512" stroke="#5c6d52" stroke-width="2"/>
+  <path d="M40 182V218M120 182V218M200 182V218M312 182V218M392 182V218M472 182V218" stroke="#5c6d52" stroke-width="1.2" opacity=".6"/>
+  <g id="window">
+    <rect x="164" y="20" width="184" height="152" rx="3" fill="#efe5cf"/>
+    <g clip-path="url(#glass)">
+      <rect x="172" y="28" width="168" height="136" fill="url(#sky)"/>
+      <circle cx="306" cy="60" r="20" fill="#fff6d2" opacity=".35"/>
+      <circle cx="306" cy="60" r="12" fill="#fff6d2"/>
+      <g fill="#fff" opacity=".9">
+        <path d="M184 62q4-8 12-5 5-7 13-1 8-1 8 6H184z"/>
+        <path d="M262 46q3-6 9-4 4-5 10 0 6 0 6 4h-25z"/>
+      </g>
+      <path d="M172 116q30-22 64-10t60-8 44 6V164H172z" fill="#a9c8b8"/>
+      <path d="M172 136q40-22 88-8t80-6V164H172z" fill="url(#hill)"/>
+      <g fill="none" stroke="#4f8044" stroke-width="2.2" stroke-linecap="round" opacity=".55">
+        <path d="M174 146q40-18 86-6t80-4"/>
+        <path d="M174 155q42-16 88-4t78-3"/>
+        <path d="M174 163q42-13 90-2t76-2"/>
+      </g>
+    </g>
+    <path d="M256 28V164M172 98H340" stroke="#efe5cf" stroke-width="5"/>
+    <rect x="172" y="28" width="168" height="136" fill="none" stroke="#cdbd9c" stroke-width="1.5"/>
+    <rect x="156" y="168" width="200" height="9" rx="2" fill="#e9dcc0"/>
+    <rect x="158" y="176" width="196" height="3" fill="#b4a27d"/>
+  </g>
+  <g id="curtain-l">
+    <path d="M136 12H198C196 52 186 96 172 124 184 150 196 182 200 216H128C132 182 142 150 152 124 144 94 138 54 136 12Z" fill="url(#curtain)"/>
+    <g fill="none" stroke="#9c4a30" stroke-width="1.4" opacity=".55">
+      <path d="M152 14C154 60 158 100 160 122M178 14C176 60 170 100 166 122"/>
+      <path d="M158 128C152 160 146 190 144 216M168 128C174 160 180 190 184 216"/>
+    </g>
+    <rect x="148" y="120" width="30" height="8" rx="4" fill="#e7bd5a"/>
+    <path d="M163 128v10" stroke="#e7bd5a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <use href="#curtain-l" transform="matrix(-1 0 0 1 512 0)"/>
+  <rect x="124" y="8" width="264" height="5" rx="2.5" fill="#7a5a3e"/>
+  <circle cx="124" cy="10.5" r="4.5" fill="#9b7452"/>
+  <circle cx="388" cy="10.5" r="4.5" fill="#9b7452"/>
+  <g id="scroll">
+    <path d="M72 20V30" stroke="#6b4a32"/>
+    <rect x="52" y="30" width="40" height="5" rx="2" fill="#6b4a32"/>
+    <rect x="55" y="35" width="34" height="92" fill="#f3ead5"/>
+    <rect x="58" y="38" width="28" height="86" fill="none" stroke="#c9b48c" stroke-width=".8"/>
+    <text x="72" y="80" font-size="24" text-anchor="middle" fill="#3b2a1f" font-weight="700" font-family="'Songti TC','Noto Serif TC','PMingLiU',serif">茶</text>
+    <rect x="75" y="104" width="7" height="7" fill="#c0392b"/>
+    <rect x="52" y="127" width="40" height="5" rx="2" fill="#6b4a32"/>
+  </g>
+  <g id="shelf">
+    <rect x="398" y="110" width="88" height="5" rx="1.5" fill="#86603f"/>
+    <path d="M410 115l6 10M474 115l-6 10" stroke="#86603f" stroke-width="2.5"/>
+    <path d="M412 96h20l-3 14h-14z" fill="#c8704a"/>
+    <path d="M422 96c-8-6-14-14-12-22 6 4 10 12 12 22zM422 96c2-10 8-18 16-20 0 9-7 16-16 20zM422 96c-2-8 0-16 4-22 3 7 1 15-4 22z" fill="#6f9f58"/>
+    <rect x="448" y="86" width="22" height="24" rx="3" fill="#3f6e5e"/>
+    <rect x="446" y="82" width="26" height="6" rx="2" fill="#2f5548"/>
+    <rect x="451" y="92" width="16" height="11" rx="1.5" fill="#efe2c2"/>
+    <text x="459" y="101" font-size="8" text-anchor="middle" fill="#2f5548" font-weight="700" font-family="'Songti TC','Noto Serif TC',serif">茶</text>
+  </g>
+</g>
+<g id="light">
+  <g fill="url(#beam)" opacity=".16">
+    <animate attributeName="opacity" values=".12;.2;.12" dur="4.4s" repeatCount="indefinite"/>
+    <path d="M226 28h34L150 288H92z"/>
+    <path d="M284 28h18L216 288h-38z"/>
+  </g>
+  <g fill="#fff8de" opacity=".7">
+    <circle cx="198" cy="110" r="1"><animateTransform attributeName="transform" type="translate" values="0 0;-8 12;0 0" dur="4.4s" repeatCount="indefinite"/></circle>
+    <circle cx="214" cy="150" r=".8"><animateTransform attributeName="transform" type="translate" values="0 0;6 -10;0 0" dur="3.7s" repeatCount="indefinite"/></circle>
+    <circle cx="180" cy="196" r="1.1"><animateTransform attributeName="transform" type="translate" values="0 0;-6 -8;0 0" dur="4.1s" repeatCount="indefinite"/></circle>
+    <circle cx="246" cy="62" r=".8"><animateTransform attributeName="transform" type="translate" values="0 0;5 9;0 0" dur="3.3s" repeatCount="indefinite"/></circle>
+  </g>
+</g>

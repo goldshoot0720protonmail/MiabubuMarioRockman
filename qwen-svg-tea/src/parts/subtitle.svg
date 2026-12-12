@@ -1,0 +1,7 @@
+<g id="subtitle" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#f4fbff" stroke="#16324f" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+  {{SUBTITLE}}
+</g>
+<g id="hint" display="none" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <rect x="350" y="10" width="152" height="24" rx="12" fill="#10151f" opacity=".72"/>
+  <text id="hint-text" x="426" y="26.4" font-size="12" fill="#fff" text-anchor="middle">點一下畫面播放聲音</text>
+</g>
