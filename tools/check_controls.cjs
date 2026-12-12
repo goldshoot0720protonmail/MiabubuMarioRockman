@@ -203,7 +203,7 @@ async function checkLayout(page, game) {
     await page.keyboard.press('Escape');
     await page.locator('#preferences').waitFor({state:'hidden'});
     await page.locator(game.start).click();
-    const controls = '#auto-scope, #autoplay, #full, #pause, #settings, .touch button, #weapons';
+    const controls = '#auto-scope, #autoplay, #quick-invincible, #full, #pause, #settings, .touch button, #weapons';
     await checkButtons(page, controls);
     if (height > width && width <= 760) {
       assert(await page.locator('.handheld button').evaluateAll(buttons =>
@@ -230,6 +230,49 @@ async function checkLayout(page, game) {
     await page.locator(game.resume).click();
     await page.locator('#overlay').waitFor({state:'hidden'});
   }
+}
+
+async function checkPlayModes(page, game) {
+  await page.goto(new URL(game.url, base).href);
+  await page.locator(game.start+':enabled').waitFor();
+  const auto = page.locator('#autoplay');
+  const guard = page.locator('#quick-invincible');
+  assert(!await auto.isChecked() && !await guard.isChecked());
+  await page.evaluate(mario => {
+    const pilot = (mario ? MarioAutoPlayer : RockAutoPlayer).prototype;
+    const step = pilot.step;
+    pilot.step = function(dt) {
+      window.activeGame = this.game;
+      return step.call(this, dt);
+    };
+  }, game.start === '#start');
+  await guard.check();
+  await auto.check();
+  await page.waitForFunction(() => window.activeGame?.mode === 'play');
+  await checkButtons(page, '.rail #autoplay, .rail #quick-invincible');
+  const damage = () => page.evaluate(() => {
+    const g = window.activeGame, p = g.player;
+    p.invul = 0;
+    if (g.harm) {
+      const hp = p.hp;
+      g.harm(1, p.x - 1);
+      return hp - p.hp;
+    }
+    const lives = g.lives;
+    p.star = p.form = 0;
+    g.hurt();
+    return lives - g.lives;
+  });
+  assert.equal(await damage(), 0, '自動遊玩和測試無敵可以同時生效');
+  await auto.uncheck();
+  assert(await guard.isChecked());
+  await page.click('#settings');
+  assert(await page.isChecked('#invincible'));
+  await page.uncheck('#invincible');
+  await page.click('#preferences .primary');
+  await page.waitForFunction(() => window.activeGame.mode === 'play');
+  assert(!await guard.isChecked());
+  assert.equal(await damage(), 1, '關閉測試無敵後應恢復受傷');
 }
 
 async function checkHud(page, game) {
@@ -267,6 +310,7 @@ async function checkHud(page, game) {
       });
       await checkArtwork(page,game);
       await checkInput(page,game);
+      await checkPlayModes(page,game);
       await checkHud(page,game);
       await checkLayout(page,game);
       if (game.start === '#play') await checkMenu(page);

@@ -30,6 +30,7 @@ const ArcadeUI = (() => {
       <symbol id="i-fast" viewBox="0 0 24 24"><path d="M2 5v14l10-7zm10 0v14l10-7z" fill="var(--gold)"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 6h3V3h5v3h4V3h5v3h3v8h-3v3h-3v3h-3v2h-2v-2H8v-3H5v-3H2z" fill="var(--red)" stroke-width="1.8"/><path d="M5 10V8h2" stroke="white" stroke-width="1.5"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Z" fill="var(--cyan)"/><path d="m8 12 3 3 5-6"/></symbol>
     </svg>
   `);
 
@@ -75,6 +76,9 @@ const ArcadeUI = (() => {
   root.querySelector('.auto-controls').innerHTML = `
     <label class="option-title" for="autoplay" title="開啟後自動遊玩，關閉即可接手">
       ${icon('fast')}自動遊玩<input type="checkbox" class="switch" id="autoplay" autocomplete="off">
+    </label>
+    <label class="option-title" for="quick-invincible" title="開啟後受到攻擊不扣血">
+      ${icon('shield')}測試無敵<input type="checkbox" class="switch" id="quick-invincible" autocomplete="off">
     </label>
     <div class="select-box">${icon('repeat')}
       <select id="auto-scope" aria-label="自動遊玩範圍" autocomplete="off">

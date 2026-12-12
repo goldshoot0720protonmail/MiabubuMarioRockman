@@ -92,9 +92,8 @@
 }
 @media (max-width: 760px) {
   #cab .options:not(.rail) { grid-template-columns: minmax(0,1fr); }
-  #cab .options:not(.rail) .auto-controls { display: flex; gap: 18px; align-items: center; border: 0; }
-  .options:not(.rail) .auto-controls .option-title { flex: 1; margin: 0; }
-  .options:not(.rail) .auto-controls .select-box { width: 45%; }
+  #cab .options:not(.rail) .auto-controls { grid-template-columns: 1fr 1fr; gap: 12px; border: 0; }
+  .options:not(.rail) .auto-controls .select-box { grid-column: 1/-1; }
   #cab .portraits { max-width: none; }
   #route-stops { grid-template-columns: repeat(3,minmax(0,1fr)); }
   #stages { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -103,7 +102,7 @@
   .menu-head { margin: 0 46px 18px 0; gap: 8px; }
   .menu-head h2 { font-size: 19px; }
 }
-@media (max-width: 680px) {
+@media (max-width: 860px) {
   #rail-zone { display: none; }
 }
 @media (max-width: 760px) and (orientation: portrait) {

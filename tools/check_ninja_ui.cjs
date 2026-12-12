@@ -62,11 +62,38 @@ const path=require('node:path');
     assert.equal(await page.locator('.touch .pressed').count(),2);
     await touch('touchCancel',[]);await client.detach();
     assert.equal(await page.locator('.touch .pressed').count(),0);
+    const guard=page.locator('.rail').getByRole('checkbox',{name:'測試無敵'});
+    const autoplay=page.locator('.rail').getByRole('checkbox',{name:'自動遊玩',exact:true});
+    assert(await guard.isVisible(),'遊戲上方應可直接切換測試無敵');
+    assert(!await guard.isChecked());
+    await guard.check();await autoplay.check();
+    await page.waitForFunction(()=>current.mode==='play'&&current.invincible);
+    const hit=()=>page.evaluate(()=>{
+      const p=current.players[0],hp=p.hp;
+      p.immune=0;current.hurt(p,{x:p.x-1});
+      return hp-p.hp;
+    });
+    assert.equal(await hit(),0);
+    await page.click('#settings');assert(await page.isChecked('#invincible'));
+    await page.uncheck('#invincible');await page.click('#preferences .tool');
+    await page.waitForFunction(()=>current.mode==='play'&&!current.invincible);
+    assert(!await guard.isChecked());assert(await autoplay.isChecked());
+    assert.equal(await hit(),3);
+    await autoplay.uncheck();
     await page.click('#settings');await page.check('#invincible');await page.click('#preferences .tool');
     await page.waitForFunction(()=>current.mode==='play'&&current.invincible);
-    await page.check('#autoplay');await page.uncheck('#autoplay');
+    assert(await guard.isChecked());
+    for(const [width,height] of [[320,568],[390,844],[480,360],[568,320],[844,390],[768,1024],[1280,720]]){
+      await page.setViewportSize({width,height});
+      for(const toggle of [guard,autoplay]){
+        assert(await toggle.evaluate(el=>{
+          const r=el.getBoundingClientRect();
+          return r.left>=0&&r.right<=innerWidth&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el;
+        }),width+'×'+height+' 開關被遮住');
+      }
+    }
     await page.keyboard.press('p');assert(await page.locator('#overlay').isVisible());
     assert.deepEqual(errors,[]);
-    console.log('PASS 忍者喵 2 選角、雙手把模擬、鍵盤雙人、暫停、雙指觸控與設定');
+    console.log('PASS 忍者喵 2 選角、雙手把模擬、鍵盤雙人、暫停、雙指觸控、自動遊玩與測試無敵');
   }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

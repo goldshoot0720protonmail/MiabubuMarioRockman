@@ -84,7 +84,6 @@ h1 b { font:1000 1.28em/.6 var(--display); margin-left:.04em; color:#ffe036; tex
 .is-playing .layout { justify-content:flex-start; }
 .is-playing .manual { flex:none; }
 .is-playing .rail { flex-shrink:0; }
-.is-playing .rail .auto-controls { flex:none; }
 .message p { white-space:pre-line; }
 .message #action { display:flex; align-items:center; }
 .compact .layout { width:min(99%,177dvh); }
@@ -138,7 +137,6 @@ h1 b { font:1000 1.28em/.6 var(--display); margin-left:.04em; color:#ffe036; tex
   #team button { font-size:3.6cqw; }
   .choice button { font-size:4.2cqw; min-height:42px; }
   .stage:has(#menu:not([hidden])) + .options .roster { display:none; }
-  .rail .select-box { display:none; }
   .rail #mission { font-size:12px; }
   .overlay .message { width:93%; padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .overlay .message h2 { font-size:17px; }

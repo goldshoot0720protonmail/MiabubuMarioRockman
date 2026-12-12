@@ -154,6 +154,8 @@ h1 {
 .options:not(.rail) > div { padding-inline: clamp(16px, 2.15vw, 30px); min-width: 0; }
 .options:not(.rail) :is(.course-option, .auto-controls) { border-left: 2px dashed var(--line); }
 .options:not(.rail) .play-info { display: none; }
+.options:not(.rail) .auto-controls { display: grid; gap: 8px; }
+.options:not(.rail) .auto-controls .option-title { margin: 0; white-space: nowrap; }
 .option-title { gap: 9px; font-size: 17px; font-weight: 850; min-height: 26px; margin-bottom: 13px; }
 .option-title > svg { width: 21px; height: 21px; }
 #player-name { font-size: 14px; color: var(--secondary); font-weight: 650; }
@@ -248,6 +250,9 @@ input.switch {
 .rail { order: -2; border-radius: 12px; }
 .rail :is(.roster,.course-option) { display: none; }
 .play-info, .rail .auto-controls { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.rail .auto-controls { flex: none; }
+.rail .select-box { order: 1; }
+.rail label[for="quick-invincible"] { order: 2; }
 .play-info { flex: 1; gap: 8px; }
 .play-info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rail .option-title { margin: 0; font-size: 14px; gap: 10px; }
@@ -387,6 +392,17 @@ dialog .primary { width: 100%; margin-block: 24px 5px; }
   .primary.launch { min-height: 46px; padding-inline: 24px; gap: 12px; font-size: 19px; }
   .is-playing .stage { max-height: 104vw; }
 }
+@media (max-width: 860px) {
+  .rail { gap: 4px; padding: 4px 6px; border-radius: 9px; }
+  .rail .play-info svg { display: none; }
+  .rail .option-title { font-size: 12px; gap: 4px; }
+  .rail .select-box select { padding: 0 19px 0 6px; font-size: 12px; }
+  .rail .select-box svg:last-child { right: 4px; }
+  .rail .tool { width: 32px; }
+  .rail .switch { width: 35px; height: 21px; }
+  .rail .switch::before { width: 13px; height: 13px; }
+  .rail .switch:checked::before { transform: translateX(14px); }
+}
 @media (max-width: 560px) {
   :root { --width: calc(100% - 22px); --edge: 2px solid var(--ink); --pop: 0 4px var(--ink); --panel-gap: 16px; }
   .layout { margin-block: 14px 20px; }
@@ -407,15 +423,6 @@ dialog .primary { width: 100%; margin-block: 24px 5px; }
   .auto-controls .select-box select { padding-left: 9px; }
   .manual { padding: 6px; }
   .manual ul { gap: 10px 14px; }
-  .rail { gap: 4px; padding: 4px 6px; border-radius: 9px; }
-  .rail .play-info svg, .rail .option-title svg { display: none; }
-  .rail .option-title { font-size: 12px; gap: 4px; }
-  .rail .select-box select { padding: 0 19px 0 6px; font-size: 12px; }
-  .rail .select-box svg:last-child { right: 4px; }
-  .rail .tool { width: 32px; }
-  .rail .switch { width: 35px; height: 21px; }
-  .rail .switch::before { width: 13px; height: 13px; }
-  .rail .switch:checked::before { transform: translateX(14px); }
   .compact .rail { gap: 2px; padding-inline: 4px; }
   .compact .play-info { display: none; }
   .compact .auto-controls { margin-right: auto; }
@@ -446,6 +453,11 @@ dialog .primary { width: 100%; margin-block: 24px 5px; }
 @media (max-width: 345px) {
   .brand span { font-size: 14px; }
   .brand img { width: 24px; }
+}
+@media (max-width: 460px) {
+  .is-playing .rail { flex-wrap: wrap; row-gap: 0; }
+  .rail .auto-controls { order: 3; width: 100%; justify-content: space-between; }
+  .compact .rail .play-info { display: flex; }
 }
 @media (any-pointer: coarse) {
   .launch kbd, .manual ul, .is-playing .manual { display: none; }
