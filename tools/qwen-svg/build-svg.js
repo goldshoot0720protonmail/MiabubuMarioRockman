@@ -1,13 +1,12 @@
 const fs=require('fs');
-const outDir='/Users/feng33/Documents/MiabubuMario/tools/qwen-svg/';
-const track=fs.readFileSync('track.xml','utf8');
+const path=require('node:path');
+const track=fs.readFileSync(fs.existsSync('track.xml') ? 'track.xml' : path.join(__dirname,'audio-track.xml'),'utf8');
 
 // ---------- scene ----------
 const W=600,H=360;
 function shell(x,y){return `<path d="M ${x-62} ${y+54} C ${x-90} ${y+40} ${x-96} ${y-30} ${x-72} ${y-62} C ${x-50} ${y-92} ${x+50} ${y-92} ${x+72} ${y-62} C ${x+96} ${y-30} ${x+90} ${y+40} ${x+62} ${y+54} Z" fill="url(#blue)" stroke="#0f5f9e" stroke-width="3"/>`;}
 function face(x,y,blink){ // blink: 0 open, 1 closed
-  return `
-  <g transform="translate(${x},${y})">
+  return `<g transform="translate(${x},${y})">
     <ellipse cx="0" cy="4" rx="52" ry="46" fill="#fff"/>
     <ellipse cx="0" cy="-18" rx="52" ry="24" fill="#fff"/>
     ${blink? `<path d="M -38 -6 q 10 8 20 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
@@ -83,6 +82,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" xml
   <!-- doraemon -->
   <g id="stage" transform="translate(-8,22) scale(1.16)">
     <ellipse cx="320" cy="368" rx="86" ry="16" fill="#000" opacity=".12"/>
+    <g id="dora">
     ${shell(320,300)}
     <ellipse cx="320" cy="318" rx="46" ry="42" fill="#fff" stroke="#111" stroke-width="2.6"/>
     <ellipse cx="262" cy="300" rx="20" ry="26" fill="#fff" stroke="#111" stroke-width="2.4" transform="rotate(-14 262 300)"/>
@@ -170,7 +170,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" xml
     // caption timing: split by characters, spread over the clip
     const LINES=[{t0:0.0,text:"咦～茶裡有榜首味！"}];
     const chars="咦～茶裡有榜首味！".split("");
-    const total=1.72, start=0.06, per=(total-start)/chars.length;
+    const total=1.72, captionStart=0.06, per=(total-captionStart)/chars.length;
     const subG=document.getElementById("subs");
     const marks=[];
     chars.forEach((ch,i)=>{
@@ -180,7 +180,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" xml
       t.setAttribute("y","330");
       t.textContent=ch;
       subG.appendChild(t);
-      marks.push({el:t,at:start+i*per});
+      marks.push({el:t,at:captionStart+i*per});
     });
     const reveal=(time)=>{
       for(const m of marks){ if(time>=m.at&&!m.el.classList.contains("on")) m.el.classList.add("on"); }
@@ -215,5 +215,5 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" xml
   ]]></script>
 </svg>
 `;
-fs.writeFileSync(outDir+'doraemon-chalicha.svg',svg);
+fs.writeFileSync(path.join(__dirname,'doraemon-chalicha.svg'),svg);
 console.log('bytes',Buffer.byteLength(svg),'track bytes',track.length);

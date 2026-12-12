@@ -40,13 +40,13 @@
   <!-- doraemon -->
   <g id="stage" transform="translate(-8,22) scale(1.16)">
     <ellipse cx="320" cy="368" rx="86" ry="16" fill="#000" opacity=".12"/>
+    <g id="dora">
     <path d="M 258 354 C 230 340 224 270 248 238 C 270 208 370 208 392 238 C 416 270 410 340 382 354 Z" fill="url(#blue)" stroke="#0f5f9e" stroke-width="3"/>
     <ellipse cx="320" cy="318" rx="46" ry="42" fill="#fff" stroke="#111" stroke-width="2.6"/>
     <ellipse cx="262" cy="300" rx="20" ry="26" fill="#fff" stroke="#111" stroke-width="2.4" transform="rotate(-14 262 300)"/>
     <ellipse cx="378" cy="300" rx="20" ry="26" fill="#fff" stroke="#111" stroke-width="2.4" transform="rotate(14 378 300)"/>
     <path d="M 292 292 q 28 34 56 0" fill="none" stroke="#111" stroke-width="2.6"/>
-    
-  <g transform="translate(320,236)">
+    <g transform="translate(320,236)">
     <ellipse cx="0" cy="4" rx="52" ry="46" fill="#fff"/>
     <ellipse cx="0" cy="-18" rx="52" ry="24" fill="#fff"/>
     <ellipse cx="-28" cy="-6" rx="11" ry="14" fill="#fff" stroke="#111" stroke-width="3"/>
@@ -156,7 +156,7 @@
     // caption timing: split by characters, spread over the clip
     const LINES=[{t0:0.0,text:"咦～茶裡有榜首味！"}];
     const chars="咦～茶裡有榜首味！".split("");
-    const total=1.72, start=0.06, per=(total-start)/chars.length;
+    const total=1.72, captionStart=0.06, per=(total-captionStart)/chars.length;
     const subG=document.getElementById("subs");
     const marks=[];
     chars.forEach((ch,i)=>{
@@ -166,7 +166,7 @@
       t.setAttribute("y","330");
       t.textContent=ch;
       subG.appendChild(t);
-      marks.push({el:t,at:start+i*per});
+      marks.push({el:t,at:captionStart+i*per});
     });
     const reveal=(time)=>{
       for(const m of marks){ if(time>=m.at&&!m.el.classList.contains("on")) m.el.classList.add("on"); }
