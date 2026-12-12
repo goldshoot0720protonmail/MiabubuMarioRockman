@@ -1,4 +1,4 @@
-name: 桌面版自動發佈
+name: WebView 多平台自動發佈
 
 # 推送 v* 或 desktop-* tag 時自動打包並建立 GitHub Release；
 # 也可以在 Actions 頁面手動觸發，指定要發佈的 tag。
@@ -57,9 +57,33 @@ jobs:
           path: build/${{ matrix.artifact }}
           if-no-files-found: error
 
+  mobile:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: android
+            artifact: MiabubuArcade-Android-test.apk
+          - os: macos-15
+            platform: ios
+            artifact: MiabubuArcade-iOS-unsigned.ipa
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安裝 Android SDK
+        if: matrix.platform == 'android'
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - run: ./tools/build-mobile.sh ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: build/${{ matrix.artifact }}
+          if-no-files-found: error
+
   release:
     name: 建立 Release
-    needs: build
+    needs: [build, mobile]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -73,14 +97,18 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
-          name: 喵布布遊戲機 桌面版 ${{ inputs.tag || github.ref_name }}
-          files: artifacts/*.zip
+          name: 喵布布遊戲機 WebView ${{ inputs.tag || github.ref_name }}
+          files: |
+            artifacts/*.zip
+            artifacts/*.apk
+            artifacts/*.ipa
           generate_release_notes: true
           body: |
-            桌面版（macOS Apple Silicon、macOS Intel 與 Windows x64）。
+            導航列可直接切換洛克人 2～6 和 X～X4。各版本內含離線遊戲。
 
             - macOS：解壓後把 `MiabubuArcade.app` 拖進「應用程式」。Apple Silicon 用 `arm64`、
               Intel 用 `x64`。首次開啟若被 Gatekeeper 擋下，請在 App 上按右鍵 →「打開」。
             - Windows：解壓後執行 `MiabubuArcade.exe`。需要先安裝 Microsoft Edge WebView2 Runtime。
 
-            手機與平板請直接用瀏覽器開啟遊戲並「加入主畫面／安裝應用程式」。
+            - Android 8 以上：測試版 APK 使用本次建置專用的測試簽章。不同簽章無法覆蓋安裝，移除應用程式會清除本機進度。
+            - iOS 15 以上：未簽署的 IPA，需以有效的 Apple 開發憑證與描述檔重新簽署才能安裝。
