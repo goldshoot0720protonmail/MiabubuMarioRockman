@@ -17,7 +17,7 @@
     const scores=JSON.parse(read('scores','[]'));
     if(Array.isArray(scores))records=scores;
   }catch{}
-  let transition=null,practice=false,duo=false,choosing=0;
+  let practice=false,duo=false,choosing=0;
   const first=ArcadeCharacters.list.indexOf(ArcadeCharacters.selected('ninja'));
   const team=[first,Number(read('second',4))];
   if(!Ninja.cats[team[1]]||team[1]===first)team[1]=first===4?0:4;
@@ -132,9 +132,9 @@
     pad();controls.clear();controls.focus();loop.wake();
   }
   function begin(index,cats,bank){
-    clearTimeout(transition);
+    activity.cancel();
     audio.unlock();
-    if(bank===0)practice=g.invincible;
+    practice=g.invincible || (bank>0 && practice);
     g.start(index,cats,bank);
     el('mission').textContent=el('announce').textContent=format(index);
     el('menu').hidden=el('title').hidden=true;el('arena').hidden=false;
@@ -145,6 +145,7 @@
     return g.players.map(p=>(p.id+1)+'P '+Ninja.cats[p.cat].name+' · '+Ninja.cats[p.cat].skill).join('　');
   }
   function pause(){
+    activity.cancel();
     if(g.mode==='pause'){play();return;}
     if(g.mode!=='play')return;
     g.mode='pause';loop.stop();
@@ -153,19 +154,15 @@
     el('pause').querySelector('use').setAttribute('href','#i-play');
     modal('暫停遊戲',squad()+'\n第 '+g.wave+' 波　擊退 '+g.kos+' 名　分數 '+score(g.score),'繼續遊戲');
   }
-  function suspend(){
-    if(g.mode==='play')pause();
-    clearTimeout(transition);
-  }
   function reset(){
-    clearTimeout(transition);loop.stop();controls.clear();
+    activity.cancel();loop.stop();controls.clear();
     g.mode='title';
     el('title').hidden=false;el('menu').hidden=el('arena').hidden=el('overlay').hidden=el('pause').hidden=true;
     auto.checked=false;showRecord();pad();ArcadeUI.setPlaying(false);
     el(duo?'duo':'play').focus({preventScroll:true});
   }
   function advance(){
-    clearTimeout(transition);
+    activity.cancel();
     const fighters=g.players.map(p=>p.cat);
     if(g.mode==='pause')play();
     else if(g.mode==='over')begin(g.index,fighters,g.bank);
@@ -186,9 +183,8 @@
     const text=(last?'星蝕獅王退散，港都的燈火重新亮起。\n':'')+
       '擊退 '+g.kos+' 名　最高 '+g.bestCombo+' 連擊　分數 '+score(g.score)+(practice?'\n練習模式不列入紀錄':'');
     modal(title,text,last?'從第一關再玩':won?'前往'+Ninja.stages[g.index+1].name:'重試本關');
-    if(auto.checked && scope.value==='series' && g.mode==='clear'){
-      transition=setTimeout(()=>{if(g.mode==='clear'&&auto.checked&&!document.hidden)advance();},1450);
-    }else auto.checked=false;
+    if(g.mode!=='clear'||scope.value!=='series')auto.checked=false;
+    scheduleNext();
   }
   const loop=createArcadeLoop({
     running:()=>g.mode==='play',
@@ -203,6 +199,18 @@
       if(['clear','over','ending'].includes(g.mode))result();
     }
   });
+  const activity=bindArcadeActivity({
+    loop,advance,
+    suspend(){
+      if(g.mode!=='play')return;
+      pause();
+      if(auto.checked)activity.queue();
+    }
+  });
+  function scheduleNext(){
+    activity.cancel();
+    if(g.mode==='clear'&&auto.checked&&scope.value==='series')activity.queue(1450);
+  }
   el('play').addEventListener('click',()=>menu(false));
   el('duo').addEventListener('click',()=>menu(true));
   for(const id of ['play','duo'])el(id).addEventListener('focus',()=>mode(id==='duo'));
@@ -218,15 +226,13 @@
     if(g.mode==='menu')enter();
   }
   auto.addEventListener('change',()=>{
-    if(!auto.checked)clearTimeout(transition);
+    scheduleNext();
     launchAuto();controls.clear();controls.focus();
   });
   scope.addEventListener('change',()=>{
-    if(scope.value==='single')clearTimeout(transition);
+    scheduleNext();
     controls.focus();
   });
-  window.addEventListener('blur',suspend);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
   NinjaSprites.load().then(art=>{
     document.querySelectorAll('#avatar canvas').forEach((canvas,i)=>{
       canvas.width=canvas.height=144;
