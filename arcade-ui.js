@@ -40,20 +40,16 @@ const ArcadeUI = (() => {
       <div class="brand"><img src="${base}assets/miabubu-icon.png" width="48" height="42" alt=""><span>Miabubu <b>Arcade</b></span></div>
       <nav aria-label="切換遊戲">
         <a href="${base}index.html" ${game === 'mario' ? 'aria-current="page"' : ''}>${icon('flag')}大冒險</a>
-        <span class="series">
-          <a href="${base}rockman/index.html" ${rock ? 'aria-current="page"' : ''}>${icon('bolt')}洛克人</a>
-          <a href="${base}rockman2/index.html?game=2" aria-label="洛克人 ２">２</a>
-          <a href="${base}rockman2/index.html?game=3" aria-label="洛克人 ３">３</a>
-          <a href="${base}rockman2/index.html?game=4" aria-label="洛克人 ４">４</a>
-          <a href="${base}rockman2/index.html?game=5" aria-label="洛克人 ５">５</a>
-          <a href="${base}rockman2/index.html?game=6" aria-label="洛克人 ６">６</a>
-        </span>
-        <span class="series">
-          <a href="${base}rockman2/index.html?game=X" aria-label="洛克人 Ｘ">洛克人 Ｘ</a>
-          <a href="${base}rockman2/index.html?game=X2" aria-label="洛克人 Ｘ２">Ｘ２</a>
-          <a href="${base}rockman2/index.html?game=X3" aria-label="洛克人 Ｘ３">Ｘ３</a>
-          <a href="${base}rockman2/index.html?game=X4" aria-label="洛克人 Ｘ４">Ｘ４</a>
-        </span>
+        <a href="${base}rockman/index.html" ${rock ? 'aria-current="page"' : ''}>${icon('bolt')}洛克人</a>
+        <a href="${base}rockman2/index.html?game=2">洛克人２</a>
+        <a href="${base}rockman2/index.html?game=3">洛克人３</a>
+        <a href="${base}rockman2/index.html?game=4">洛克人４</a>
+        <a href="${base}rockman2/index.html?game=5">洛克人５</a>
+        <a href="${base}rockman2/index.html?game=6">洛克人６</a>
+        <a href="${base}rockman2/index.html?game=X" aria-label="洛克人 Ｘ">洛克人 Ｘ</a>
+        <a href="${base}rockman2/index.html?game=X2" aria-label="洛克人 Ｘ２">Ｘ２</a>
+        <a href="${base}rockman2/index.html?game=X3" aria-label="洛克人 Ｘ３">Ｘ３</a>
+        <a href="${base}rockman2/index.html?game=X4" aria-label="洛克人 Ｘ４">Ｘ４</a>
         <a href="${base}ninja/index.html" ${ninja ? 'aria-current="page"' : ''}>${icon('cat')}忍者喵 2</a>
       </nav>
       <div class="mast-actions">
