@@ -1,5 +1,5 @@
 // Shared title screen and controls. Build these before the game and shell bind their inputs.
-(() => {
+const ArcadeUI = (() => {
   const root = document.querySelector('.arcade');
   const game = root.dataset.game;
   const rock = game === 'rockman';
@@ -40,7 +40,7 @@
         <a href="${base}rockman/index.html" ${rock ? 'aria-current="page"' : ''}>${icon('bolt')}洛克人</a>
       </nav>
       <div class="mast-actions">
-        ${rock ? '' : `<span class="best">${icon('trophy')}<span>最高分</span> <b id="best">000000</b></span>`}
+        ${rock ? '' : `<span class="best" title="最高分">${icon('trophy')}<span>最高分</span> <b id="best">000000</b></span>`}
         <button id="${rock ? 'audio' : 'sound'}" class="tool" type="button" aria-pressed="true" title="音效">${icon('sound')}<span class="sr-only">音效開啟</span></button>
         <button id="settings" class="tool" type="button" aria-label="遊戲設定" title="遊戲設定" aria-haspopup="dialog">${icon('gear')}</button>
       </div>
@@ -114,12 +114,27 @@
     resume = false;
   });
 
+  // Reuse the same controls in the game toolbar when space is limited.
   const full = document.getElementById('full');
+  const options = root.querySelector('.options');
+  const actions = mast.querySelector('.mast-actions');
+  const audio = mast.querySelector('[aria-pressed]');
+  const settings = document.getElementById('settings');
+  const short = matchMedia('(max-height: 550px) and (orientation: landscape)');
+  function positionTools() {
+    const compact = root.classList.contains('is-playing') &&
+      (short.matches || !!document.fullscreenElement || root.classList.contains('expanded'));
+    root.classList.toggle('compact', compact);
+    if (compact && audio.parentElement !== options) pause.before(audio, settings);
+    if (!compact && audio.parentElement !== actions) actions.append(audio, settings);
+  }
+  short.addEventListener('change', positionTools);
   const updateFullscreen = () => {
     const expanded = !!document.fullscreenElement || root.classList.contains('expanded');
     full.title = expanded ? '離開全螢幕' : '全螢幕';
     full.setAttribute('aria-label', full.title);
     full.querySelector('use').setAttribute('href', expanded ? '#i-shrink' : '#i-expand');
+    positionTools();
   };
   full.addEventListener('click', async () => {
     try {
@@ -135,4 +150,23 @@
     }
   });
   document.addEventListener('fullscreenchange', updateFullscreen);
+  function setPlaying(playing) {
+    root.classList.toggle('is-playing', playing);
+    options.classList.toggle('rail', playing);
+    positionTools();
+  }
+  // 遊戲每幀回報數字，只有數字或上限變動時才更新對應的文字和量表。
+  function bindReadout(id, format) {
+    const label = document.getElementById(id);
+    const fill = document.getElementById(id + '-fill');
+    let previous, previousTotal;
+    return (value, total) => {
+      if (value === previous && total === previousTotal) return;
+      previous = value;
+      previousTotal = total;
+      label.textContent = format(value, total);
+      if (fill) fill.style.width = (value === Infinity ? 100 : value / total * 100) + '%';
+    };
+  }
+  return {setPlaying, bindReadout};
 })();

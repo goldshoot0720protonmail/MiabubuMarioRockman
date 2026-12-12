@@ -83,7 +83,7 @@ sealed class Smoke : Application
         Check(status.GetProperty("game").GetString() == "mario", "起始遊戲是瑪利歐", status.GetProperty("href").GetString());
         Check(status.GetProperty("hosted").GetBoolean(), "頁面以原生外殼模式初始化");
         Check(window.ShellLog.Any(line => line.Contains("\"type\":\"ready\"")), "收到頁面的 ready 訊息");
-        Check(window.Title.Contains("喵布布"), "視窗標題取自頁面", window.Title);
+        Check(window.Title?.Contains("喵布布") == true, "視窗標題取自頁面", window.Title);
         Check(NativeMenu.GetMenu(window) is not null || window.Content is Grid, "選單已建立");
         Console.WriteLine("  （視窗是否持有焦點：" + await HasFocusAsync(view) + "）");
 
@@ -128,8 +128,9 @@ sealed class Smoke : Application
         await Script(view, "__arcadeShell.poll()");
         var after = await KeydownCountAsync(view);
         Check(after > before, "手把 A 送出跳躍鍵事件", $"keydown {before} → {after}");
-        Check(await Script(view, "String(document.activeElement ? document.activeElement.id : '')") == "screen",
-            "遊戲畫面保有鍵盤焦點");
+        var focus = await Script(view, "document.activeElement?.id || document.activeElement?.tagName || 'none'");
+        Check(focus == "screen", "遊戲畫面保有鍵盤焦點",
+            focus == "screen" ? null : $"{focus}  {await Script(view, "__arcadeShell.status()")}");
         await Script(view, "window.__fakePad.release()");
         await Script(view, "__arcadeShell.poll()");
         await Task.Delay(200);
@@ -248,23 +249,27 @@ sealed class Smoke : Application
         Json(await Script(view, "__arcadeShell.status()")).GetProperty("stats").GetProperty("keydown").GetInt32();
 
     /// <summary>
-    /// 按下手把按鍵並等待頁面狀態改變。除了狀態成立，還要求外殼確實派發了鍵盤事件，
-    /// 這樣「暫停」不會被視窗失焦造成的自動暫停矇混過關。
+    /// 選關時 A 會直接點擊按鈕，Start 則送出鍵盤事件。分別檢查兩者，
+    /// 避免把失焦造成的自動暫停或多送的跳躍鍵當成成功。
     /// 輪詢不依賴 requestAnimationFrame：頁面被其他視窗遮住時系統會暫停畫面更新。
     /// </summary>
     static async Task<bool> PadPressAsync(GameWindow window, int button, Func<JsonElement, bool> predicate)
     {
         var view = window.GameView;
+        var counter = button == 0 ? "activate" : "keydown";
+        async Task<int> CountAsync() =>
+            Json(await Script(view, "__arcadeShell.status()")).GetProperty("stats").GetProperty(counter).GetInt32();
+
         for (var attempt = 0; attempt < 3; attempt++)
         {
-            var before = await KeydownCountAsync(view);
+            var before = await CountAsync();
             await Script(view, $"window.__fakePad.press({button})");
             var ok = await WaitFor(async () =>
             {
                 await Script(view, "__arcadeShell.poll()");
                 return predicate(await Dom(view));
             }, 4000);
-            var after = await KeydownCountAsync(view);
+            var after = await CountAsync();
             await Script(view, "window.__fakePad.release()");
             await Script(view, "__arcadeShell.poll()");
             await Task.Delay(250);

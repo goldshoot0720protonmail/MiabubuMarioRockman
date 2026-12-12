@@ -12,7 +12,7 @@
   const controls=bindArcadeInput({game,screen,keys:keyboard,tapFrames:17,shortMoveFrames:15});
   const touchDevice=matchMedia('(any-pointer:coarse)').matches || navigator.maxTouchPoints>0;
   let high=0,renderer,loaded=false,lastMode='';
-  let skipped=false,displayKey='';
+  let skipped=false;
   try{high=Number(localStorage.getItem('miabubu.high'))||0;sound.enabled=localStorage.getItem('miabubu.sound')!=='off';}catch{}
   const queryCourse=new URLSearchParams(location.search).get('stage');
   const picker=el('course'),avatars=el('avatar');
@@ -21,7 +21,7 @@
   let shownWorld;
   function worldLabel(id){
     if(shownWorld===id)return;
-    shownWorld=id;el('world-label').textContent='World '+id;
+    shownWorld=id;el('course-id').textContent=id;
     el('map-link').hidden=id!=='1-1';
   }
   picker.addEventListener('change',()=>worldLabel(picker.value));
@@ -39,12 +39,16 @@
     if(input.left||input.right||input.down||input.jump||input.run)untouchedStart=null;
     return input;
   }
+  const showScore=ArcadeUI.bindReadout('score',n=>pad(n,6));
+  const showCoins=ArcadeUI.bindReadout('coins',n=>pad(n,2));
+  const showLives=ArcadeUI.bindReadout('lives',n=>pad(n,2));
+  const showTime=ArcadeUI.bindReadout('time',n=>pad(n,3));
   function hud(){
     if(game.mode!=='title' && game.courseId)worldLabel(game.courseId);
-    const key=[game.score,game.coins,game.lives,Math.ceil(game.time)].join('/');
-    if(key===displayKey)return;displayKey=key;
-    el('score').textContent=pad(game.score,6);el('coins').textContent=pad(game.coins,2);
-    el('lives').textContent=pad(game.lives,2);el('time').textContent=pad(game.time,3);
+    showScore(game.score);
+    showCoins(game.coins);
+    showLives(game.lives);
+    showTime(Math.ceil(game.time));
     if(game.score>high){high=game.score;el('best').textContent=pad(high,6);}
   }
   function saveBest(){try{localStorage.setItem('miabubu.high',String(Math.max(high,Number(localStorage.getItem('miabubu.high'))||0)));}catch{}}
@@ -58,8 +62,7 @@
   function sync(redraw=true){
     const mode=game.mode;if(mode===lastMode)return;lastMode=mode;
     const title=mode==='title', modal=['paused','won','over'].includes(mode);
-    machine.classList.toggle('is-playing',!title);
-    machine.querySelector('.options').classList.toggle('rail',!title);
+    ArcadeUI.setPlaying(!title);
     screen.hidden=title;
     if(title)worldLabel(picker.value);
     el('cover').hidden=!title;el('hud').hidden=title;el('overlay').hidden=!modal;
@@ -94,8 +97,9 @@
       axe:'取得斧頭',rescue:'抵達城堡深處',won:'世界 '+game.courseId+' 過關',over:'遊戲結束',paused:'已暫停'}[mode]||'';
     layout(redraw);
   }
+  const stoppedModes=new Set(['title','paused','won','over']);
   const loop=createArcadeLoop({
-    running:()=>!skipped && !['title','paused','won','over'].includes(game.mode),
+    running:()=>!skipped && !stoppedModes.has(game.mode),
     step(dt){
       game.update(dt,readInput(dt));
       if(game.mode==='play')sound.music(dt,game.area.underground,game.player.star>0);
@@ -169,7 +173,7 @@
   el('autoplay').addEventListener('change',e=>setAuto(e.target.checked));
   function suspend(){
     controls.clear();loop.stop();
-    if(!['paused','title','won','over'].includes(game.mode)){autoResume=auto;game.pause();sync();}
+    if(!stoppedModes.has(game.mode)){autoResume=auto;game.pause();sync();}
   }
   el('start').addEventListener('click',start);
   el('action').addEventListener('click',()=>{

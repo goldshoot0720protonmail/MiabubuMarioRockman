@@ -287,6 +287,21 @@ for (const button of [9, 0]) {
   assert.equal(shell.stats.activate, 1);
 }
 
+{
+  const env = build({ hosted: false });
+  const shell = run();
+  const other = { ...env.pad, index: 1, buttons: env.pad.buttons.map(b => ({...b})) };
+  env.sandbox.navigator.getGamepads = () => [env.pad, other];
+  env.pad.buttons[9].pressed = other.buttons[9].pressed = true;
+  shell.poll();
+  assert.equal(shell.stats.keydown, 1, '兩支手把同時按 Start 只切換一次暫停');
+  env.pad.buttons[9].pressed = other.buttons[9].pressed = false;
+  env.elements.get('overlay').hidden = false;
+  env.pad.buttons[0].pressed = other.buttons[0].pressed = true;
+  shell.poll();
+  assert.equal(shell.stats.activate, 1, '兩支手把同時確認只觸發一次按鈕');
+}
+
 // ───────── 桌面外殼模式 ─────────
 {
   const env = build({ hosted: true });

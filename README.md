@@ -4,7 +4,9 @@
 
 在專案目錄執行 `python3 -m http.server 8000 --bind 127.0.0.1`，即可開啟[瑪利歐](http://127.0.0.1:8000/)或[洛克人](http://127.0.0.1:8000/rockman/)。
 
-選好關卡後，可在「自動遊玩」旁選擇「單一關卡」或「連續關卡」。「測試無敵」預設關閉。
+在上方切換「大冒險」和「洛克人」，點選頭像即可更換出戰角色。兩款遊戲會分別記住選擇。大冒險可直接選起始關卡，洛克人則按「選擇關卡」再挑戰頭目。
+
+「自動遊玩」可選「單一關卡」或「連續關卡」，關閉開關即可接手。點齒輪可調整遊戲構圖、手把與「測試無敵」，其中「測試無敵」預設關閉。
 
 [下載四支全程自動遊玩影片](https://github.com/goldshoot0720protonmail/MiabubuRockman/releases/tag/autoplay-2026-12-06)。檔名含 `_new` 的影片使用新版構圖。
 
@@ -24,7 +26,7 @@
 
 - 鍵盤：方向鍵移動、Space 跳躍、Shift 衝刺（瑪利歐）／X 射擊（洛克人）、Esc 暫停。**按 P 一律可以暫停**，方便沒有 Esc 的手機與平板外接鍵盤。
 - 觸控：遊戲畫面下方會出現虛擬手把。
-- 手把：十字鍵或左搖桿移動、A 跳躍／確認、X 衝刺或射擊、Start 暫停。可在工具列的「手把」開關切換，設定會記住。
+- 手把：十字鍵或左搖桿移動、A 跳躍／確認、X 衝刺或射擊、Start 暫停。遊戲會記住手把開關的狀態。
 
 ## 桌面 App（Avalonia）
 
@@ -40,11 +42,25 @@
 dotnet run --project desktop/MiabubuArcade.csproj
 ```
 
-驗證（會真的開一個視窗跑完 39 項檢查）：
+Windows 需要先安裝 Microsoft Edge WebView2 Runtime，macOS 使用系統內建的 WKWebView。
+
+## 回歸測試
+
+使用 Node.js 驗證手把、鍵盤映射，以及一般和無敵模式的 42 關自動遊玩。
 
 ```bash
-dotnet run --project tools/DesktopSmoke/DesktopSmoke.csproj
 node tools/check_shell.cjs
+node tools/check_autoplay.cjs
 ```
 
-Windows 需要先安裝 Microsoft Edge WebView2 Runtime；macOS 使用系統內建的 WKWebView。
+瀏覽器測試需安裝 Playwright 和 Chromium。先啟動上方的本機伺服器，再執行下列指令。可用 `ARCADE_URL` 指定伺服器網址，或用 `CHROME_BIN` 指定瀏覽器執行檔。
+
+```bash
+node tools/check_controls.cjs
+node tools/check_mario_route.cjs
+node tools/check_rockman_route.cjs
+```
+
+`check_controls.cjs` 會檢查鍵盤、模擬手把和螢幕按鈕的混合操作，以及不同視窗尺寸的全螢幕切換、暫停選單和狀態顯示。
+
+桌面版可執行 `dotnet run --project tools/DesktopSmoke/DesktopSmoke.csproj`。測試會開啟視窗，使用暫存設定執行 39 項檢查。

@@ -41,32 +41,32 @@
   <main class="layout" aria-label="喵布布大冒險">
     <div class="stage" id="stage">
       <canvas hidden id="screen" width="1320" height="720" tabindex="-1" aria-label="喵布布橫向闖關遊戲">請使用支援 Canvas 的瀏覽器遊玩。</canvas>
-        <div class="hud" id="hud" hidden>
-          <div><span>分數</span><b id="score">000000</b></div>
-          <div><span>金幣</span><b id="coins">00</b></div>
-          <div><span>生命</span><b id="lives">03</b></div>
-          <div><span>時間</span><b id="time">400</b></div>
-        </div>
+      <div class="hud" id="hud" hidden>
+        <div><span>分數</span><b id="score">000000</b></div>
+        <div><span>金幣</span><b id="coins">00</b></div>
+        <div><span>生命</span><b id="lives">03</b></div>
+        <div><span>時間</span><b id="time">400</b></div>
+      </div>
       <section class="cover" id="cover">
         <div class="cover-art" role="img" aria-label="三花貓喵布布躍過磚塊和綠水管"></div>
         <div class="cover-info">
           <h1><span class="sr-only">喵布布大冒險</span></h1>
-          <button class="primary launch" id="start" type="button" disabled>
-            <svg aria-hidden="true"><use href="#i-play"/></svg><span>載入中</span><kbd>Enter</kbd>
+          <button class="primary launch" aria-keyshortcuts="Enter" id="start" type="button" disabled>
+            <svg aria-hidden="true"><use href="#i-play"/></svg><span>載入中</span><kbd aria-hidden="true">Enter</kbd>
           </button>
         </div>
       </section>
-        <div class="overlay" id="overlay" hidden>
-          <div class="message">
-            <h2 id="messageTitle"></h2>
-            <p id="messageText"></p>
-            <button class="primary" type="button" id="action"></button>
-            <button class="secondary" type="button" id="back">返回標題</button>
-          </div>
+      <div class="overlay" id="overlay" hidden>
+        <div class="message" role="dialog" aria-labelledby="messageTitle" aria-describedby="messageText">
+          <h2 id="messageTitle"></h2>
+          <p id="messageText"></p>
+          <button class="primary" type="button" id="action"></button>
+          <button class="secondary" type="button" id="back">返回標題</button>
         </div>
       </div>
+    </div>
     <div class="options">
-      <div class="play-info"><svg aria-hidden="true"><use href="#i-flag"/></svg><b id="world-label"></b></div>
+      <div class="play-info"><svg aria-hidden="true"><use href="#i-flag"/></svg><b id="world-label"><span lang="en">World </span><span id="course-id"></span></b></div>
       <div id="game-options" class="roster"></div>
       <div class="course-option">
         <div class="option-title">
@@ -81,10 +81,17 @@
       <button type="button" id="pause" class="tool" aria-label="暫停遊戲" title="暫停遊戲" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
       <button type="button" id="full" class="tool" aria-label="全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
     </div>
-      <div class="touch" id="touch" aria-label="觸控手把" hidden>
-        <div><button type="button" data-key="left" aria-label="向左"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-key="right" aria-label="向右"><svg aria-hidden="true"><use href="#i-right"/></svg></button><button type="button" data-key="down" aria-label="蹲下或進入水管"><svg aria-hidden="true"><use href="#i-down"/></svg></button></div>
-        <div><button type="button" data-key="run">衝刺</button><button class="jump" type="button" data-key="jump">跳躍</button></div>
+    <div class="touch" id="touch" aria-label="觸控手把" hidden>
+      <div>
+        <button type="button" data-key="left" aria-label="向左"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button type="button" data-key="right" aria-label="向右"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        <button type="button" data-key="down" aria-label="蹲下或進入水管"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
       </div>
+      <div>
+        <button type="button" data-key="run">衝刺</button>
+        <button class="jump" type="button" data-key="jump">跳躍</button>
+      </div>
+    </div>
     <section class="manual" aria-labelledby="controls-title">
       <h2 id="controls-title"><svg aria-hidden="true"><use href="#i-pad"/></svg>遊戲操作</h2>
       <p class="touch-help">用方向鍵移動，長按跳躍可跳得更高。站在水管中央按下，可進入密道。</p>

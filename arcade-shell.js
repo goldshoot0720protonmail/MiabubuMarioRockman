@@ -228,6 +228,7 @@
       if (!pads?.length) return releaseAll();
       const settingsOpen = $('preferences')?.open;
       const menu = settingsOpen || inMenu();
+      let pause = false, confirm = false, move = 0;
       want.clear();
       for (const pad of pads) {
         if (!pad || pad.connected === false) continue;
@@ -237,21 +238,24 @@
         now.confirming = now.a && (menu || !!before.confirming);
         previous.set(pad.index, now);
         if (settingsOpen) continue;
-        if (now.start && !before.start) {
+        if (now.start && !before.start) pause = true;
+        if (menu) {
+          if (now.a && !before.a) confirm = true;
+          if ((now.left && !before.left) || (now.up && !before.up)) move--;
+          if ((now.right && !before.right) || (now.down && !before.down)) move++;
+        } else {
+          collectGameplayKeys(now);
+        }
+      }
+      // 先讀完所有手把再切換畫面，同一幀只會執行一次選單操作。
+      if (pause || menu) {
+        releaseAll();
+        if (pause) {
           dispatchKey('keydown', 'Escape');
           dispatchKey('keyup', 'Escape');
-          continue;
-        }
-        if (menu) {
-          // 選單／對話框：A 確認、洛克人選關可用方向鍵移動焦點。
-          if (now.a && !before.a) activate();
-          if (game === 'rockman' && shown($('menu'))) {
-            if ((now.left && !before.left) || (now.up && !before.up)) moveFocus(-1);
-            if ((now.right && !before.right) || (now.down && !before.down)) moveFocus(1);
-          }
-          continue;
-        }
-        collectGameplayKeys(now);
+        } else if (confirm) activate();
+        else if (move && game === 'rockman' && shown($('menu'))) moveFocus(Math.sign(move));
+        return;
       }
       if (want.size) focusCanvas();
       for (const code of held) if (!want.has(code)) { dispatchKey('keyup', code); held.delete(code); }

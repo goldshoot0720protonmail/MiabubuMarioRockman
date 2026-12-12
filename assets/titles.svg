@@ -38,24 +38,24 @@
       <use xlink:href="#flare" transform="translate(395 71) rotate(8) scale(.85)"/>
       <use xlink:href="#flare" transform="translate(26 171) rotate(-9) scale(.75)"/>
       <path fill="#fff9e7" stroke="#192039" stroke-width="4" d="M54 72L20 50L13 65ZM64 57L53 22L39 28ZM48 88L17 90L20 101Z"/>
-      <path fill="#fff9e7" d="M421 85l3 10 9 3-9 3-3 11-3-11-8-3 8-3zM337 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+      <path fill="#fff9e7" d="M421 85l3 10 9 3-9 3-3 11-3-11-8-3 8-3zM337 13l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
     </g>
   </defs>
   <g stroke-linejoin="round" transform="rotate(-5 220 130)">
     <use xlink:href="#top"/>
-    <g transform="translate(55 125) skewX(-4) scale(1.08 1.02)">
+    <g transform="translate(55 126) skewX(-4) scale(1.08 1.02)">
       <use xlink:href="#adventure" x="3" y="11" fill="#192039" stroke="#192039" stroke-width="14"/>
       <use xlink:href="#adventure" stroke="#192039" stroke-width="14"/>
-      <use xlink:href="#adventure" y="5" fill="#ff772d"/>
+      <use xlink:href="#adventure" y="3" fill="#ff802d"/>
       <use xlink:href="#adventure" fill="#ffda32"/>
     </g>
   </g>
   <g stroke-linejoin="round" transform="translate(0 260) rotate(-5 220 130)">
     <use xlink:href="#top"/>
-    <g transform="translate(55 125) skewX(-4) scale(1.08 1.02)">
+    <g transform="translate(55 126) skewX(-4) scale(1.08 1.02)">
       <use xlink:href="#rock" x="3" y="11" fill="#192039" stroke="#192039" stroke-width="14"/>
       <use xlink:href="#rock" stroke="#192039" stroke-width="14"/>
-      <use xlink:href="#rock" y="5" fill="#328dff"/>
+      <use xlink:href="#rock" y="3" fill="#328dff"/>
       <use xlink:href="#rock" fill="#58f4ff"/>
     </g>
   </g>

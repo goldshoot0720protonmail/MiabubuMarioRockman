@@ -1,11 +1,16 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#fff7e5"><title>喵布布洛克人｜Miabubu Arcade</title>
-  <link rel="icon" href="../assets/miabubu-icon.png"><link rel="manifest" href="../manifest.webmanifest">
-  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="喵布布">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff7e5">
+  <title>喵布布洛克人｜Miabubu Arcade</title>
+  <link rel="icon" href="../assets/miabubu-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="喵布布">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../arcade.css">
   <link rel="stylesheet" href="../style.css?v=6">
@@ -16,11 +21,16 @@
   <script defer src="../arcade-input.js"></script>
   <script defer src="../arcade-loop.js"></script>
   <script defer src="../artwork.js"></script>
-  <script defer src="../test-mode.js"></script><script defer src="assets/robots.js"></script><script defer src="levels.js"></script>
-  <script defer src="content.js?v=2"></script><script defer src="robots.js"></script><script defer src="engine.js"></script>
+  <script defer src="../test-mode.js"></script>
+  <script defer src="assets/robots.js"></script>
+  <script defer src="levels.js"></script>
+  <script defer src="content.js?v=2"></script>
+  <script defer src="robots.js"></script>
+  <script defer src="engine.js"></script>
   <script defer src="level-data/autoplay.js"></script>
   <script defer src="autoplay.js"></script>
-  <script defer src="render.js"></script><script defer src="interface.js?v=4"></script>
+  <script defer src="render.js"></script>
+  <script defer src="interface.js?v=4"></script>
   <script defer src="../pwa.js" data-root="../"></script>
 </head>
 <body>
@@ -31,26 +41,42 @@
       <div class="route-heading"><h2 id="route-title">自動遊玩路線</h2><span id="route-status" role="status">擊破六大頭目後進入威利城</span></div>
       <ol id="route-stops" role="list" aria-label="六大頭目挑戰順序"></ol>
     </section>
-      <section class="cover" id="title">
-        <div class="cover-art" role="img" aria-label="戴上手炮裝甲的喵布布"></div>
-        <div class="cover-info">
-          <h1><span class="sr-only">喵布布洛克人</span></h1>
-          <button class="primary launch" id="play" type="button" disabled>
-            <svg aria-hidden="true"><use href="#i-play"/></svg><span>載入中</span><kbd>Enter</kbd>
-          </button>
+    <section class="cover" id="title">
+      <div class="cover-art" role="img" aria-label="戴上手炮裝甲的喵布布"></div>
+      <div class="cover-info">
+        <h1><span class="sr-only">喵布布洛克人</span></h1>
+        <button class="primary launch" aria-keyshortcuts="Enter" id="play" type="button" disabled>
+          <svg aria-hidden="true"><use href="#i-play"/></svg><span>載入中</span><kbd aria-hidden="true">Enter</kbd>
+        </button>
+      </div>
+    </section>
+    <section id="menu" class="menu" hidden>
+      <div class="menu-head">
+        <button type="button" id="to-title" class="tool" aria-label="返回標題" title="返回標題"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <h2>選擇關卡</h2>
+        <span id="count" title="已擊破的頭目"></span>
+      </div>
+      <div id="stages"></div>
+    </section>
+    <section id="arena" class="arena" aria-label="遊戲畫面" hidden>
+      <div class="viewport">
+        <canvas id="screen" width="768" height="720" tabindex="-1" aria-label="洛克人遊戲畫面"></canvas>
+        <div id="overlay" class="overlay" hidden>
+          <div class="message" role="dialog" aria-labelledby="message" aria-describedby="detail">
+            <h2 id="message"></h2>
+            <p id="detail"></p>
+            <button id="resume" class="primary" type="button">繼續</button>
+            <button id="return" class="secondary" type="button">返回選關</button>
+          </div>
         </div>
-      </section>
-    <section id="menu" class="menu" hidden><div class="menu-head"><button type="button" id="to-title" class="tool" aria-label="返回標題" title="返回標題"><svg aria-hidden="true"><use href="#i-left"/></svg></button><h2>選擇關卡</h2><span id="count"></span></div><div id="stages"></div></section>
-    <section id="arena" class="arena" aria-label="遊戲畫面" hidden><div class="viewport"><canvas id="screen" width="768" height="720" tabindex="-1" aria-label="洛克人遊戲畫面"></canvas>
-      <div id="overlay" class="overlay" hidden><div class="message"><h2 id="message"></h2><p id="detail"></p>
-        <button id="resume" class="primary" type="button">繼續</button><button id="return" class="secondary" type="button">返回選關</button></div></div></div>
+      </div>
       <aside class="panel">
         <div class="stage-name"><span id="mission-en" lang="en"></span><h2 id="mission"></h2></div>
         <div class="stat"><span>生命能量</span><b id="health"></b></div><div class="meter"><i id="health-fill"></i></div>
         <div class="stat"><span>武器能源</span><b id="energy"></b></div><div class="meter energy"><i id="energy-fill"></i></div>
         <div class="stat minor"><span>剩餘生命</span><b id="lives"></b></div>
         <div class="stat minor"><span>房間</span><b id="room"></b></div>
-        <label class="weapons" for="weapons">裝備武器</label><select id="weapons"></select>
+        <label class="weapons" for="weapons">裝備武器</label><select id="weapons" aria-label="裝備武器"></select>
         <p id="cue" aria-live="polite"></p>
       </aside>
     </section>
@@ -61,7 +87,19 @@
       <button type="button" id="pause" class="tool" aria-label="暫停遊戲" title="暫停遊戲" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
       <button type="button" id="full" class="tool" aria-label="全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
     </div>
-    <div id="pad" class="touch" hidden aria-label="遊戲手把"><div><button data-key="left" aria-label="向左">←</button><button data-key="right" aria-label="向右">→</button><button data-key="up" aria-label="向上攀爬">↑</button><button data-key="down" aria-label="向下攀爬">↓</button></div><div><button data-key="switch">換武器</button><button data-key="jump">跳躍</button><button data-key="fire" class="shoot">射擊</button></div></div>
+    <div id="pad" class="touch" hidden aria-label="遊戲手把">
+      <div>
+        <button data-key="left" aria-label="向左">←</button>
+        <button data-key="right" aria-label="向右">→</button>
+        <button data-key="up" aria-label="向上攀爬">↑</button>
+        <button data-key="down" aria-label="向下攀爬">↓</button>
+      </div>
+      <div>
+        <button data-key="switch">換武器</button>
+        <button data-key="jump">跳躍</button>
+        <button data-key="fire" class="shoot">射擊</button>
+      </div>
+    </div>
     <section id="instructions" class="manual">
       <h2><svg aria-hidden="true"><use href="#i-pad"/></svg>遊戲操作</h2>
       <ul>

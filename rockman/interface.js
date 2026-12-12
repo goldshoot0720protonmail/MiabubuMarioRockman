@@ -7,7 +7,7 @@
   const shortcut=new URLSearchParams(location.search).get('stage');
   const requested=levels.some(l=>l.id===shortcut)?shortcut:null;
   const store='miabubu.rockman.v1';
-  let saved={},soundOn=true,context,view,last='',nextNote=0,beat=0;
+  let saved={},soundOn=true,context,view,lastMode,lastLevel,nextNote=0,beat=0;
   try{saved=JSON.parse(localStorage.getItem(store)||'{}');soundOn=localStorage.getItem('miabubu.rockman.audio')!=='off';}catch{}
   function tone(start,end,seconds,volume=.025,wave='square'){
     if(!soundOn||!context||context.state!=='running')return;
@@ -189,29 +189,27 @@
     }
     if(el('route-status').textContent!==status)el('route-status').textContent=status;
   }
-  let hudKey='';
-  function energyMeter(id,value){
-    el(id).textContent=value===Infinity?'∞':value+' / 28';
-    el(id+'-fill').style.width=(value===Infinity?100:value/28*100)+'%';
-  }
+  const fraction=(n,total)=>n===Infinity?'∞':n+' / '+total;
+  const showHealth=ArcadeUI.bindReadout('health',fraction);
+  const showEnergy=ArcadeUI.bindReadout('energy',fraction);
+  const showRoom=ArcadeUI.bindReadout('room',fraction);
+  const showLives=ArcadeUI.bindReadout('lives',n=>String(n).padStart(2,'0'));
   function hud(){
     if(!game.level)return;
-    const health=game.invincible?Infinity:game.player.hp,room=game.roomIndex+1;
-    const weapon=game.weapon,ammo=game.weaponEnergy(weapon);
-    const key=[room,health,weapon,ammo,game.lives].join('/');if(key===hudKey)return;hudKey=key;
-    energyMeter('health',health);
-    energyMeter('energy',ammo);
-    el('lives').textContent=String(game.lives).padStart(2,'0');el('room').textContent=room+' / '+game.level.rooms.length;
+    showHealth(game.invincible?Infinity:game.player.hp,28);
+    showEnergy(game.weaponEnergy(game.weapon),28);
+    showRoom(game.roomIndex+1,game.level.rooms.length);
+    showLives(game.lives);
   }
   function sync(){
-    const mode=game.mode,signature=mode+'/'+(game.level?.id||'');
-    if(signature===last)return;last=signature;hudKey='';
+    const mode=game.mode;
+    if(mode===lastMode && game.level===lastLevel)return;
+    lastMode=mode;lastLevel=game.level;
     if((mode==='clear'||mode==='ending') && clearedThisRun!==null && game.level.id===missions[clearedThisRun])clearedThisRun++;
     renderRoute();
     const playing=!['title','menu'].includes(mode),modal=['paused','over','clear','ending'].includes(mode);
     el('title').hidden=mode!=='title';el('menu').hidden=mode!=='menu';el('arena').hidden=!playing;
-    cab.classList.toggle('is-playing',playing);
-    cab.querySelector('.options').classList.toggle('rail',playing);
+    ArcadeUI.setPlaying(playing);
     pad.hidden=!playing;el('pause').hidden=!['play','paused'].includes(mode);
     const pause=el('pause');
     pause.title=mode==='paused'?'繼續遊戲':'暫停遊戲';
@@ -274,7 +272,6 @@
   }
   el('audio').addEventListener('click',()=>{soundOn=!soundOn;audioLabel();try{localStorage.setItem('miabubu.rockman.audio',soundOn?'on':'off');}catch{}
     unlock();if(game.mode==='play')screen.focus({preventScroll:true});});
-  const cab=el('cab');
   const catalogue=ArcadeCharacters;
   async function stageArt(style){
     const rooms=levels.filter(stage=>stage.background).map(stage=>[stage.background,style==='new'?'assets/new/'+stage.id+'-rooms.png':stage.background]);
