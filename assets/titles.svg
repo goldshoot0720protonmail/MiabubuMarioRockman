@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 520">
+  <title>喵布布大冒險、喵布布洛克人</title>
+  <defs>
+    <!-- Hand-lettered glyphs share a 100-unit square. -->
+    <path id="miao" fill-rule="evenodd" d="M1 11H31V86H14V92H1ZM13 26V71H19V26ZM43 0H59V10H73V0H89V10H99V25H89V34H73V25H59V34H43V25H34V10H43ZM35 37H98V99H82V95H51V99H35ZM50 51V60H59V51ZM74 51V60H83V51ZM50 72V82H59V72ZM74 72V82H83V72Z"/>
+    <path id="bu" d="M30 0L51 2L47 15H99V33H40L34 44H49V36H68V44H94V77Q94 89 84 89H73L69 72H75V60H68V100H49V60H40V90H21V62L10 71L0 53Q15 45 22 33H2V15H27Z"/>
+    <path id="da" d="M39 0H62L61 25H98V46H66Q74 69 100 79L87 100Q61 87 51 64Q40 86 13 100L0 81Q28 70 35 46H2V25H39Z"/>
+    <path id="mao" fill-rule="evenodd" d="M3 1H97V43H79V40H21V43H3ZM22 13V17H78V13ZM22 25V29H78V25ZM10 45H90V100H71V96H29V100H10ZM29 56V60H71V56ZM29 69V73H71V69ZM29 81V85H71V81Z"/>
+    <path id="xian" fill-rule="evenodd" d="M1 2H31L35 11L29 36Q40 55 33 70Q30 77 18 76L14 64V100H1ZM14 17V39L20 17ZM14 41V61Q24 62 14 41ZM57 0H73Q85 14 101 19L94 34L87 31V37H43V31L36 34L30 21Q48 13 57 0ZM55 24H76L65 15ZM36 40H64V68H36ZM47 51V57H53V51ZM67 40H96V68H67ZM78 51V57H85V51ZM44 70H58L57 76L68 85L61 96L51 88L41 100L29 91Q41 82 44 70ZM75 70H88L87 76L101 88L92 100L81 88Q77 95 71 100L60 92Q72 83 75 70Z"/>
+    <path id="luo" fill-rule="evenodd" d="M11 1L32 14L22 29L1 15ZM8 29L29 42L19 57L0 44ZM14 60L30 68L17 100L0 91ZM48 0L66 2L63 8H90L98 17Q92 31 81 39L101 45L94 61L90 60V100H73V96H48V100H31V61L25 46Q39 44 50 39L43 32L36 38L25 26Q42 15 48 0ZM54 22L65 30L75 22ZM46 56H81L65 49ZM48 71V81H73V71Z"/>
+    <path id="ke" fill-rule="evenodd" d="M40 0H60V10H99V27H60V34H90V69H69V80Q69 83 72 83H79Q83 83 83 72L100 76Q99 99 87 99H62Q50 99 50 88V69H43Q40 93 10 101L0 84Q20 82 24 69H10V34H40V27H1V10H40ZM29 48V55H71V48Z"/>
+    <path id="ren" d="M38 1H61Q58 58 100 80L86 100Q61 85 50 58Q41 83 13 100L0 80Q40 61 38 1Z"/>
+    <g id="name">
+      <use xlink:href="#miao" transform="rotate(-4 50 50)"/>
+      <use xlink:href="#bu" x="106" y="-3"/>
+      <use xlink:href="#bu" transform="translate(211 2) rotate(4 50 50)"/>
+    </g>
+    <g id="adventure">
+      <use xlink:href="#da" transform="rotate(-4 50 50)"/>
+      <use xlink:href="#mao" x="105" y="-2"/>
+      <use xlink:href="#xian" transform="translate(211) rotate(3 50 50)"/>
+    </g>
+    <g id="rock">
+      <use xlink:href="#luo" transform="rotate(-3 50 50)"/>
+      <use xlink:href="#ke" x="106" y="-2"/>
+      <use xlink:href="#ren" transform="translate(211) rotate(3 50 50)"/>
+    </g>
+    <g id="flare" fill="#ffdc38" stroke="#192039" stroke-width="4" stroke-linejoin="round">
+      <path d="M0 -23Q3 -4 18 0Q3 3 0 23Q-3 3 -18 0Q-3 -4 0 -23Z"/>
+    </g>
+    <g id="top">
+      <g transform="translate(81 30) skewX(-4) scale(.91 .87)">
+        <use xlink:href="#name" x="3" y="10" fill="#192039" stroke="#192039" stroke-width="15"/>
+        <use xlink:href="#name" stroke="#192039" stroke-width="15"/>
+        <use xlink:href="#name" y="4" fill="#ffae53"/>
+        <use xlink:href="#name" fill="#fff9e7"/>
+      </g>
+      <use xlink:href="#flare" transform="translate(395 71) rotate(8) scale(.85)"/>
+      <use xlink:href="#flare" transform="translate(26 171) rotate(-9) scale(.75)"/>
+      <path fill="#fff9e7" stroke="#192039" stroke-width="4" d="M54 72L20 50L13 65ZM64 57L53 22L39 28ZM48 88L17 90L20 101Z"/>
+      <path fill="#fff9e7" d="M421 85l3 10 9 3-9 3-3 11-3-11-8-3 8-3zM337 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round" transform="rotate(-5 220 130)">
+    <use xlink:href="#top"/>
+    <g transform="translate(55 125) skewX(-4) scale(1.08 1.02)">
+      <use xlink:href="#adventure" x="3" y="11" fill="#192039" stroke="#192039" stroke-width="14"/>
+      <use xlink:href="#adventure" stroke="#192039" stroke-width="14"/>
+      <use xlink:href="#adventure" y="5" fill="#ff772d"/>
+      <use xlink:href="#adventure" fill="#ffda32"/>
+    </g>
+  </g>
+  <g stroke-linejoin="round" transform="translate(0 260) rotate(-5 220 130)">
+    <use xlink:href="#top"/>
+    <g transform="translate(55 125) skewX(-4) scale(1.08 1.02)">
+      <use xlink:href="#rock" x="3" y="11" fill="#192039" stroke="#192039" stroke-width="14"/>
+      <use xlink:href="#rock" stroke="#192039" stroke-width="14"/>
+      <use xlink:href="#rock" y="5" fill="#328dff"/>
+      <use xlink:href="#rock" fill="#58f4ff"/>
+    </g>
+  </g>
+</svg>

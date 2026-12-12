@@ -192,75 +192,93 @@
         down: button(13) || ay > DEADZONE,
         a: button(0), b: button(1), x: button(2), y: button(3),
         lb: button(4), rb: button(5), lt: button(6), rt: button(7),
-        back: button(8), start: button(9),
+        start: button(9),
       };
     };
-    const gameplayCodes = (s) => {
-      const out = [];
-      if (s.left) out.push('ArrowLeft');
-      if (s.right) out.push('ArrowRight');
-      if (s.up) out.push('ArrowUp');
-      if (s.down) out.push('ArrowDown');
-      if (s.a || s.b) out.push('Space');
+    const want = new Set();
+    const collectGameplayKeys = (s) => {
+      if (s.left) want.add('ArrowLeft');
+      if (s.right) want.add('ArrowRight');
+      if (s.up) want.add('ArrowUp');
+      if (s.down) want.add('ArrowDown');
+      if ((s.a && !s.confirming) || s.b) want.add('Space');
       if (game === 'mario') {
-        if (s.x || s.y || s.rb || s.rt) out.push('ShiftLeft');
+        if (s.x || s.y || s.rb || s.rt) want.add('ShiftLeft');
       } else {
-        if (s.x || s.y) out.push('KeyX');
-        if (s.rb || s.rt) out.push('KeyE');
-        if (s.lb || s.lt) out.push('KeyQ');
+        if (s.x || s.y) want.add('KeyX');
+        if (s.rb || s.rt) want.add('KeyE');
+        if (s.lb || s.lt) want.add('KeyQ');
       }
-      if (s.start) out.push('Escape');
-      return out;
     };
 
     const held = new Set();
     const previous = new Map();
     const releaseAll = () => {
-      for (const code of [...held]) dispatchKey('keyup', code);
+      for (const code of held) dispatchKey('keyup', code);
       held.clear();
     };
+    let focused = document.hasFocus();
+    const canPoll = () => active() && shell.state.gamepad && focused && !document.hidden;
     const poll = () => {
-      if (!shell.state.gamepad) { if (held.size) releaseAll(); return; }
-      let pads = [];
-      try { pads = navigator.getGamepads ? Array.from(navigator.getGamepads() || []) : []; } catch (e) { pads = []; }
-      const menu = inMenu();
-      const want = new Set();
+      let pads;
+      try { pads = navigator.getGamepads?.(); } catch { /* 瀏覽器可能禁止手把存取 */ }
+      for (const index of previous.keys()) {
+        if (!pads?.[index] || pads[index].connected === false) previous.delete(index);
+      }
+      if (!pads?.length) return releaseAll();
+      const settingsOpen = $('preferences')?.open;
+      const menu = settingsOpen || inMenu();
+      want.clear();
       for (const pad of pads) {
         if (!pad || pad.connected === false) continue;
         const now = readPad(pad);
         const before = previous.get(pad.index) || {};
+        // 一次按壓只能確認或跳躍。切換畫面後等 A 放開才重新接受跳躍。
+        now.confirming = now.a && (menu || !!before.confirming);
         previous.set(pad.index, now);
+        if (settingsOpen) continue;
+        if (now.start && !before.start) {
+          dispatchKey('keydown', 'Escape');
+          dispatchKey('keyup', 'Escape');
+          continue;
+        }
         if (menu) {
-          // 選單／對話框：A 確認、Start 當作 Esc、洛克人選關可用方向鍵移動焦點。
+          // 選單／對話框：A 確認、洛克人選關可用方向鍵移動焦點。
           if (now.a && !before.a) activate();
-          if (now.start && !before.start) { dispatchKey('keydown', 'Escape'); dispatchKey('keyup', 'Escape'); }
           if (game === 'rockman' && shown($('menu'))) {
             if ((now.left && !before.left) || (now.up && !before.up)) moveFocus(-1);
             if ((now.right && !before.right) || (now.down && !before.down)) moveFocus(1);
           }
           continue;
         }
-        for (const code of gameplayCodes(now)) want.add(code);
+        collectGameplayKeys(now);
       }
       if (want.size) focusCanvas();
-      for (const code of [...held]) if (!want.has(code)) { dispatchKey('keyup', code); held.delete(code); }
+      for (const code of held) if (!want.has(code)) { dispatchKey('keyup', code); held.delete(code); }
       for (const code of want) if (!held.has(code)) { dispatchKey('keydown', code); held.add(code); }
     };
 
-    let looping = false;
+    let scheduled = false;
     // 輪詢一定要有保護：一次例外就會讓手把功能永久停擺，使用者只會覺得「手把壞了」。
     const safePoll = () => {
-      if (!active()) return;
+      if (!canPoll()) return;
       try {
         poll();
       } catch (error) {
+        releaseAll();
         send({ type: 'error', message: '手把輪詢失敗：' + String((error && error.message) || error) });
       }
     };
+    const wakePad = () => {
+      if (scheduled || !canPoll() || !navigator.getGamepads) return;
+      scheduled = true;
+      requestAnimationFrame(loop);
+    };
     const loop = () => {
+      scheduled = false;
       safePoll();
-      if (shell.state.gamepad) requestAnimationFrame(loop);
-      else looping = false;
+      // 最後一支手把斷線後，等下一次連線通知再開始輪詢。
+      if (previous.size) wakePad();
     };
     shell.poll = safePoll;
 
@@ -272,8 +290,8 @@
       on = !!on;
       shell.state.gamepad = on;
       if (padToggle && padToggle.checked !== on) padToggle.checked = on;
-      if (on && !looping) { looping = true; requestAnimationFrame(loop); }
-      if (!on) releaseAll();
+      if (on) wakePad();
+      else { releaseAll(); previous.clear(); }
       if (options && options.silent) return;
       if (hosted) send({ type: 'gamepad', on });
       else store('miabubu.gamepad', on ? 'on' : 'off');
@@ -281,8 +299,13 @@
     if (padToggle) {
       padToggle.addEventListener('change', () => shell.setGamepad(padToggle.checked));
     }
-    window.addEventListener('blur', releaseAll);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
+    window.addEventListener('gamepadconnected', wakePad);
+    window.addEventListener('blur', () => { focused = false; releaseAll(); });
+    window.addEventListener('focus', () => { focused = true; wakePad(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) releaseAll();
+      else wakePad();
+    });
 
     // ───────── 4. 外殼快捷鍵轉發（只有桌面外殼需要） ─────────
     // Windows／Linux 的 WebView 會吃掉 Ctrl 組合鍵，所以由頁面轉發給原生端；

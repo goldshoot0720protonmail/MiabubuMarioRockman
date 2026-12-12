@@ -2,45 +2,48 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#102535"><title>喵布布洛克人｜Miabubu Arcade</title>
+  <meta name="theme-color" content="#fff7e5"><title>喵布布洛克人｜Miabubu Arcade</title>
   <link rel="icon" href="../assets/miabubu-icon.png"><link rel="manifest" href="../manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="喵布布">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><link rel="stylesheet" href="rock.css?v=4">
-  <script defer src="../arcade-shell.js"></script>
-  <script defer src="../artwork.js"></script>
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../arcade.css">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="rock.css?v=6">
   <script defer src="../characters.js"></script>
+  <script defer src="../arcade-ui.js"></script>
+  <script defer src="../arcade-shell.js"></script>
+  <script defer src="../arcade-input.js"></script>
+  <script defer src="../arcade-loop.js"></script>
+  <script defer src="../artwork.js"></script>
   <script defer src="../test-mode.js"></script><script defer src="assets/robots.js"></script><script defer src="levels.js"></script>
   <script defer src="content.js?v=2"></script><script defer src="robots.js"></script><script defer src="engine.js"></script>
   <script defer src="level-data/autoplay.js"></script>
   <script defer src="autoplay.js"></script>
-  <script defer src="render.js"></script><script defer src="interface.js?v=3"></script>
+  <script defer src="render.js"></script><script defer src="interface.js?v=4"></script>
   <script defer src="../pwa.js" data-root="../"></script>
 </head>
 <body>
-<header><div class="nav"><a class="brand" href="../index.html"><img src="../assets/miabubu-icon.png" alt="" width="38" height="36">Miabubu <span>Arcade</span></a><div class="nav-actions"><a href="../index.html">瑪利歐</a><button id="audio" type="button" aria-pressed="true">音效開啟</button></div></div></header>
-<main>
-  <section class="cab" id="cab" aria-label="喵布布洛克人">
-    <div class="rail"><span class="indicator"></span><b id="rail-title">洛克人</b><div class="rail-end">
-      <select id="art-style" aria-label="遊戲構圖" title="遊戲構圖"><option value="old">舊版構圖</option><option value="new">新版構圖</option></select>
-          <select id="auto-scope" aria-label="自動遊玩範圍" title="自動遊玩範圍" autocomplete="off"><option value="series">連續關卡</option><option value="single">單一關卡</option></select>
-          <label class="invincibility" for="autoplay" title="自動操作角色，取消勾選即可接手"><input id="autoplay" type="checkbox" autocomplete="off">自動遊玩</label>
-      <label class="invincibility" for="invincible"><input id="invincible" type="checkbox" autocomplete="off">測試無敵</label>
-      <label class="invincibility" for="gamepad" title="使用手把操作：方向鍵或左搖桿移動、A 跳躍、X 射擊、Start 暫停"><input id="gamepad" type="checkbox" autocomplete="off" checked>手把</label>
-      <button type="button" id="pause" hidden>暫停</button><button type="button" id="full" aria-label="全螢幕">全螢幕</button>
-    </div></div>
+<div class="arcade" data-game="rockman" id="cab">
+  <header class="mast"></header>
+  <main class="layout" aria-label="喵布布洛克人">
     <section class="auto-route" aria-labelledby="route-title">
       <div class="route-heading"><h2 id="route-title">自動遊玩路線</h2><span id="route-status" role="status">擊破六大頭目後進入威利城</span></div>
       <ol id="route-stops" role="list" aria-label="六大頭目挑戰順序"></ol>
     </section>
-    <section id="title" class="title-screen"><div class="cover" role="img" aria-label="喵布布戴上手炮裝甲"></div>
-      <div class="title-text"><h1>喵布布<br><strong>洛克人</strong></h1><p>裝上手炮，挑戰機器人頭目。</p>
-      <button id="play" class="primary" type="button" disabled>載入中</button></div>
-    </section>
-    <section id="menu" class="menu" hidden><div class="menu-head"><h2>選擇關卡</h2><span id="count"></span></div><div id="stages"></div></section>
+      <section class="cover" id="title">
+        <div class="cover-art" role="img" aria-label="戴上手炮裝甲的喵布布"></div>
+        <div class="cover-info">
+          <h1><span class="sr-only">喵布布洛克人</span></h1>
+          <button class="primary launch" id="play" type="button" disabled>
+            <svg aria-hidden="true"><use href="#i-play"/></svg><span>載入中</span><kbd>Enter</kbd>
+          </button>
+        </div>
+      </section>
+    <section id="menu" class="menu" hidden><div class="menu-head"><button type="button" id="to-title" class="tool" aria-label="返回標題" title="返回標題"><svg aria-hidden="true"><use href="#i-left"/></svg></button><h2>選擇關卡</h2><span id="count"></span></div><div id="stages"></div></section>
     <section id="arena" class="arena" aria-label="遊戲畫面" hidden><div class="viewport"><canvas id="screen" width="768" height="720" tabindex="-1" aria-label="洛克人遊戲畫面"></canvas>
-      <div id="overlay" class="overlay" hidden><div class="dialog"><h2 id="message"></h2><p id="detail"></p>
-        <button id="resume" class="primary" type="button">繼續</button><button id="return" type="button">返回選關</button></div></div></div>
+      <div id="overlay" class="overlay" hidden><div class="message"><h2 id="message"></h2><p id="detail"></p>
+        <button id="resume" class="primary" type="button">繼續</button><button id="return" class="secondary" type="button">返回選關</button></div></div></div>
       <aside class="panel">
         <div class="stage-name"><span id="mission-en" lang="en"></span><h2 id="mission"></h2></div>
         <div class="stat"><span>生命能量</span><b id="health"></b></div><div class="meter"><i id="health-fill"></i></div>
@@ -51,10 +54,26 @@
         <p id="cue" aria-live="polite"></p>
       </aside>
     </section>
-    <div id="avatar-row" class="avatar-row"><label for="avatar"><img id="portrait" alt="" width="32" height="32">出戰角色</label><select id="avatar"></select></div>
-    <div id="pad" class="pad" hidden aria-label="遊戲手把"><div><button data-key="left" aria-label="向左">←</button><button data-key="right" aria-label="向右">→</button><button data-key="up" aria-label="向上攀爬">↑</button><button data-key="down" aria-label="向下攀爬">↓</button></div><div><button data-key="switch">換武器</button><button data-key="jump">跳躍</button><button data-key="fire" class="shoot">射擊</button></div></div>
-  </section>
-  <section id="instructions" class="instructions"><h2>遊戲操作</h2><span><kbd>← →</kbd> 移動</span><span><kbd>↑ ↓</kbd> 爬梯</span><span><kbd>Z</kbd> 跳躍</span><span><kbd>X</kbd> 射擊</span><span><kbd>Q / E</kbd> 換武器</span><span><kbd>Esc</kbd> 暫停</span></section>
-  <noscript>請開啟 JavaScript 以遊玩。</noscript>
-</main>
-</body></html>
+    <div class="options">
+      <div class="play-info"><svg aria-hidden="true"><use href="#i-bolt"/></svg><b id="rail-title"></b></div>
+      <div id="avatar-row" class="roster"></div>
+      <div class="auto-controls"></div>
+      <button type="button" id="pause" class="tool" aria-label="暫停遊戲" title="暫停遊戲" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <button type="button" id="full" class="tool" aria-label="全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+    <div id="pad" class="touch" hidden aria-label="遊戲手把"><div><button data-key="left" aria-label="向左">←</button><button data-key="right" aria-label="向右">→</button><button data-key="up" aria-label="向上攀爬">↑</button><button data-key="down" aria-label="向下攀爬">↓</button></div><div><button data-key="switch">換武器</button><button data-key="jump">跳躍</button><button data-key="fire" class="shoot">射擊</button></div></div>
+    <section id="instructions" class="manual">
+      <h2><svg aria-hidden="true"><use href="#i-pad"/></svg>遊戲操作</h2>
+      <ul>
+        <li><span><kbd>←</kbd><kbd>→</kbd></span>移動</li>
+        <li><span><kbd>↑</kbd><kbd>↓</kbd></span>爬梯</li>
+        <li><kbd>Z</kbd>跳躍</li><li><kbd>X</kbd>射擊</li><li><kbd>Q / E</kbd>換武器</li><li><kbd>Esc</kbd>暫停</li>
+      </ul>
+      <p class="touch-help">用方向鍵移動和爬梯，跳躍時也能射擊。</p>
+    </section>
+    <noscript>請開啟 JavaScript 以遊玩。</noscript>
+    <p class="sr-only" role="status" id="announce"></p>
+  </main>
+</div>
+</body>
+</html>

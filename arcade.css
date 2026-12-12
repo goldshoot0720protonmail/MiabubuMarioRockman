@@ -1,0 +1,31 @@
+/* 網頁、全螢幕和桌面 WebView 共用的觸控範圍與工具列。 */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html, body { overscroll-behavior: none; }
+body, .arcade:is(:fullscreen, .expanded) {
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  -webkit-tap-highlight-color: transparent;
+}
+.arcade.is-playing:is(:fullscreen, .expanded) { height: 100dvh; }
+#screen, .touch, button[data-key] { touch-action: none; }
+.rail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 14px;
+  background: var(--ink);
+  color: #fffdf5;
+  flex: none;
+  white-space: nowrap;
+}
+.rail :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rail label { cursor: pointer; min-height: 32px; }
+.rail label:has(:checked) { color: var(--gold); }

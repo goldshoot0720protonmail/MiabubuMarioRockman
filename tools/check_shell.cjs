@@ -130,6 +130,7 @@ function build({ hosted, pathname = '/index.html' }) {
   };
 
   const store = new Map();
+  const frames = [];
   const sandbox = {
     window: null,
     document,
@@ -145,7 +146,7 @@ function build({ hosted, pathname = '/index.html' }) {
       getItem: (key) => (store.has(key) ? store.get(key) : null),
       setItem: (key, value) => store.set(key, String(value)),
     },
-    requestAnimationFrame: () => 0,
+    requestAnimationFrame(fn) { return frames.push(fn); },
     console,
     JSON,
     Object,
@@ -162,7 +163,10 @@ function build({ hosted, pathname = '/index.html' }) {
   if (hosted) sandbox.invokeCSharpAction = (body) => bridge.push(JSON.parse(body));
 
   context = vm.createContext(sandbox);
-  return { sandbox, elements, dispatched, bridge, nativeRequest, nativeExit, nativeCalls, pad, store, windowTarget };
+  function emit(type) {
+    for (const fn of windowTarget._listeners[type]?.bubble || []) fn(new Event(type));
+  }
+  return { sandbox, elements, dispatched, bridge, nativeRequest, nativeExit, nativeCalls, pad, store, windowTarget, frames, emit };
 }
 
 function run() {
@@ -212,6 +216,75 @@ function run() {
   run();
   assert.equal(context.window.__arcadeShell, before, '瀏覽器模式重複執行不應重建');
   console.log('PASS  瀏覽器模式：全螢幕與快捷鍵維持原生、手把與 P 鍵暫停可用');
+}
+
+// 確認、繼續都是一次性操作。跨過選單後，長按同一顆鍵不能再觸發動作。
+for (const button of [9, 0]) {
+  const env = build({ hosted: false });
+  const shell = run();
+  const overlay = env.elements.get('overlay');
+  overlay.hidden = false;
+  env.pad.buttons[button].pressed = true;
+  shell.poll();
+  if (button === 0) assert.equal(env.elements.get('action')._clicked, 1);
+  else assert.equal(shell.stats.keydown, 1);
+  overlay.hidden = true;
+  const count = shell.stats.keydown;
+  shell.poll();
+  shell.poll();
+  assert.equal(shell.stats.keydown, count, '長按確認或繼續不應立刻跳躍或再次暫停');
+  env.pad.buttons[button].pressed = false;
+  shell.poll();
+  env.pad.buttons[button].pressed = true;
+  shell.poll();
+  assert.equal(shell.stats.keydown, count + 1, '放開再按應正常操作');
+}
+
+{
+  const env = build({ hosted: false });
+  const shell = run();
+  env.pad.connected = false;
+  env.frames.shift()();
+  assert.equal(env.frames.length, 0, '沒有連接手把時不應逐幀輪詢');
+  env.pad.connected = true;
+  env.pad.axes[0] = 1;
+  env.emit('gamepadconnected');
+  env.emit('gamepadconnected');
+  assert.equal(env.frames.length, 1, '同一畫面只需一次輪詢');
+  env.frames.shift()();
+  assert.equal(env.dispatched.at(-1).code, 'ArrowRight');
+  env.emit('blur');
+  assert.equal(env.dispatched.at(-1).type, 'keyup');
+  env.frames.shift()();
+  shell.poll();
+  assert.equal(shell.stats.keydown, 1, '失焦後不可重新按下方向鍵');
+  env.emit('focus');
+  env.frames.shift()();
+  assert.equal(shell.stats.keydown, 2, '回到遊戲後重新讀取手把');
+  env.pad.connected = false;
+  env.frames.shift()();
+  assert.equal(shell.stats.keyup, 2, '斷線時放開方向鍵');
+  assert.equal(env.frames.length, 0);
+  console.log('PASS  手把長按、連線、失焦、恢復與斷線');
+}
+
+{
+  const env = build({ hosted: false });
+  const shell = run();
+  const preferences = makeElement({ open: true });
+  env.elements.set('preferences', preferences);
+  env.elements.get('overlay').hidden = false;
+  env.pad.buttons[0].pressed = true;
+  shell.poll();
+  assert.equal(shell.stats.activate, 0, '設定視窗開啟時不能按到下方的繼續按鈕');
+  preferences.open = false;
+  shell.poll();
+  assert.equal(shell.stats.activate, 0, '離開設定時必須先放開確認鍵');
+  env.pad.buttons[0].pressed = false;
+  shell.poll();
+  env.pad.buttons[0].pressed = true;
+  shell.poll();
+  assert.equal(shell.stats.activate, 1);
 }
 
 // ───────── 桌面外殼模式 ─────────

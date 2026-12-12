@@ -26,7 +26,7 @@
 
   <!-- 遊戲本體原封不動複製到輸出目錄的 Game/ 底下，外殼以 file:// 載入。 -->
   <ItemGroup>
-    <Content Include="../*.html;../*.css;../*.js;../manifest.webmanifest;../assets/**/*.png;../assets/**/*.js;../rockman/*.html;../rockman/*.css;../rockman/*.js;../rockman/assets/**/*.png;../rockman/assets/**/*.js;../rockman/level-data/*.js;../rockman/level-data/*.png">
+    <Content Include="../*.html;../*.css;../*.js;../manifest.webmanifest;../assets/**/*.png;../assets/titles.svg;../assets/**/*.js;../rockman/*.html;../rockman/*.css;../rockman/*.js;../rockman/assets/**/*.png;../rockman/assets/**/*.js;../rockman/level-data/*.js;../rockman/level-data/*.png">
       <Link>Game/$([System.String]::Copy('%(Identity)').Substring(3))</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

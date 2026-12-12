@@ -7,7 +7,7 @@
   const shortcut=new URLSearchParams(location.search).get('stage');
   const requested=levels.some(l=>l.id===shortcut)?shortcut:null;
   const store='miabubu.rockman.v1';
-  let saved={},soundOn=true,context,view,last='',raf=0,previous=0,acc=0,nextNote=0,beat=0;
+  let saved={},soundOn=true,context,view,last='',nextNote=0,beat=0;
   try{saved=JSON.parse(localStorage.getItem(store)||'{}');soundOn=localStorage.getItem('miabubu.rockman.audio')!=='off';}catch{}
   function tone(start,end,seconds,volume=.025,wave='square'){
     if(!soundOn||!context||context.state!=='running')return;
@@ -33,32 +33,26 @@
     if(event==='equip'||event==='magnet'||event==='start'||event==='weapons')populateWeapons();
     if(event==='weapons')hud();
   }
-  const game=new RockGame(levels,notify,saved), held=new Map(), pending=new Set(), taps=new Map();
+  const game=new RockGame(levels,notify,saved);
   const autoplay=new RockAutoPlayer(game);
   let auto=false,autoTimer=0,autoResume=false,parkedPilot=null;
   // The save unlocks weapons and manual stages. This cursor tracks this run's victories.
   const scope=el('auto-scope');
   let clearedThisRun=null, selectedStage=null, missions=ROCK_MISSIONS;
   bindTestMode(game,screen);
-  const padButtons=[...pad.querySelectorAll('[data-key]')];
   const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',
     Space:'jump',KeyZ:'jump',KeyK:'jump',KeyX:'fire',KeyJ:'fire',KeyE:'next',KeyQ:'prev',ShiftLeft:'next',ShiftRight:'next'};
-  function releaseAll(){held.clear();pending.clear();taps.clear();for(const b of padButtons)b.classList.remove('held');}
-  function press(id,key){if(held.has(id))return;if(key==='next'||key==='prev'){game.cycleWeapon(key==='next'?1:-1);return;}
-    if(key==='left')taps.delete('right');if(key==='right')taps.delete('left');held.set(id,key);pending.add(key);}
-  function input(){
-    const keys=new Set(held.values());for(const key of pending)keys.add(key);
-    for(const [key,left] of taps){keys.add(key);if(left>1)taps.set(key,left-1);else taps.delete(key);}
-    const state={left:keys.has('left'),right:keys.has('right'),up:keys.has('up'),down:keys.has('down'),
-      fire:keys.has('fire'),jump:keys.has('jump'),jumpPressed:pending.has('jump')};pending.clear();return state;
-  }
-  function openMenu(){if(auto)setAuto(false);planRoute(null);parkedPilot=null;releaseAll();game.mode='menu';sync();}
+  const controls=bindArcadeInput({
+    game,screen,keys:map,tapFrames:14,
+    commands:{next:()=>game.cycleWeapon(1),prev:()=>game.cycleWeapon(-1)}
+  });
+  function openMenu(){if(auto)setAuto(false);planRoute(null);parkedPilot=null;controls.clear();loop.stop();game.mode='menu';sync();}
   function start(id,chosen=false){if(!view)return;
     if(!auto||chosen){planRoute(id);parkedPilot=null;if(auto)clearedThisRun=0;}
-    unlock();releaseAll();clearTimeout(autoTimer);if(!game.start(id))return;autoplay.reset(auto);nextNote=.15;beat=0;sync();wake();}
+    unlock();controls.clear();clearTimeout(autoTimer);if(!game.start(id))return;autoplay.reset(auto);nextNote=.15;beat=0;sync();loop.wake();}
   function togglePause(){
-    if(game.mode==='paused'){game.mode='play';releaseAll();sync();wake();}
-    else if(game.mode==='play'){game.mode='paused';releaseAll();sync();}
+    if(game.mode==='paused'){game.mode='play';controls.clear();sync();loop.wake();}
+    else if(game.mode==='play'){game.mode='paused';controls.clear();loop.stop();sync();}
   }
   // --- auto play ----------------------------------------------------------
   function planRoute(stage){
@@ -88,7 +82,7 @@
     clearTimeout(autoTimer);autoTimer=setTimeout(autoAdvance,delay);
   }
   function setAuto(on){
-    auto=!!on;el('autoplay').checked=auto;releaseAll();clearTimeout(autoTimer);
+    auto=!!on;el('autoplay').checked=auto;controls.clear();clearTimeout(autoTimer);
     autoResume=false;
     if(!auto){
       parkedPilot={tiles:game.tiles,elapsed:game.elapsed};
@@ -109,7 +103,7 @@
     if(!view)return;
     if(['title','menu','clear','over','ending'].includes(game.mode))start(autoStage());
     else if(game.mode==='paused')togglePause();
-    renderRoute();wake();
+    renderRoute();loop.wake();
   }
   scope.addEventListener('change',()=>{
     const inStage=game.level && !['title','menu'].includes(game.mode);
@@ -216,16 +210,21 @@
     renderRoute();
     const playing=!['title','menu'].includes(mode),modal=['paused','over','clear','ending'].includes(mode);
     el('title').hidden=mode!=='title';el('menu').hidden=mode!=='menu';el('arena').hidden=!playing;
-    el('avatar-row').hidden=playing;pad.hidden=!playing;el('pause').hidden=!['play','paused'].includes(mode);
-    el('pause').textContent=mode==='paused'?'繼續':'暫停';
+    cab.classList.toggle('is-playing',playing);
+    cab.querySelector('.options').classList.toggle('rail',playing);
+    pad.hidden=!playing;el('pause').hidden=!['play','paused'].includes(mode);
+    const pause=el('pause');
+    pause.title=mode==='paused'?'繼續遊戲':'暫停遊戲';
+    pause.setAttribute('aria-label',pause.title);
+    pause.querySelector('use').setAttribute('href',mode==='paused'?'#i-play':'#i-pause');
     el('overlay').hidden=!modal;el('rail-title').textContent=playing?ROCK_META[game.level.id][0]+'　／　'+ROCK_META[game.level.id][4]:'洛克人';
     if(mode==='menu')menu();
     if(playing){
       el('mission-en').textContent=ROCK_META[game.level.id][1];el('mission').textContent=ROCK_META[game.level.id][0];hud();
-      for(const b of padButtons)b.disabled=mode!=='play';el('weapons').disabled=mode!=='play';
+      controls.setEnabled(mode==='play');el('weapons').disabled=mode!=='play';
     }
     if(modal){
-      releaseAll();const clear=mode==='clear',end=mode==='ending';
+      controls.clear();const clear=mode==='clear',end=mode==='ending';
       el('message').textContent=mode==='paused'?'遊戲暫停':mode==='over'?'任務失敗':end?'威利博士投降了！':'任務完成';
       el('detail').textContent=clear?(ROCK_MASTERS.includes(game.level.id)?'擊破'+ROCK_BOSSES[game.level.id]+'，取得'+ROCK_WEAPONS[game.level.id][1]+'。':'威利城下一區已開放。'):
         end?'喵布布與夥伴讓城市恢復了和平。':mode==='over'?'可以重新挑戰本關。':'準備好就繼續出發。';
@@ -239,55 +238,44 @@
     }else if(mode==='play')screen.focus({preventScroll:true});
     if(auto&&mode==='title')queueAuto(800);
   }
-  function frame(now){raf=0;if(document.hidden)return;const dt=previous?Math.min(.08,(now-previous)/1000):0;previous=now;acc+=dt;
-    while(acc>=1/120){game.step(1/120,auto?autoplay.step(1/120):input());if(game.mode==='play')music(1/120);acc-=1/120;}
-    if(auto && game.mode==='play' && game.level.id==='elec' && missions===ROCK_MISSIONS && missions[clearedThisRun]==='wily1' && game.progress.magnet){
-      start('wily1');return;
+  const loop=createArcadeLoop({
+    running:()=>game.mode==='play'||game.mode==='death',
+    step(dt){
+      game.step(dt,auto?autoplay.step(dt):controls.read());
+      if(game.mode==='play')music(dt);
+    },
+    draw(){
+      if(auto && game.mode==='play' && game.level.id==='elec' && missions===ROCK_MISSIONS && missions[clearedThisRun]==='wily1' && game.progress.magnet){
+        start('wily1');return;
+      }
+      sync();hud();
+      if(game.room&&view)view.draw(game);
     }
-    sync();hud();if(game.room&&view)view.draw(game);
-    if(['play','death'].includes(game.mode))raf=requestAnimationFrame(frame);
-  }
-  function wake(){if(!raf&&!document.hidden){previous=0;acc=0;raf=requestAnimationFrame(frame);}}
-  function pauseOnBlur(){releaseAll();if(game.mode==='play'){autoResume=auto;togglePause();}if(raf)cancelAnimationFrame(raf);raf=0;}
+  });
+  function pauseOnBlur(){controls.clear();if(game.mode==='play'){autoResume=auto;togglePause();}loop.stop();}
   window.addEventListener('blur',pauseOnBlur);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnBlur();else{wake();if(auto&&(autoResume||['over','clear'].includes(game.mode)))queueAuto(400);}});
-  window.addEventListener('focus',()=>{if(game.mode==='death')wake();if(auto&&autoResume&&game.mode==='paused')queueAuto(400);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnBlur();else{loop.wake();if(auto&&(autoResume||['over','clear'].includes(game.mode)))queueAuto(400);}});
+  window.addEventListener('focus',()=>{if(game.mode==='death')loop.wake();if(auto&&autoResume&&game.mode==='paused')queueAuto(400);});
   el('play').addEventListener('click',()=>requested&&game.unlocked(requested)?start(requested):openMenu());
+  el('to-title').addEventListener('click',()=>{
+    if(auto)setAuto(false);
+    game.mode='title';sync();el('play').focus({preventScroll:true});
+  });
   el('pause').addEventListener('click',togglePause);el('return').addEventListener('click',openMenu);
   el('resume').addEventListener('click',()=>{if(game.mode==='paused')togglePause();else if(game.mode==='over')start(game.level.id);
     else if(game.mode==='clear'&&auto)autoAdvance();
     else if(game.mode==='clear'&&scope.value==='series'&&game.level.id.startsWith('wily'))start('wily'+(Number(game.level.id.slice(4))+1));else openMenu();});
   el('weapons').addEventListener('change',e=>{game.changeWeapon(e.target.value);if(game.mode==='play')screen.focus({preventScroll:true});hud();});
-  function audioLabel(){el('audio').textContent=soundOn?'音效開啟':'音效關閉';el('audio').setAttribute('aria-pressed',String(soundOn));}
+  function audioLabel(){
+    const audio=el('audio');
+    audio.querySelector('span').textContent=soundOn?'音效開啟':'音效關閉';
+    audio.querySelector('use').setAttribute('href',soundOn?'#i-sound':'#i-mute');
+    audio.setAttribute('aria-pressed',String(soundOn));
+  }
   el('audio').addEventListener('click',()=>{soundOn=!soundOn;audioLabel();try{localStorage.setItem('miabubu.rockman.audio',soundOn?'on':'off');}catch{}
     unlock();if(game.mode==='play')screen.focus({preventScroll:true});});
-  const cab=el('cab'),instructions=el('instructions');
-  if(!document.fullscreenEnabled)el('full').hidden=true;
-  el('full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{cab.append(instructions);await cab.requestFullscreen();}}catch{if(!document.fullscreenElement)cab.after(instructions);}});
-  document.addEventListener('fullscreenchange',()=>{
-    if(!document.fullscreenElement && instructions.parentElement===cab)cab.after(instructions);
-    el('full').textContent=document.fullscreenElement?'離開全螢幕':'全螢幕';
-  });
-  window.addEventListener('keydown',e=>{
-    if(e.altKey||e.metaKey||e.ctrlKey||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)return;
-    if(e.key==='Escape'&&['play','paused'].includes(game.mode)){e.preventDefault();if(!e.repeat)togglePause();return;}
-    if(game.mode!=='play'||e.target.closest?.('button,a')&&['Enter',' '].includes(e.key))return;
-    const code=e.code||e.key, key=map[code]||map[e.key]||map[e.key===' '?'Space':'Key'+e.key.toUpperCase()];if(!key)return;
-    e.preventDefault();if(!e.repeat)press('k:'+code,key);
-  },true);
-  window.addEventListener('keyup',e=>held.delete('k:'+(e.code||e.key)),true);
-  screen.addEventListener('pointerdown',()=>screen.focus({preventScroll:true}));
-  padButtons.forEach(b=>{
-    const key=b.dataset.key==='switch'?'next':b.dataset.key;
-    b.addEventListener('pointerdown',e=>{if(game.mode!=='play'||e.button!==0)return;e.preventDefault();screen.focus({preventScroll:true});
-      b.setPointerCapture(e.pointerId);press(e.pointerId,key);b.classList.add('held');if(['left','right','up','down'].includes(key))taps.set(key,14);});
-    function release(e){held.delete(e.pointerId);b.classList.remove('held');if(e.type==='pointercancel')taps.delete(key);}
-    for(const name of ['pointerup','lostpointercapture','pointercancel'])b.addEventListener(name,release);
-    b.addEventListener('click',e=>{if(e.detail||game.mode!=='play')return;if(key==='next')game.cycleWeapon();else{pending.add(key);taps.set(key,14);}});
-    b.addEventListener('contextmenu',e=>e.preventDefault());
-  });
+  const cab=el('cab');
   const catalogue=ArcadeCharacters;
-  for(const entry of catalogue.list)el('avatar').add(new Option(entry.name,entry.id));
   async function stageArt(style){
     const rooms=levels.filter(stage=>stage.background).map(stage=>[stage.background,style==='new'?'assets/new/'+stage.id+'-rooms.png':stage.background]);
     for(const name of ['cut-block','guts-block','cut-gate','ice-platform']){
@@ -297,7 +285,7 @@
   }
   let loadToken=0;
   async function equipAvatar(entry){
-    const token=++loadToken;el('play').disabled=true;el('avatar').value=entry.id;el('portrait').src='../'+entry.portrait;
+    const token=++loadToken;el('play').disabled=true;
     try{
       const style=artwork.style,folder=style==='new'?'assets/new/':'assets/';
       const [hero,sprites,art]=await Promise.all([artwork.image('../'+entry.rockman),artwork.image(folder+'robots.png'),stageArt(style)]);
@@ -307,9 +295,9 @@
       if(game.mode==='menu')menu();
       if(game.room)view.draw(game);
       el('play').disabled=false;
-      el('play').textContent=requested&&game.unlocked(requested)?'挑戰'+ROCK_META[requested][0]:'選擇關卡';
+      el('play').querySelector('span').textContent=requested&&game.unlocked(requested)?'挑戰'+ROCK_META[requested][0]:'選擇關卡';
       if(auto&&game.mode==='title')autoAdvance();
-    }catch{if(token===loadToken)el('play').textContent='角色圖片尚未載入';}
+    }catch{if(token===loadToken)el('play').querySelector('span').textContent='角色圖片尚未載入';}
   }
   artwork.control.addEventListener('change',async()=>{await equipAvatar(catalogue.selected('rockman'));if(game.mode==='play')screen.focus({preventScroll:true});});
   el('avatar').addEventListener('change',e=>equipAvatar(catalogue.select(e.target.value,'rockman')));
