@@ -573,7 +573,7 @@ dialog .primary { width: 100%; margin-block: 24px 5px; }
 @container mast (max-width: 920px) {
   .mast .brand span { display: none; }
 }
-@media (min-width: 761px) and (max-width: 1190px) {
+@media (min-width: 761px) {
   .mast-inner { grid-template-columns: auto 1fr auto; }
   .mast nav { justify-self: center; }
 }
@@ -583,7 +583,7 @@ dialog .primary { width: 100%; margin-block: 24px 5px; }
   .mast nav a { min-height: 34px; padding-block: 3px; }
 }
 @media (max-width: 600px) {
-  .mast nav { display: grid; grid-template-columns: auto auto; gap: 2px 6px; }
+  .mast nav:not(.is-playing nav) { display: grid; grid-template-columns: auto auto; gap: 2px 6px; }
   .mast nav > a:last-child { grid-area: 2 / 1; }
   .mast nav .series { justify-content: space-between; }
   .mast nav a { min-width: 30px; font-size: 13px; padding-inline: 2px; }
