@@ -1,6 +1,6 @@
 'use strict';
 
-// Stage numbers are in reading order on the supplied selection art, skipping the gate.
+// Stage numbers are in reading order on the selection grid, skipping the gate.
 // Each guardian pilots its own mech. A victory unlocks the corresponding skill slot.
 const RingEditions={
   2:{

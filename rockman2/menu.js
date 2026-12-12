@@ -1,6 +1,6 @@
 'use strict';
 
-// Coordinates are in the original menu's logical pixels, independent of CSS scaling.
+// The same logical grid places both the artwork and the accessible buttons.
 function ringSlots(){
   if(RingId==='X')return [[82,18],[130,18],[35,66],[179,66],[35,114],[179,114],[82,162],[130,162]]
     .map(([x,y])=>[x,y,43,43]).concat([[83,67,90,89]]);
@@ -10,29 +10,8 @@ function ringSlots(){
   }
   if(RingId==='X4')return Array.from({length:8},(_,i)=>[14+i%4*73,i<4?16:161,70,62])
     .concat([[190,89,77,61]]);
-  const stride=RingId==='2'?64:80;
+  const stride=RingId==='2'?65:79;
   return [0,1,2,3,5,6,7,8,4].map(pos=>[104+(pos%3-1)*stride,16+64*Math.floor(pos/3),48,48]);
-}
-
-// Seven-pixel lettering for the lines covered by the playback controls in the captures.
-const RingFont={
-  A:[28,54,99,99,127,99,99],B:[126,99,99,126,99,99,126],C:[62,99,96,96,96,99,62],
-  D:[124,102,99,99,99,102,124],E:[127,96,96,126,96,96,127],F:[127,96,96,126,96,96,96],
-  G:[62,99,96,111,99,99,62],H:[99,99,99,127,99,99,99],I:[63,12,12,12,12,12,63],
-  K:[99,102,108,120,108,102,99],L:[96,96,96,96,96,96,127],M:[99,119,127,107,99,99,99],
-  N:[99,115,123,111,103,99,99],O:[62,99,99,99,99,99,62],P:[126,99,99,126,96,96,96],
-  R:[126,99,99,126,108,102,99],S:[62,99,96,62,3,99,62],T:[126,24,24,24,24,24,24],
-  U:[99,99,99,99,99,99,62],V:[99,99,99,99,54,54,28],W:[99,99,99,107,127,119,99],
-  Y:[102,102,102,60,24,24,24],7:[127,99,6,12,24,24,24],1:[12,28,12,12,12,12,63],2:[62,99,3,30,48,96,127],
-  9:[62,99,99,63,3,99,62],'©':[62,65,93,81,93,65,62]
-};
-function ringText(c,text,x,y,shadow=true){
-  for(const d of shadow?[1,0]:[0]){
-    c.fillStyle=d?'#000':'#fff';
-    for(let i=0;i<text.length;i++)RingFont[text[i]]?.forEach((row,j)=>{
-      for(let k=0;k<7;k++)if(row&(64>>k))c.fillRect(x+i*8+k+d,y+j+d,1,1);
-    });
-  }
 }
 
 class RingMenu{
@@ -43,8 +22,12 @@ class RingMenu{
     this.el=document.getElementById('stages');
     this.canvas=document.getElementById('art');
     this.ctx=this.canvas.getContext('2d');
-    this.canvas.width=art.menu.width;
-    this.canvas.height=RingId==='X4'?240:224;
+    this.width=RingId==='X4'?320:256;
+    this.height=RingId==='X4'?240:224;
+    // Keep pixel art on the logical grid and rasterize Chinese labels at 3×.
+    this.canvas.width=this.width*3;
+    this.canvas.height=this.height*3;
+    this.ctx.setTransform(3,0,0,3,0,0);
     this.slots=ringSlots();
     this.setCampaign();
   }
@@ -88,20 +71,19 @@ class RingMenu{
     if(view==='title'){
       const start=()=>this.show(RingId==='X4'?'players':'stages');
       if(RingId==='X4'){
-        this.add([112,120,89,15],'GAME START',start);
-        this.add([119,136,73,15],'CONTINUE',()=>this.show('stages',this.actions.next()));
-        this.add([127,152,57,15],'OPTION',()=>$('settings').click());
+        this.add([112,119,96,19],'GAME START',start);
+        this.add([112,139,96,19],'CONTINUE',()=>this.show('stages',this.actions.next()));
+        this.add([112,159,96,19],'OPTION',()=>$('settings').click());
       }else if(RingX){
-        this.add([93,121,70,14],'GAME START',start).textContent='GAME START';
-        this.add([93,141,70,14],'PASS WORD',this.actions.password).textContent='PASS WORD';
-      }else if(RingId==='2')this.add([38,132,91,16],'PRESS START',start);
+        this.add([83,118,90,19],'GAME START',start);
+        this.add([83,138,90,19],'PASS WORD',this.actions.password);
+      }else if(RingId==='2')this.add([32,130,98,21],'PRESS START',start);
       else{
-        const x=RingId==='3'?54:47,y=['4','5'].includes(RingId)?140:132;
-        this.add([x,y,82,16],'GAME START',start);
-        this.add([x,y+16,75,16],'PASS WORD',this.actions.password);
+        this.add([36,123,90,19],'GAME START',start);
+        this.add([36,144,90,19],'PASS WORD',this.actions.password);
       }
     }else if(view==='players'){
-      for(const [i,name] of ['ROCKMAN X','ZERO'].entries()){
+      for(const [i,name] of ['X','ZERO'].entries()){
         this.add([6+i*156,42,150,156],name,()=>{
           this.actions.role(i===1);this.show('stages');
         });
@@ -113,11 +95,6 @@ class RingMenu{
         const b=this.add(rect,z.name+' '+z.boss+(locked?' 尚未開放':''),()=>this.actions.start(this.zone));
         b.zone=z;b.gate=i===8;b.dataset.id=z.id;
         if(locked)b.setAttribute('aria-disabled','true');
-        if(RingId==='X2'&&i>0&&i<8){
-          // The supplied map shows seven empty terminals. Install this chapter's mechs.
-          const sprite=document.createElement('canvas');sprite.width=sprite.height=128;
-          ringSprite(sprite.getContext('2d'),this.art.guardians,i,64,64,122);b.append(sprite);
-        }
         if(locked)b.insertAdjacentHTML('beforeend','<svg><use href="#lock"/></svg>');
         else if(wins.includes(z.index))b.insertAdjacentHTML('beforeend','<small>✓</small>');
       }
@@ -128,7 +105,7 @@ class RingMenu{
   }
   add(rect,label,fn){
     const b=document.createElement('button');
-    const [x,y,w,h]=rect,W=this.canvas.width,H=this.canvas.height;
+    const [x,y,w,h]=rect,W=this.width,H=this.height;
     b.className='choice';b.setAttribute('aria-label',label);
     b.style.cssText='left:'+x/W*100+'%;top:'+y/H*100+'%;width:'+w/W*100+'%;height:'+h/H*100+'%';
     b.x=x+w/2;b.y=y+h/2;b.action=fn;
@@ -179,62 +156,8 @@ class RingMenu{
     this.draw();
   }
   draw(){
-    const c=this.ctx,{width:w,height:h}=this.canvas,id=RingId;
-    const frame={title:0,stages:1,players:2}[this.mode];
-    c.imageSmoothingEnabled=false;
-    c.drawImage(this.art.menu,0,h*frame,w,h,0,0,w,h);
-    if(this.mode==='players'){
-      c.fillStyle='#043b20';c.fillRect(0,0,w,40);c.fillRect(0,200,w,40);
-      c.fillStyle='#ffdf57';c.textAlign='center';c.font='italic 1000 18px system-ui';
-      c.fillText('PLAYER SELECT',w/2,26);
-      c.font='bold 13px system-ui';c.fillStyle='#fff';
-      c.fillText(this.active===this.buttons[0]?'X   /   蓄力射擊':'ZERO   /   近身連斬',w/2,224);
-    }
-    if(this.mode==='title'){
-      if(id==='4'||id==='5')ringText(c,'©CAPCOM 199'+(id==='4'?1:2),id==='4'?32:80,192,false);
-      if(id==='X4'){
-        c.fillStyle='#000';c.fillRect(0,207,320,33);
-        ringText(c,'©CAPCOM 1997',112,219,false);
-      }
-      if(!RingX&&id!=='2'){c.fillStyle='#000';c.fillRect(37,131,10,25);}
-      if(id==='X4'){
-        const [x,y,a,b]=[[111,120,91,15],[118,136,75,15],[126,152,59,15]][this.buttons.indexOf(this.active)];
-        if(y!==120){
-          c.fillStyle='#000a';c.fillRect(110,120,92,15);
-          c.filter='brightness(3.5)';c.drawImage(this.art.menu,x,y,a,b,x,y,a,b);c.filter='none';
-        }
-      }
-    }else if(this.mode==='stages'){
-      const i=this.zone.index;
-      if(!RingX){
-        const labels={2:['METAL','FLASH','CLASH'],3:['GEMINI','MAGNET','SHADOW'],
-          4:['TOAD','DRILL','DUST'],5:['WAVE','STAR','GYRO'],6:['YAMATO','KNIGHT','CENTAUR']};
-        labels[id].forEach((name,j)=>{
-          const x=this.slots[5+j][0]-(name.length>6?8:0);
-          ringText(c,name,x,192,id!=='2');
-        });
-      }
-      if(id==='X'){
-        c.fillStyle='#341915';c.fillRect(84,68,87,86);
-        c.textAlign='center';c.fillStyle='#eeb95b';c.font='bold 8px monospace';
-        c.fillText(i<8?'STAGE 0'+(i+1):'FORTRESS',128,79);
-        if(i<8){
-          const [x,y]=this.slots[i];
-          c.drawImage(this.art.menu,x+2,h+y+2,39,39,106,86,44,44);
-        }else ringSprite(c,this.art.guardians,8,128,109,50);
-        c.fillStyle='white';c.font='bold 10px sans-serif';c.fillText(this.zone.name,128,146,83);
-      }
-      if(id==='X4'){
-        c.fillStyle='#030f24';c.fillRect(190,139,77,11);
-        c.font='bold 8px sans-serif';c.fillStyle='#fff';c.textAlign='center';c.fillText(this.zone.name,228,147,72);
-      }
-      if((id==='X2'||id==='X3')&&i<8){
-        const points=id==='X2'?[[151,112],[93,129],[216,101],[77,119],[35,99],[187,122],[209,132],[138,87]]:
-          [[78,113],[37,131],[231,113],[184,88],[185,134],[38,135],[51,87],[232,83]];
-        const [x,y]=points[i];
-        c.strokeStyle='#ffeb54';c.lineWidth=2;c.strokeRect(x-6,y-6,12,12);
-      }
-    }
+    this.ctx.imageSmoothingEnabled=false;
+    RingMenuArt[this.mode](this);
   }
   confirm(){
     if(this.active.getAttribute('aria-disabled')==='true')return;

@@ -2,15 +2,13 @@
 
 ## 選單素材
 
-`menu*.png` 是從使用者上傳的 19 張畫面取樣的遊戲圖塊。各篇依序收錄標題、選關，X4 另有選角。遊戲內的游標、頭目選取、解鎖狀態、文字與進度由程式控制。X2 截圖中七座空白螢幕使用本作的機甲圖。桌面與瀏覽器不在取樣區內。
-
-已打包的圖塊可直接遊玩。若持有原始截圖且需要重新匯入，可用安裝了 pngjs 的 Node 執行 `tools/pack_ring_refs.cjs`，依 2、3、4、5、6、X、X2、X3、X4 順序傳入各篇標題與選關截圖，最後傳入 X4 選角圖。
+標題、選關、X4 模式選擇都由 [menu-art.js](menu-art.js) 即時繪製。像素字、星空、城市、行星、地圖和金屬外框由程式生成。標題和模式選擇會跟著設定中的角色更新。各關使用戰鬥中的機甲圖集，保留原本的關卡編號與進度密碼。
 
 ## 影片
 
 2～6 的建議挑戰順序參考影片章節。[二代](https://www.youtube.com/watch?v=NvCiNkcBYts)、[三代](https://www.youtube.com/watch?v=BxRR-SlLPfA)、[四代](https://www.youtube.com/watch?v=9XDMjfsIpic)、[五代](https://www.youtube.com/watch?v=xtvyB6ZuWwE)、[六代](https://www.youtube.com/watch?v=EPU-kBTX9FY)。
 
-X 系列介面依提供的截圖製作，流程另行編排。對照連結為 [X](https://www.youtube.com/watch?v=uYBtawJRDug)、[X2 截圖所示網址](https://www.youtube.com/watch?v=4HW4scbQZXg)、[X3](https://www.youtube.com/watch?v=1GAIZ-woRvY)、[X4](https://www.youtube.com/watch?v=MuspQDD77bY)。遊戲沒有載入影片或影片音軌。
+X 系列的選單布局參考使用者提供的畫面。遊戲不顯示原作截圖。對照連結為 [X](https://www.youtube.com/watch?v=uYBtawJRDug)、[X2 截圖所示網址](https://www.youtube.com/watch?v=4HW4scbQZXg)、[X3](https://www.youtube.com/watch?v=1GAIZ-woRvY)、[X4](https://www.youtube.com/watch?v=MuspQDD77bY)。遊戲沒有載入影片或影片音軌。
 
 ## 生成美術
 

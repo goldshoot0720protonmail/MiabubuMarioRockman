@@ -9,6 +9,9 @@ async function check(browser){
   page.setDefaultTimeout(5500);
   const errors=[];
   page.on('pageerror',err=>errors.push(String(err)));
+  page.on('request',req=>{
+    if(/\/menu(?:[2-6]|X[2-4]?)\.png/i.test(req.url()))errors.push('舊版選單圖 '+req.url());
+  });
   page.on('response',r=>{if(r.status()>=400)errors.push(r.url());});
   async function launch(id){
     await page.goto(base+'?game='+id);
@@ -59,8 +62,26 @@ async function check(browser){
     await key('p');assert.equal(await text('#heading'),'暫停遊戲');
     await click('#resume');await key('z');
     await page.waitForFunction(()=>currentRun.p.vy<0);
+    assert.equal(await page.getAttribute('#guard','aria-pressed'),'false');
+    await click('#guard');
+    assert.equal(await page.getAttribute('#guard','aria-pressed'),'true');
+    assert.equal(await page.getAttribute('#pilot','aria-pressed'),'false');
     await click('#pilot');assert.equal(await page.getAttribute('#pilot','aria-pressed'),'true');
-    await click('#pilot');await win();await click('#back');
+    await page.waitForFunction(()=>currentRun.p.x>85);
+    const takeHit=()=>page.evaluate(()=>{
+      const {p}=currentRun, hp=p.hp;
+      p.iframes=0;currentRun.hurt(2);
+      return hp-p.hp;
+    });
+    assert.equal(await takeHit(),0);
+    await click('#pilot');
+    assert.equal(await page.evaluate(()=>currentRun.invincible),true);
+    await click('#settings');assert(await page.isChecked('#invincible'));
+    await page.uncheck('#invincible');await key('Escape');
+    await page.waitForFunction(()=>currentRun.mode==='play');
+    assert.equal(await page.getAttribute('#guard','aria-pressed'),'false');
+    assert.equal(await takeHit(),2);
+    await win();await click('#back');
     assert.equal(await text('#progress'),'1 / '+count);
     await click('#password');const pass=await text('#current');await click('#restore .close');
     await launch(id);
@@ -81,10 +102,21 @@ async function check(browser){
     console.log('PASS',id,'title, controls, password, fortress, ending');
   }
   await launch('2');await page.evaluate(()=>localStorage.clear());await launch('2');
+  const artHash=()=>page.evaluate(()=>document.querySelector('#art').toDataURL());
+  const oldHero=await artHash();
+  await click('#settings');await page.locator('#avatar button').nth(4).click();
+  await page.waitForFunction(()=>document.getElementById('playerName').textContent==='背包白貓');
+  assert.notEqual(await artHash(),oldHero,'換角時標題應重畫');
+  await page.keyboard.press('Escape');
   await click('#demo');
   assert.equal(await page.evaluate(()=>currentRun.zone.index),5);
+  await click('#guard');
   await win();
   await page.waitForFunction(()=>currentRun.zone.index===4&&currentRun.mode==='play');
+  assert(await page.evaluate(()=>currentRun.invincible));
+  await click('#guard');
+  assert.equal(await page.getAttribute('#pilot','aria-pressed'),'true');
+  assert.equal(await page.evaluate(()=>currentRun.invincible),false);
   await click('#leave');
   // Standard gamepad A confirms the selected tile, Y triggers the chapter skill.
   await launch('X2');
@@ -101,8 +133,9 @@ async function check(browser){
   await tap(15);await tap(0);await page.waitForSelector('#screen:visible');
   assert.equal(await page.evaluate(()=>currentRun.zone.index),1);
   await tap(3);assert(await page.evaluate(()=>currentRun.p.recover>0));
-  for(const [width,height] of [[320,568],[390,844],[568,320],[844,390],[768,1024],[1280,720]]){
+  for(const [width,height] of [[320,568],[375,812],[390,844],[568,320],[844,390],[768,1024],[1280,720]]){
     await page.setViewportSize({width,height});
+    for(const toggle of ['#pilot','#guard'])assert(await page.locator(toggle).isVisible());
     const clipped=await page.evaluate(()=>[...document.querySelectorAll('.tools button,#arena .touch button,.running button,#screen')]
       .filter(el=>{
         const r=el.getBoundingClientRect();

@@ -260,7 +260,7 @@ class RingView{
   hud(g){
     const c=this.c,p=g.p,b=g.boss;
     c.save();
-    c.fillStyle='#06142dea';c.beginPath();c.roundRect(10,10,180,40,8);c.fill();
+    c.fillStyle='#06142dea';c.beginPath();c.roundRect(10,10,g.invincible?204:180,40,8);c.fill();
     c.imageSmoothingEnabled=true;
     c.drawImage(this.art.hero,0,0,144,90,11,13,46,31);
     this.print('×'+g.lives,29,46,11,'#fff','center');
@@ -286,7 +286,7 @@ class RingView{
     }
     if(RingX)this.print('◆ '+(g.zero?'ZERO':'X')+'  ARM '+g.armour,18,65,12,'#fff');
     if(RingId==='6'&&p.fuel<1)this.rect(55,45,p.fuel*125,3,'#ffe074');
-    if(g.invincible)this.print('∞',178,29,16,'#fff');
+    if(g.invincible)this.print('∞',197,35,18,'#ffda65','center');
     c.restore();
   }
 }

@@ -7,7 +7,7 @@ const read=name=>fs.readFileSync(path.resolve(dir,name),'utf8');
 const png=name=>'data:image/png;base64,'+fs.readFileSync(path.resolve(dir,name)).toString('base64');
 const images={};
 for(const asset of fs.readdirSync(dir)){
-  if(asset.endsWith('.png')&&!asset.startsWith('cover'))images[asset]=png(asset);
+  if(/^(?:worlds|earth|space|classic|guardians(?:[3-6]|X[2-4]?)?)\.png$/.test(asset))images[asset]=png(asset);
 }
 const cast=vm.runInNewContext(read('../characters.js')+'\nArcadeCharacters.list');
 for(const hero of cast)for(const asset of [hero.portrait,hero.rockman])images['../'+asset]=png('../'+asset);

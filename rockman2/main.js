@@ -167,6 +167,9 @@
     if(automatic)series=queue(g.zone);
     controls.focus();
   };
+  $('scope').onchange=()=>{
+    if(automatic&&g.mode==='paused')series=queue(g.zone);
+  };
   window.addEventListener('keydown',e=>{
     if(settings.open||$('restore').open||!lobby||e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||e.target.closest?.('select,input'))return;
     if(g.mode==='menu'){
@@ -188,7 +191,18 @@
   };
   $('music').checked=sound.music=data.music!==false;
   $('music').onchange=()=>{data.music=sound.music=$('music').checked;save();};
-  $('invincible').onchange=()=>{g.invincible=$('invincible').checked;};
+  function setInvincible(on){
+    g.invincible=on;
+    $('invincible').checked=on;
+    $('guard').setAttribute('aria-pressed',String(on));
+    if(g.mode==='paused')view.draw(g);
+  }
+  setInvincible(false);
+  $('invincible').onchange=()=>setInvincible($('invincible').checked);
+  $('guard').onclick=()=>{
+    setInvincible(!g.invincible);
+    controls.focus();
+  };
   $('settings').onclick=()=>{
     clearTimeout(advanceTimer);
     resumeAfterSettings=g.mode==='play';
@@ -221,14 +235,15 @@
     $('playerName').textContent=entry.name;
     for(const button of $('avatar').children)button.setAttribute('aria-pressed',String(button.title===entry.name));
     view.art.hero=img;
-    if(g.mode!=='menu')view.draw(g);
+    if(g.mode==='menu')lobby?.draw();
+    else view.draw(g);
   }
-  const [worlds,guardians,classic,frames,factory]=await Promise.all([
+  const [worlds,guardians,classic,factory]=await Promise.all([
     ringArt(RingEpisode.world+'.png'),ringArt('guardians'+(RingId==='2'?'':RingId)+'.png'),
-    RingId==='2'?ringArt('classic.png'):null,ringArt('menu'+RingId+'.png'),
+    RingId==='2'?ringArt('classic.png'):null,
     RingId==='2'?ringArt('earth.png'):null
   ]);
-  view=new RingView(screen,{worlds,guardians,classic,menu:frames,factory});
+  view=new RingView(screen,{worlds,guardians,classic,factory});
   for(const character of ArcadeCharacters.list){
     const b=document.createElement('button');
     b.type='button';b.title=character.name;

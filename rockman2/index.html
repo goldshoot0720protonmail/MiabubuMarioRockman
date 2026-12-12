@@ -19,6 +19,7 @@
   <script defer src="pilot.js"></script>
   <script defer src="render.js"></script>
   <script defer src="sound.js"></script>
+  <script defer src="menu-art.js"></script>
   <script defer src="menu.js"></script>
   <script defer src="main.js"></script>
   <script defer src="../pwa.js" data-root="../"></script>
@@ -33,6 +34,7 @@
   <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="5"/></symbol>
   <symbol id="go" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-2 2-1l13 8q1.6 1 0 2L8 21q-2 1-2-1z"/></symbol>
   <symbol id="auto" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="4"/><path d="M12 7V3m-2 0h4M8 12v3m8-3v3"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
   <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8L21 9h-9z" fill="currentColor"/></symbol>
   <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M1 12h5m12 0h5M12 1v5m0 12v5"/></symbol>
@@ -51,7 +53,8 @@
       <div class="running" hidden>
         <button id="leave" aria-label="返回選關" title="返回選關"><svg><use href="#backIcon"/></svg></button>
         <strong id="zoneName"></strong>
-        <button id="pilot" aria-pressed="false" title="切換自動遊玩"><svg><use href="#auto"/></svg>自動遊玩</button>
+        <button id="pilot" class="mode-toggle" aria-pressed="false" title="切換自動遊玩"><svg aria-hidden="true"><use href="#auto"/></svg>自動遊玩</button>
+        <button id="guard" class="mode-toggle" aria-pressed="false" title="切換測試無敵"><svg aria-hidden="true"><use href="#shield"/></svg>測試無敵</button>
         <button id="power" title="切換能力"><svg><use href="#bolt"/></svg><span></span></button>
       </div>
       <div class="tools">
