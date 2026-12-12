@@ -26,7 +26,15 @@
 
   <!-- 遊戲本體原封不動複製到輸出目錄的 Game/ 底下，外殼以 file:// 載入。 -->
   <ItemGroup>
-    <Content Include="../*.html;../*.css;../*.js;../manifest.webmanifest;../assets/**/*.png;../assets/titles.svg;../assets/**/*.js;../rockman2/*.html;../rockman2/*.css;../rockman2/*.js;../rockman2/*.png;../rockman/*.html;../rockman/*.css;../rockman/*.js;../rockman/assets/**/*.png;../rockman/assets/**/*.js;../rockman/level-data/*.js;../rockman/level-data/*.png">
+    <!-- 關卡背景與頭目圖只打包新版，保留共用的角色、封面和機關。 -->
+    <Content Include="../*.html;../*.css;../*.js;../manifest.webmanifest;
+                      ../assets/**/*.png;../assets/titles.svg;../assets/**/*.js;
+                      ../ninja/*.html;../ninja/*.css;../ninja/*.js;../ninja/*.png;
+                      ../rockman2/*.html;../rockman2/*.css;../rockman2/*.js;../rockman2/*.png;
+                      ../rockman/*.html;../rockman/*.css;../rockman/*.js;
+                      ../rockman/assets/new/*.png;../rockman/assets/hero.png;../rockman/assets/cover.png;../rockman/assets/**/*.js;
+                      ../rockman/level-data/*.js;../rockman/level-data/*-block.png;../rockman/level-data/cut-gate.png;../rockman/level-data/ice-platform.png"
+             Exclude="../assets/world-atlas.png">
       <Link>Game/$([System.String]::Copy('%(Identity)').Substring(3))</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

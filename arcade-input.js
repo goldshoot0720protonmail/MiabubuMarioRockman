@@ -101,6 +101,18 @@ function bindArcadeInput({ game, screen, keys, commands = {}, tapFrames, shortMo
     if (game.mode === 'play') screen.focus({preventScroll:true});
   }
   screen.addEventListener('pointerdown', focus);
+  // 捕捉指標後事件仍會送到起始按鍵，換方向時以拇指當下的位置為準。
+  document.querySelector('.handheld .directions')?.addEventListener('pointermove', event => {
+    const id = event.pointerId, previous = sources.get(id);
+    if (!previous || event.pointerType === 'mouse') return;
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('button[data-key]');
+    if (!target || target.parentElement !== event.currentTarget || target.disabled) return;
+    const key = buttonKey(target);
+    if (key === previous) return;
+    release(id, true);
+    press(id, key);
+    taps.set(key, tapFrames);
+  });
   for (const button of buttons) {
     const key = buttonKey(button);
     button.addEventListener('pointerdown', event => {

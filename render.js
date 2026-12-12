@@ -61,8 +61,8 @@ class GameView {
     const left=Math.max(0,Math.floor(camera-x)),right=Math.min(w,Math.ceil(camera+view-x));
     c.fillRect(left,0,right-left,h);c.restore();
   }
-  courseScenery(g,camera,mode){
-    const c=this.ctx,a=g.area,view=g.view,goal=a.goal;
+  courseScenery(g,camera,mode,view){
+    const c=this.ctx,a=g.area,goal=a.goal;
     if(!a.underground && !a.fort && !a.water && !a.cloudBackdrop)this.scenery(camera,view);
     if(a.water){
       c.fillStyle='#65bfed';c.fillRect(camera,0,view,13);c.fillStyle='#9bd7f1';
@@ -127,17 +127,19 @@ class GameView {
       this.sprite(goal.npc,goal.door+12,goal.base-23,18,23);
     }
   }
-  draw(g) {
+  draw(g,frameWidth=g.view) {
     const c=this.ctx,canvas=this.canvas;
-    const view=g.view,H=240;
+    const view=Math.min(g.view,frameWidth),H=240;
     if(canvas.width!==view*3 || canvas.height!==H*3){canvas.width=view*3;canvas.height=H*3;}
     c.setTransform(3,0,0,3,0,0);c.imageSmoothingEnabled=false;
-    const a=g.area, camera=Math.round(g.camera*3)/3, mode=g.mode==='paused'?g.resumeMode:g.mode;
+    const a=g.area, mode=g.mode==='paused'?g.resumeMode:g.mode;
+    const right=Math.min(g.camera+g.view,a.width)-view;
+    const camera=Math.round(clamp(g.player.x-view*.43,g.camera,Math.max(g.camera,right))*3)/3;
     c.fillStyle=a.water?'#438ccc':a.underground||a.fort||a.night?'#171c30':'#7ab9e6';c.fillRect(0,0,view,H);
     const offset=a.underground?Math.max(0,Math.floor((view-a.width)/2)):0;
     c.save();c.translate(offset-camera,0);
     if(a.underground){c.beginPath();c.rect(0,0,a.width,H);c.clip();}
-    this.courseScenery(g,camera,mode);
+    this.courseScenery(g,camera,mode,view);
     for(const it of a.items)this.sprite(it.type,it.x-1,it.y-1,16,16);
     const coinFrame='coin'+(Math.floor(g.epoch*7)%4);
     for(const item of a.coins)if(!item.taken)this.sprite(coinFrame,item.x-3,item.y-1,16,16);

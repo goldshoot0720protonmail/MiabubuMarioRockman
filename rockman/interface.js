@@ -2,8 +2,8 @@
 (() => {
   const el=id=>document.getElementById(id),screen=el('screen'),pad=el('pad');
   const levels=window.ROCK_LEVELS;
-  const artwork=new ArcadeArtwork('rockman');
-  const portraitPath=id=>(artwork.style==='new'?'assets/new/':'assets/')+id+'.png';
+  const artwork=new ArcadeArtwork();
+  const portraitPath=id=>'assets/new/'+id+'.png';
   const shortcut=new URLSearchParams(location.search).get('stage');
   const requested=levels.some(l=>l.id===shortcut)?shortcut:null;
   const store='miabubu.rockman.v1';
@@ -35,7 +35,7 @@
   }
   const game=new RockGame(levels,notify,saved);
   const autoplay=new RockAutoPlayer(game);
-  let auto=false,autoTimer=0,autoResume=false,parkedPilot=null;
+  let auto=false,parkedPilot=null;
   // The save unlocks weapons and manual stages. This cursor tracks this run's victories.
   const scope=el('auto-scope');
   let clearedThisRun=null, selectedStage=null, missions=ROCK_MISSIONS;
@@ -49,8 +49,9 @@
   function openMenu(){if(auto)setAuto(false);planRoute(null);parkedPilot=null;controls.clear();loop.stop();game.mode='menu';sync();}
   function start(id,chosen=false){if(!view)return;
     if(!auto||chosen){planRoute(id);parkedPilot=null;if(auto)clearedThisRun=0;}
-    unlock();controls.clear();clearTimeout(autoTimer);if(!game.start(id))return;autoplay.reset(auto);nextNote=.15;beat=0;sync();loop.wake();}
+    unlock();controls.clear();activity.cancel();if(!game.start(id))return;autoplay.reset(auto);nextNote=.15;beat=0;sync();loop.wake();}
   function togglePause(){
+    activity.cancel();
     if(game.mode==='paused'){game.mode='play';controls.clear();sync();loop.wake();}
     else if(game.mode==='play'){game.mode='paused';controls.clear();loop.stop();sync();}
   }
@@ -72,18 +73,13 @@
   }
   function autoAdvance(){
     if(!auto||!view||document.hidden)return;
-    if(game.mode==='paused'){if(autoResume){autoResume=false;togglePause();}return;}
+    if(game.mode==='paused'){togglePause();return;}
     const next=autoStage();
     if(!next || game.mode==='ending'){setAuto(false);return;}
     if(['title','clear','over'].includes(game.mode))start(next);
   }
-  function queueAuto(delay){
-    if(!auto)return;
-    clearTimeout(autoTimer);autoTimer=setTimeout(autoAdvance,delay);
-  }
   function setAuto(on){
-    auto=!!on;el('autoplay').checked=auto;controls.clear();clearTimeout(autoTimer);
-    autoResume=false;
+    auto=!!on;el('autoplay').checked=auto;controls.clear();activity.cancel();
     if(!auto){
       parkedPilot={tiles:game.tiles,elapsed:game.elapsed};
       if(game.mode==='clear')el('resume').textContent=clearActionLabel();
@@ -142,6 +138,36 @@
       b.addEventListener('click',()=>start(id,true));stages.append(b);
     }
   }
+  // 頭目和城堡的欄數不同，按畫面上的實際位置選關。
+  window.addEventListener('keydown',event=>{
+    if(game.mode!=='menu'||el('preferences').open||event.metaKey||event.ctrlKey||event.altKey)return;
+    const stages=el('stages'),current=document.activeElement;
+    if(!stages.contains(current)&&!event.__arcadeRaw)return;
+    const code=event.code||event.key;
+    if(code==='Escape' && !document.fullscreenElement){
+      event.preventDefault();
+      if(!event.repeat)el('to-title').click();
+      return;
+    }
+    const direction=map[code];
+    if(!['left','right','up','down'].includes(direction))return;
+    event.preventDefault();
+    const items=[...stages.querySelectorAll('button:enabled')];
+    const index=items.indexOf(current);
+    let next;
+    if(index<0)next=items[0];
+    else if(direction==='left'||direction==='right'){
+      const neighbor=items[index+(direction==='left'?-1:1)];
+      if(neighbor?.offsetTop===current.offsetTop)next=neighbor;
+    }else{
+      const sign=direction==='up'?-1:1;
+      const center=b=>b.offsetLeft+b.offsetWidth/2;
+      const x=center(current),distance=b=>Math.abs(center(b)-x);
+      next=items.filter(b=>sign*(b.offsetTop-current.offsetTop)>0)
+        .sort((a,b)=>sign*(a.offsetTop-b.offsetTop)||distance(a)-distance(b))[0];
+    }
+    next?.focus();
+  });
   const routeStops=ROCK_MASTERS.map((id,index)=>{
     const stop=document.createElement('li'),number=document.createElement('span');
     number.className='stop-number';number.textContent=index+1;
@@ -215,8 +241,15 @@
     pause.title=mode==='paused'?'繼續遊戲':'暫停遊戲';
     pause.setAttribute('aria-label',pause.title);
     pause.querySelector('use').setAttribute('href',mode==='paused'?'#i-play':'#i-pause');
-    el('overlay').hidden=!modal;el('rail-title').textContent=playing?ROCK_META[game.level.id][0]+'　／　'+ROCK_META[game.level.id][4]:'洛克人';
-    if(mode==='menu')menu();
+    el('overlay').hidden=!modal;
+    el('rail-title').textContent=playing?ROCK_META[game.level.id][0]:'洛克人';
+    el('rail-zone').textContent=playing?'／　'+ROCK_META[game.level.id][4]:'';
+    if(mode==='menu'){
+      menu();
+      const choices=el('stages').querySelectorAll('button:enabled');
+      const last=[...choices].find(button=>button.dataset.stage===game.level?.id);
+      (last||choices[0])?.focus({preventScroll:true});
+    }
     if(playing){
       el('mission-en').textContent=ROCK_META[game.level.id][1];el('mission').textContent=ROCK_META[game.level.id][0];hud();
       controls.setEnabled(mode==='play');el('weapons').disabled=mode!=='play';
@@ -231,10 +264,10 @@
       el('resume').focus({preventScroll:true});
       if(auto){
         if(mode==='ending'||(mode==='clear' && !autoStage())||(mode==='over' && needsMagnet(game.level.id)))setAuto(false);
-        else if(mode==='clear'||mode==='over')queueAuto(1500);
+        else if(mode==='clear'||mode==='over')activity.queue(1500);
       }
     }else if(mode==='play')screen.focus({preventScroll:true});
-    if(auto&&mode==='title')queueAuto(800);
+    if(auto&&mode==='title')activity.queue(800);
   }
   const loop=createArcadeLoop({
     running:()=>game.mode==='play'||game.mode==='death',
@@ -250,10 +283,14 @@
       if(game.room&&view)view.draw(game);
     }
   });
-  function pauseOnBlur(){controls.clear();if(game.mode==='play'){autoResume=auto;togglePause();}loop.stop();}
-  window.addEventListener('blur',pauseOnBlur);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnBlur();else{loop.wake();if(auto&&(autoResume||['over','clear'].includes(game.mode)))queueAuto(400);}});
-  window.addEventListener('focus',()=>{if(game.mode==='death')loop.wake();if(auto&&autoResume&&game.mode==='paused')queueAuto(400);});
+  const activity=bindArcadeActivity({
+    loop,advance:autoAdvance,
+    suspend(){
+      if(game.mode!=='play'){controls.clear();return;}
+      togglePause();
+      if(auto)activity.queue();
+    }
+  });
   el('play').addEventListener('click',()=>requested&&game.unlocked(requested)?start(requested):openMenu());
   el('to-title').addEventListener('click',()=>{
     if(auto)setAuto(false);
@@ -273,30 +310,23 @@
   el('audio').addEventListener('click',()=>{soundOn=!soundOn;audioLabel();try{localStorage.setItem('miabubu.rockman.audio',soundOn?'on':'off');}catch{}
     unlock();if(game.mode==='play')screen.focus({preventScroll:true});});
   const catalogue=ArcadeCharacters;
-  async function stageArt(style){
-    const rooms=levels.filter(stage=>stage.background).map(stage=>[stage.background,style==='new'?'assets/new/'+stage.id+'-rooms.png':stage.background]);
-    for(const name of ['cut-block','guts-block','cut-gate','ice-platform']){
-      const path='level-data/'+name+'.png';rooms.push([path,path]);
-    }
-    return new Map(await Promise.all(rooms.map(async([key,path])=>[key,await artwork.image(path)])));
+  async function stageArt(){
+    const paths=levels.map(stage=>stage.background);
+    for(const name of ['cut-block','guts-block','cut-gate','ice-platform'])paths.push('level-data/'+name+'.png');
+    return new Map(await Promise.all(paths.map(async path=>[path,await artwork.image(path)])));
   }
   let loadToken=0;
   async function equipAvatar(entry){
     const token=++loadToken;el('play').disabled=true;
     try{
-      const style=artwork.style,folder=style==='new'?'assets/new/':'assets/';
-      const [hero,sprites,art]=await Promise.all([artwork.image('../'+entry.rockman),artwork.image(folder+'robots.png'),stageArt(style)]);
+      const [hero,sprites,art]=await Promise.all([artwork.image('../'+entry.rockman),artwork.image('assets/new/robots.png'),stageArt()]);
       if(token!==loadToken)return;
-      view=new RockView(screen,sprites,hero,art,style);artwork.save();
-      routeStops.forEach((stop,i)=>{stop.querySelector('img').src=portraitPath(ROCK_MASTERS[i]);});
-      if(game.mode==='menu')menu();
-      if(game.room)view.draw(game);
+      view=new RockView(screen,sprites,hero,art);
       el('play').disabled=false;
       el('play').querySelector('span').textContent=requested&&game.unlocked(requested)?'挑戰'+ROCK_META[requested][0]:'選擇關卡';
-      if(auto&&game.mode==='title')autoAdvance();
+      if(auto&&game.mode==='title')activity.queue(0);
     }catch{if(token===loadToken)el('play').querySelector('span').textContent='角色圖片尚未載入';}
   }
-  artwork.control.addEventListener('change',async()=>{await equipAvatar(catalogue.selected('rockman'));if(game.mode==='play')screen.focus({preventScroll:true});});
   el('avatar').addEventListener('change',e=>equipAvatar(catalogue.select(e.target.value,'rockman')));
   audioLabel();sync();equipAvatar(catalogue.selected('rockman'));
 })();

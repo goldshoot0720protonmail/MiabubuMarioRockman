@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="忍者喵 2 霓虹夜襲。六位角色搭檔出擊，從燈籠夜市打到星環天城。">
+  <meta name="theme-color" content="#fff7e5">
+  <title>忍者喵 2 · 霓虹夜襲｜Miabubu Arcade</title>
+  <link rel="icon" href="../assets/miabubu-icon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../arcade.css">
+  <link rel="stylesheet" href="../style.css?v=8">
+  <link rel="stylesheet" href="ninja.css?v=2">
+  <script defer src="../characters.js"></script>
+  <script defer src="../arcade-ui.js?v=4"></script>
+  <script defer src="../arcade-shell.js?v=4"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="../arcade-loop.js"></script>
+  <script defer src="../artwork.js?v=2"></script>
+  <script defer src="../test-mode.js"></script>
+  <script defer src="game.js?v=2"></script>
+  <script defer src="pilot.js?v=2"></script>
+  <script defer src="sprites.js?v=2"></script>
+  <script defer src="scenery.js?v=2"></script>
+  <script defer src="render.js?v=2"></script>
+  <script defer src="music.js?v=2"></script>
+  <script defer src="main.js?v=2"></script>
+  <script defer src="../pwa.js" data-root="../"></script>
+</head>
+<body>
+<div id="cab" data-game="ninja" class="arcade">
+  <header class="mast"></header>
+  <main class="layout" aria-label="忍者喵 2">
+    <div class="stage">
+      <section class="cover" id="title">
+        <div class="cover-art" role="img" aria-label="喵布布和背包白貓在霓虹港都並肩出擊"></div>
+        <div class="cover-info">
+          <div class="logotype">
+            <div class="roman" lang="en">NINJA CAT II</div>
+            <h1>忍者喵<b>2</b></h1>
+            <div class="subtitle">霓虹夜襲</div>
+          </div>
+          <div id="modes" aria-label="選擇人數">
+            <button id="play" type="button" aria-pressed="true" disabled><span>1 PLAYER</span><b>單人闖關</b></button>
+            <button id="duo" type="button" aria-pressed="false" disabled><span>2 PLAYERS</span><b>雙人合作</b></button>
+            <small id="loading" role="status">載入中…</small>
+          </div>
+        </div>
+      </section>
+      <section id="menu" hidden aria-labelledby="pick-label">
+        <h2 id="pick-label">SELECT YOUR HERO</h2>
+        <div id="fighters"></div>
+        <div id="team" aria-live="polite">
+          <button id="p1" type="button"></button><button id="p2" type="button"></button>
+        </div>
+        <div class="choice">
+          <button id="cancel" type="button">返回標題</button>
+          <button id="fight" type="button">確認出戰 ▶</button>
+        </div>
+      </section>
+      <section id="arena" aria-label="遊戲畫面" hidden>
+        <canvas id="screen" width="960" height="840" tabindex="-1" aria-label="忍者喵 2。上下左右移動，按住攻擊連打，清場後往右前進。"></canvas>
+        <div class="overlay" id="overlay" hidden>
+          <div class="message" role="dialog" aria-labelledby="messageTitle" aria-describedby="messageText">
+            <h2 id="messageTitle"></h2>
+            <p id="messageText"></p>
+            <button class="primary" type="button" id="action"></button>
+            <button class="secondary" type="button" id="back">返回標題</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="options">
+      <div class="play-info"><svg aria-hidden="true"><use href="#i-cat"/></svg><b id="mission"></b><span id="active"></span></div>
+      <div class="roster"></div>
+      <div class="course-option">
+        <div class="option-title"><svg aria-hidden="true"><use href="#i-flag"/></svg><label for="course">起始關卡</label><output id="record"></output></div>
+        <div class="select-box">
+          <select id="course" aria-label="起始關卡"></select><svg aria-hidden="true"><use href="#i-down"/></svg>
+        </div>
+      </div>
+      <div class="auto-controls"></div>
+      <button type="button" id="pause" class="tool" aria-label="暫停遊戲" title="暫停遊戲" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <button type="button" id="full" class="tool" aria-label="全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+    <div id="pad" class="touch" hidden aria-label="觸控手把">
+      <div class="dpad">
+        <button type="button" data-key="up" aria-label="往上">↑</button>
+        <button type="button" data-key="left" aria-label="向左">←</button>
+        <button type="button" data-key="right" aria-label="向右">→</button>
+        <button type="button" data-key="down" aria-label="往下">↓</button>
+      </div>
+      <div class="moves">
+        <button type="button" data-key="next">換角</button>
+        <button type="button" data-key="runPressed">忍術</button>
+        <button type="button" data-key="jumpPressed" class="jump">跳躍</button>
+        <button type="button" data-key="fire" class="shoot">攻擊</button>
+      </div>
+    </div>
+    <section class="manual">
+      <h2><svg aria-hidden="true"><use href="#i-pad"/></svg>遊戲操作</h2>
+      <div>
+        <ul><li><strong>1P</strong><kbd>方向鍵</kbd>移動</li><li><kbd>X</kbd>連擊</li><li><kbd>Z / Space</kbd>跳躍</li><li><kbd>C</kbd>忍術</li><li><kbd>Q / E</kbd>換角</li><li><kbd>Esc</kbd>暫停</li></ul>
+        <ul id="keys2"><li><strong>2P</strong><kbd>WASD</kbd>移動</li><li><kbd>F</kbd>連擊</li><li><kbd>G</kbd>跳躍</li><li><kbd>H</kbd>忍術</li><li><kbd>R</kbd>換角</li></ul>
+        <p class="touch-help">按住攻擊連打，忍術條滿後可施放絕招。觸控操作 1P，雙人合作時請接上鍵盤或兩支手把。</p>
+      </div>
+    </section>
+    <p class="sr-only" id="announce" role="status"></p>
+    <noscript>請開啟 JavaScript 以遊玩。</noscript>
+  </main>
+</div>
+</body>
+</html>

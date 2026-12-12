@@ -37,3 +37,48 @@ function createArcadeLoop({ step, draw, running }) {
   }
   return { wake, stop };
 }
+
+// 失焦和隱藏分頁的事件順序依瀏覽器而異。兩者都恢復後才重新計時。
+function bindArcadeActivity({ loop, suspend, advance, stage }) {
+  const settings = document.getElementById('preferences');
+  let focused = document.hasFocus();
+  let skipped = false;
+  let timer, pending = false;
+  const foreground = () => focused && !document.hidden && !skipped;
+  const canAdvance = () => foreground() && !settings.open;
+
+  function cancel() {
+    clearTimeout(timer);
+    pending = false;
+  }
+  // 自動換關和失焦後繼續共用一個計時器。背景期間只保留待執行的動作。
+  function queue(delay = 400) {
+    clearTimeout(timer);
+    pending = true;
+    if (!canAdvance()) return;
+    timer = setTimeout(() => {
+      if (!canAdvance()) return;
+      pending = false;
+      advance();
+    }, delay);
+  }
+  function update() {
+    if (!foreground()) {
+      clearTimeout(timer);
+      loop.stop();
+      suspend();
+      return;
+    }
+    loop.wake();
+    if (pending) queue();
+  }
+  window.addEventListener('blur', () => { focused = false; update(); });
+  window.addEventListener('focus', () => { focused = true; update(); });
+  document.addEventListener('visibilitychange', update);
+  settings.addEventListener('close', update);
+  stage?.addEventListener('contentvisibilityautostatechange', event => {
+    skipped = event.skipped;
+    update();
+  });
+  return { queue, cancel };
+}

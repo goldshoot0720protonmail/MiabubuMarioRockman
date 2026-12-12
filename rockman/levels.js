@@ -8,7 +8,7 @@ window.ROCK_LEVELS = [
     "name": "剪刀人",
     "boss": "cut",
     "spawn": {"room": 0, "x": 128, "y": 160},
-    "background": "level-data/cut.png",
+    "background": "assets/new/cut-rooms.png",
     "rooms": [
       {
         "tiles": ["................","................","................","................","........BB......","........BB......","#####H####H#..##",".....H....H.....",".....H....BB....",".....H....BB....",".....H..BBBB....",".....H..BBBB....","################","################","################"],
@@ -198,7 +198,7 @@ window.ROCK_LEVELS = [
   {
     "id": "ice",
     "name": "冰凍人",
-    "background": "level-data/ice.png",
+    "background": "assets/new/ice-rooms.png",
     "boss": "ice",
     "spawn": {"room": 0, "x": 128, "y": 192},
     "rooms": [
@@ -385,7 +385,7 @@ window.ROCK_LEVELS = [
   },
   {
     "id": "bomb",
-    "background": "level-data/bomb.png",
+    "background": "assets/new/bomb-rooms.png",
     "name": "炸彈人",
     "boss": "bomb",
     "spawn": {"room": 0, "x": 128, "y": 192},
@@ -566,7 +566,7 @@ window.ROCK_LEVELS = [
   },
   {
     "id": "fire",
-    "background": "level-data/fire.png",
+    "background": "assets/new/fire-rooms.png",
     "name": "火焰人",
     "boss": "fire",
     "spawn": {"room": 0, "x": 128, "y": 192},
@@ -731,7 +731,7 @@ window.ROCK_LEVELS = [
   },
   {
     "id": "elec",
-    "background": "level-data/elec.png",
+    "background": "assets/new/elec-rooms.png",
     "name": "電力人",
     "boss": "elec",
     "spawn": {"room": 0, "x": 128, "y": 208},
@@ -933,7 +933,7 @@ window.ROCK_LEVELS = [
   {
     "id": "guts",
     "name": "力量人",
-    "background": "level-data/guts.png",
+    "background": "assets/new/guts-rooms.png",
     "boss": "guts",
     "spawn": {"room": 0, "x": 128, "y": 192},
     "rooms": [
@@ -1084,7 +1084,7 @@ window.ROCK_LEVELS = [
   },
   {
     "id": "wily1",
-    "background": "level-data/wily1.png",
+    "background": "assets/new/wily1-rooms.png",
     "name": "威利城堡 I",
     "boss": "devil",
     "spawn": {"room": 0, "x": 128, "y": 192},
@@ -1212,7 +1212,7 @@ window.ROCK_LEVELS = [
   },
   {
     "id": "wily2",
-    "background": "level-data/wily2.png",
+    "background": "assets/new/wily2-rooms.png",
     "name": "威利城堡 II",
     "boss": "copy",
     "spawn": {"room": 0, "x": 128, "y": 128},
@@ -1356,7 +1356,7 @@ window.ROCK_LEVELS = [
   {
     "id": "wily3",
     "current": {"from":5,"through":21,"speed":72},
-    "background": "level-data/wily3.png",
+    "background": "assets/new/wily3-rooms.png",
     "name": "威利城堡 III",
     "boss": "bubbles",
     "spawn": {"room": 0, "x": 128, "y": 192},
@@ -1537,7 +1537,7 @@ window.ROCK_LEVELS = [
   },
   {
     "id": "wily4",
-    "background": "level-data/wily4.png",
+    "background": "assets/new/wily4-rooms.png",
     "name": "威利城堡 IV",
     "boss": "machine",
     "spawn": {"room": 0, "x": 128, "y": 160},

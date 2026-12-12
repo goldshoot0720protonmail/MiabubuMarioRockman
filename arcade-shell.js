@@ -24,7 +24,8 @@
       if (!hosted) return;
       try { invokeCSharpAction(JSON.stringify(payload)); } catch (e) { /* 原生端不在就忽略 */ }
     };
-    const game = document.getElementById('cab')?.dataset?.game === 'rockman2' || /\/rockman2\//i.test(location.pathname) ? 'rockman2' :
+    const game = document.getElementById('cab')?.dataset?.game === 'ninja' || /\/ninja\//i.test(location.pathname) ? 'ninja' :
+      document.getElementById('cab')?.dataset?.game === 'rockman2' || /\/rockman2\//i.test(location.pathname) ? 'rockman2' :
       /\/rockman\//i.test(location.pathname) ? 'rockman' : 'mario';
     shell.game = game;
     shell.stats = { keydown: 0, keyup: 0, activate: 0 };
@@ -167,6 +168,10 @@
         return true;
       }
       if (game === 'rockman2' && shown($('menu'))) return click($('play'));
+      if (game === 'ninja') {
+        if (shown($('title'))) return click($('cab').classList.contains('duo') ? $('duo') : $('play'));
+        if (shown($('menu'))) return click($('fight'));
+      }
       if (shown($('title'))) return click($('play'));
       if (shown($('menu'))) {
         const active = document.activeElement;
@@ -174,13 +179,6 @@
         return click(document.querySelector('#stages button:not([disabled])'));
       }
       return false;
-    };
-    const moveFocus = (delta) => {
-      const items = [...document.querySelectorAll('#stages button')].filter((b) => !b.disabled);
-      if (!items.length) return;
-      const index = items.indexOf(document.activeElement);
-      const next = items[Math.max(0, Math.min(items.length - 1, index < 0 ? 0 : index + delta))];
-      try { next.focus(); next.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 忽略 */ }
     };
 
     const DEADZONE = 0.45;
@@ -198,7 +196,19 @@
       };
     };
     const want = new Set();
-    const collectGameplayKeys = (s) => {
+    const collectGameplayKeys = (s, second) => {
+      if (second) {
+        if (s.left) want.add('KeyA');
+        if (s.right) want.add('KeyD');
+        if (s.up) want.add('KeyW');
+        if (s.down) want.add('KeyS');
+        if ((s.a && !s.confirming) || s.b) want.add('KeyG');
+        if (s.x) want.add('KeyF');
+        if (s.y) want.add('KeyH');
+        if (s.rb || s.rt) want.add('KeyR');
+        if (s.lb || s.lt) want.add('KeyT');
+        return;
+      }
       if (s.left) want.add('ArrowLeft');
       if (s.right) want.add('ArrowRight');
       if (s.up) want.add('ArrowUp');
@@ -207,8 +217,8 @@
       if (game === 'mario') {
         if (s.x || s.y || s.rb || s.rt) want.add('ShiftLeft');
       } else {
-        if (s.x || (s.y && game !== 'rockman2')) want.add('KeyX');
-        if (s.y && game === 'rockman2') want.add('KeyC');
+        if (s.x || (s.y && game !== 'ninja' && game !== 'rockman2')) want.add('KeyX');
+        if (s.y && (game === 'ninja' || game === 'rockman2')) want.add('KeyC');
         if (s.rb || s.rt) want.add('KeyE');
         if (s.lb || s.lt) want.add('KeyQ');
       }
@@ -231,10 +241,14 @@
       if (!pads?.length) return releaseAll();
       const settingsOpen = $('preferences')?.open || $('restore')?.open;
       const menu = settingsOpen || inMenu();
-      let pause = false, confirm = false, move = 0;
+      let pause = false, confirm = false, move, count = 0;
+      const duo = game === 'ninja' && $('cab').classList.contains('duo');
       want.clear();
       for (const pad of pads) {
         if (!pad || pad.connected === false) continue;
+        const second = duo && count === 1;
+        count++;
+        if (duo && count > 2) continue;
         const now = readPad(pad);
         const before = previous.get(pad.index) || {};
         // 一次按壓只能確認或跳躍。切換畫面後等 A 放開才重新接受跳躍。
@@ -244,17 +258,12 @@
         if (now.start && !before.start) pause = true;
         if (menu) {
           if (now.a && !before.a) confirm = true;
-          if (game === 'rockman2') {
-            if (now.left && !before.left) move = 'ArrowLeft';
-            if (now.right && !before.right) move = 'ArrowRight';
-            if (now.up && !before.up) move = 'ArrowUp';
-            if (now.down && !before.down) move = 'ArrowDown';
-            continue;
-          }
-          if ((now.left && !before.left) || (now.up && !before.up)) move--;
-          if ((now.right && !before.right) || (now.down && !before.down)) move++;
+          if (now.left && !before.left) move = second ? 'KeyA' : 'ArrowLeft';
+          if (now.right && !before.right) move = second ? 'KeyD' : 'ArrowRight';
+          if (now.up && !before.up) move = second ? 'KeyW' : 'ArrowUp';
+          if (now.down && !before.down) move = second ? 'KeyS' : 'ArrowDown';
         } else {
-          collectGameplayKeys(now);
+          collectGameplayKeys(now, second);
         }
       }
       // 先讀完所有手把再切換畫面，同一幀只會執行一次選單操作。
@@ -264,11 +273,10 @@
           dispatchKey('keydown', 'Escape');
           dispatchKey('keyup', 'Escape');
         } else if (confirm) activate();
-        else if (move && game === 'rockman2' && shown($('menu'))) {
+        else if (move && (game === 'ninja' || ((game === 'rockman' || game === 'rockman2') && shown($('menu'))))) {
           dispatchKey('keydown', move);
           dispatchKey('keyup', move);
         }
-        else if (move && game === 'rockman' && shown($('menu'))) moveFocus(Math.sign(move));
         return;
       }
       if (want.size) focusCanvas();
@@ -318,6 +326,11 @@
       padToggle.addEventListener('change', () => shell.setGamepad(padToggle.checked));
     }
     window.addEventListener('gamepadconnected', wakePad);
+    window.addEventListener('gamepaddisconnected', ({ gamepad }) => {
+      // 編號可能在下一幀前重用，斷線時就清掉這支手把的長按紀錄。
+      if (!active() || !previous.delete(gamepad.index)) return;
+      if (!previous.size) releaseAll();
+    });
     window.addEventListener('blur', () => { focused = false; releaseAll(); });
     window.addEventListener('focus', () => { focused = true; wakePad(); });
     document.addEventListener('visibilitychange', () => {
@@ -330,7 +343,7 @@
     // 瀏覽器不能攔截這些組合鍵（Ctrl+R 重新整理、Ctrl+F 尋找都要留給使用者）。
     if (hosted) {
       const shortcuts = {
-        Digit1: 'mario', Digit2: 'rockman', Digit4: 'rockman2', KeyR: 'reload', Comma: 'settings',
+        Digit1: 'mario', Digit2: 'rockman', Digit3: 'ninja', Digit4: 'rockman2', KeyR: 'reload', Comma: 'settings',
         KeyF: 'fullscreen', KeyG: 'gamepad', KeyQ: 'quit', F11: 'fullscreen',
       };
       window.addEventListener('keydown', (e) => {

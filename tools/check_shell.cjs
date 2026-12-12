@@ -163,8 +163,9 @@ function build({ hosted, pathname = '/index.html' }) {
   if (hosted) sandbox.invokeCSharpAction = (body) => bridge.push(JSON.parse(body));
 
   context = vm.createContext(sandbox);
-  function emit(type) {
-    for (const fn of windowTarget._listeners[type]?.bubble || []) fn(new Event(type));
+  function emit(type, data = {}) {
+    const event = Object.assign(new Event(type), data);
+    for (const fn of windowTarget._listeners[type]?.bubble || []) fn(event);
   }
   return { sandbox, elements, dispatched, bridge, nativeRequest, nativeExit, nativeCalls, pad, store, windowTarget, frames, emit };
 }
@@ -266,6 +267,20 @@ for (const button of [9, 0]) {
   assert.equal(shell.stats.keyup, 2, '斷線時放開方向鍵');
   assert.equal(env.frames.length, 0);
   console.log('PASS  手把長按、連線、失焦、恢復與斷線');
+}
+
+{
+  const env = build({ hosted: false });
+  const shell = run();
+  env.pad.buttons[9].pressed = true;
+  env.frames.shift()();
+  assert.equal(shell.stats.keydown, 1);
+  // 斷線與重連都在兩幀之間，瀏覽器能把相同的編號分給新手把。
+  env.emit('gamepaddisconnected', {gamepad:env.pad});
+  env.emit('gamepadconnected', {gamepad:env.pad});
+  env.frames.shift()();
+  assert.equal(shell.stats.keydown, 2, '重連後的第一次 Start 不應當成上一支手把的長按');
+  assert.equal(env.frames.length, 1, '重新連線後仍只應有一個輪詢迴圈');
 }
 
 {

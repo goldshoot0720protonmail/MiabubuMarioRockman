@@ -29,8 +29,8 @@
 #stages img { width: 32%; height: clamp(48px, 6vw, 80px); object-fit: contain; image-rendering: pixelated; }
 #stages small { display: block; font: 700 13px/1.6 var(--mono); }
 #stages button:has(img) small { color: var(--cyan); }
-#stages button:enabled:is(:hover, :focus-visible) { background: var(--gold); color: var(--ink); }
-#stages button:enabled:is(:hover, :focus-visible) small { color: var(--ink); }
+#stages button:enabled:is(:hover, :focus) { background: var(--gold); color: var(--ink); }
+#stages button:enabled:is(:hover, :focus) small { color: var(--ink); }
 #stages button:disabled { box-shadow: none; border-color: var(--line); color: var(--secondary); }
 #stages button:active:enabled { transform: translateY(3px); box-shadow: none; }
 
@@ -103,8 +103,14 @@
   .menu-head { margin: 0 46px 18px 0; gap: 8px; }
   .menu-head h2 { font-size: 19px; }
 }
-@media (max-width: 560px) and (orientation: portrait) {
-  .arena { grid-template: minmax(0,1fr) auto / minmax(0,1fr); }
+@media (max-width: 680px) {
+  #rail-zone { display: none; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .is-playing .arena { flex: 0 1 auto; grid-template: minmax(0,1fr) auto / minmax(0,1fr); }
+  .viewport { aspect-ratio: 16/15; width: 100%; max-height: 100%; }
+  .viewport canvas { position: absolute; inset: 0; }
+  .is-playing:not(:has(#autoplay:checked)) .auto-route { display: none; }
   .panel { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; padding: 8px 12px; }
   .stage-name, .weapons { display: none; }
   .stat { grid-row: 1; }
@@ -113,6 +119,15 @@
   .minor { grid-row: 3; border: 0; padding: 1px 0; }
   .panel select { grid-column: 1/-1; font-size: 13px; height: 32px; }
   #cue { grid-column: 1/-1; font-size: 11px; margin: 0; }
+}
+@media (orientation: portrait) and (max-height: 740px) {
+  #cab.is-playing .layout { gap: 7px; margin-block: 6px 10px; }
+  #cab.is-playing .auto-route { display: none; }
+  .panel { padding-block: 6px; gap: 3px 12px; }
+  .message { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 10px; }
+  .message h2, .message p, .message:has(#return[hidden]) #resume { grid-column: 1 / -1; }
+  .message p, .message .secondary { margin: 0; }
+  .message button { padding-inline: 4px; }
 }
 @media (max-width: 560px) {
   .touch button, .touch .shoot { min-width: 0; padding-inline: 7px; font-size: 13px; }

@@ -46,7 +46,7 @@
       <a class="brand" href="../index.html"><img src="../assets/miabubu-icon.png" width="49" height="42" alt="">Miabubu <b>Arcade</b></a>
       <nav aria-label="切換遊戲">
         <a href="../index.html">大冒險</a><a href="../rockman/index.html">洛克人</a>
-        <a href="index.html" aria-current="page">洛克人系列</a>
+        <a href="index.html" aria-current="page">洛克人系列</a><a href="../ninja/index.html">忍者喵 2</a>
       </nav>
       <div class="running" hidden>
         <button id="leave" aria-label="返回選關" title="返回選關"><svg><use href="#backIcon"/></svg></button>
@@ -136,6 +136,7 @@
       <label>手把<input id="gamepad" type="checkbox" checked></label>
       <label>自動遊玩<select id="scope"><option value="series">連續關卡</option><option value="single">單一關卡</option></select></label>
       <label>測試無敵<input id="invincible" type="checkbox"></label>
+      <div class="row" id="offline-status" hidden>離線遊玩<span role="status"></span></div>
       <p>方向鍵移動與瞄準，Z 或空白鍵可二段跳，按住 X 連射，Q／E 切換能力。手把用 A 跳躍、X 射擊、LB／RB 切換能力，Y 對應 C，Start 暫停。</p><p id="tip"></p>
       <button class="primary">完成</button>
     </form>

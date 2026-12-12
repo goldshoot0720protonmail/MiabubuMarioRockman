@@ -85,7 +85,6 @@ sealed class Smoke : Application
         Check(window.ShellLog.Any(line => line.Contains("\"type\":\"ready\"")), "收到頁面的 ready 訊息");
         Check(window.Title?.Contains("喵布布") == true, "視窗標題取自頁面", window.Title);
         Check(NativeMenu.GetMenu(window) is not null || window.Content is Grid, "選單已建立");
-        Console.WriteLine("  （視窗是否持有焦點：" + await HasFocusAsync(view) + "）");
 
         // ── 鍵位改寫 ──
         window.Settings.Bindings["mario"] = new Dictionary<string, string>(StringComparer.Ordinal) { ["jump"] = "KeyC" };
@@ -111,6 +110,7 @@ sealed class Smoke : Application
         Check(await WaitFor(async () => await Script(view, "document.getElementById('start').disabled") == "false", 20000),
             "瑪利歐載入完成（開始鈕可按）");
 
+        await FocusBeforePlayAsync(window);
         await Script(view, "document.getElementById('start').click()");
         Check(await WaitFor(async () => (await Dom(view)).GetProperty("cover").GetBoolean(), 5000), "按下開始後進入遊戲");
         Check(await EnsurePlayingAsync(window), "遊戲處於進行中狀態");
@@ -154,7 +154,7 @@ sealed class Smoke : Application
         Check(await Script(view, FakePad) == "ok", "在洛克人頁面重新注入假手把");
         Check(await EnableInvincibleAsync(view), "洛克人開啟測試無敵");
 
-        window.Activate();
+        await FocusBeforePlayAsync(window);
         await Script(view, "document.getElementById('play').click()");
         var entered = await WaitFor(async () =>
         {
@@ -177,6 +177,7 @@ sealed class Smoke : Application
         Check(File.Exists(_settingsPath), "設定檔已寫出");
         var reloaded = ArcadeSettings.Load();
         Check(reloaded.LastGame == "rockman", "設定檔記住最後玩的遊戲", reloaded.LastGame);
+
         window.SwitchGame("rockman2");
         Check(await WaitFor(() => Task.FromResult(window.ShellReady), 20000), "洛克人系列外殼就緒");
         Check(await Script(view, "__arcadeShell.game") == "rockman2", "系列頁使用獨立的按鍵配置");
@@ -213,6 +214,17 @@ sealed class Smoke : Application
 
     static async Task<bool> HasFocusAsync(NativeWebView view) =>
         await Script(view, "String(!document.hidden && document.hasFocus())") == "true";
+
+    // 失焦時外殼會忽略手把。只在開始前取得原生焦點，避免遊戲中途因切換焦點而暫停。
+    static async Task FocusBeforePlayAsync(GameWindow window)
+    {
+        var view = window.GameView;
+        if (await HasFocusAsync(view)) return;
+        window.Activate();
+        view.Focus();
+        if (!await WaitFor(() => HasFocusAsync(view), 5000))
+            throw new InvalidOperationException($"無法取得 {window.CurrentGame.Id} 視窗焦點，無法驗證手把輸入。");
+    }
 
     /// <summary>打開遊戲內建的「測試無敵」，避免無人操作時角色死亡。</summary>
     static async Task<bool> EnableInvincibleAsync(NativeWebView view) =>

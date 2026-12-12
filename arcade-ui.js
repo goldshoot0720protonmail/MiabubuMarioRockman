@@ -3,7 +3,8 @@ const ArcadeUI = (() => {
   const root = document.querySelector('.arcade');
   const game = root.dataset.game;
   const rock = game === 'rockman';
-  const base = rock ? '../' : '';
+  const ninja = game === 'ninja';
+  const base = rock || ninja ? '../' : '';
   const icon = id => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
   // Inline symbols also work when the desktop WebView loads a local file.
   root.insertAdjacentHTML('afterbegin', `
@@ -18,6 +19,7 @@ const ArcadeUI = (() => {
       <symbol id="i-gear" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.5 2 .99 2.4-.9 2.1 3.6-1.9 1.9v3.8l1.9 1.9-2.1 3.6-2.4-.9-2 .99L14 22h-4l-.7-2.5-2-.99-2.4.9-2.1-3.6 1.9-1.9v-3.8l-1.9-1.9 2.1-3.6 2.4.9 2-.99z"/><circle cx="12" cy="12" r="3.3"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
       <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="var(--gold)" stroke-width="1.9"><path d="M8 6H2q0 7 7 7m7-7h6q0 7-7 7M12 14v5m-4 2h8"/><path d="M6 3h12v5q0 8-6 8T6 8z"/></g><path d="M9 6v3" stroke="white" stroke-width="1.6"/></symbol>
+      <symbol id="i-cat" viewBox="0 0 24 24"><path fill="#f98655" d="M3 14V4l6 4a15 15 0 0 1 6 0l6-4v10a9 7 0 0 1-18 0z"/><path d="m7 13 2 1m8-1-2 1m-4 2h2"/></symbol>
       <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m-3 18h8"/><path d="M5 5q4-3 8-1t8 0v10q-4 2-8 0t-8 1z" fill="var(--red)"/></symbol>
       <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 3 14h7l-1 8L21 9h-8z" fill="var(--cyan)"/></symbol>
       <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
@@ -36,9 +38,10 @@ const ArcadeUI = (() => {
     <div class="mast-inner">
       <div class="brand"><img src="${base}assets/miabubu-icon.png" width="48" height="42" alt=""><span>Miabubu <b>Arcade</b></span></div>
       <nav aria-label="切換遊戲">
-        <a href="${base}index.html" ${rock ? '' : 'aria-current="page"'}>${icon('flag')}大冒險</a>
+        <a href="${base}index.html" ${game === 'mario' ? 'aria-current="page"' : ''}>${icon('flag')}大冒險</a>
         <a href="${base}rockman/index.html" ${rock ? 'aria-current="page"' : ''}>${icon('bolt')}洛克人</a>
         <a href="${base}rockman2/index.html">${icon('pad')}洛克人系列</a>
+        <a href="${base}ninja/index.html" ${ninja ? 'aria-current="page"' : ''}>${icon('cat')}忍者喵 2</a>
       </nav>
       <div class="mast-actions">
         ${rock ? '' : `<span class="best" title="最高分">${icon('trophy')}<span>最高分</span> <b id="best">000000</b></span>`}
@@ -59,7 +62,8 @@ const ArcadeUI = (() => {
     label.title = character.name;
     label.innerHTML = `
       <input type="radio" name="character" value="${character.id}" aria-label="${character.name}" autocomplete="off">
-      <img width="52" height="52" src="${base}${character.portrait}" alt="" draggable="false">
+      ${ninja ? '<canvas aria-hidden="true"></canvas>' :
+        `<img width="52" height="52" src="${base}${character.portrait}" alt="" draggable="false">`}
       ${icon('check')}`;
     const radio = label.querySelector('input');
     radio.checked = current === character;
@@ -85,16 +89,10 @@ const ArcadeUI = (() => {
           <h2 id="settings-title">${icon('gear')}遊戲設定</h2>
           <button class="tool" type="submit" aria-label="關閉設定" autofocus>${icon('close')}</button>
         </div>
-        <label>遊戲構圖
-          <span class="select-box">
-            <select id="art-style" aria-label="遊戲構圖">
-              <option value="old">舊版構圖</option><option value="new">新版構圖</option>
-            </select>${icon('down')}
-          </span>
-        </label>
         <label for="gamepad">手把<input class="switch" id="gamepad" type="checkbox" autocomplete="off" checked></label>
-        <p>十字鍵或左搖桿移動，A 跳躍，X ${rock ? '射擊' : '衝刺'}，Start 暫停。</p>
+        <p>十字鍵或左搖桿移動，A 跳躍，X ${rock ? '射擊' : ninja ? '連擊，Y 忍術，LB／RB 換角' : '衝刺'}，Start 暫停。</p>
         <label for="invincible">測試無敵<input class="switch" id="invincible" type="checkbox" autocomplete="off"></label>
+        <div id="offline-status" hidden>離線遊玩<span role="status"></span></div>
         <button type="submit" class="primary">完成</button>
       </form>
     </dialog>`);

@@ -1,8 +1,8 @@
 'use strict';
 class RockView {
-  constructor(canvas,robots,hero,art,style){
+  constructor(canvas,robots,hero,art){
     this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});this.robots=robots;this.hero=hero;
-    this.art=art;this.style=style;
+    this.art=art;
   }
   robot(name,x,y,w,h,flip=false,hurt=false){
     const frame=ROBOT_ART[name]||ROBOT_ART.gunner0,c=this.ctx;
@@ -230,7 +230,7 @@ class RockView {
       if(b.type==='copy')this.character({...b,invul:b.hurt},b.ground?1+(f%2):3,game.weapon,true,g.level.id);
       else{
         c.save();if(b.type==='devil'&&b.build!==undefined){c.beginPath();c.rect(b.x,b.y+b.h*(1-b.build),b.w,b.h*b.build);c.clip();}
-        const sprite=this.style==='new'?rockBossForm(b):b.type;
+        const sprite=rockBossForm(b);
         this.robot(sprite+(f%2),b.x,b.y,b.w,b.h,b.face<0,b.hurt>0);c.restore();
       }
     }

@@ -14,10 +14,10 @@
   <meta name="apple-mobile-web-app-title" content="喵布布">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="arcade.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=9">
   <script defer src="characters.js"></script>
-  <script defer src="arcade-ui.js"></script>
-  <script defer src="arcade-shell.js"></script>
+  <script defer src="arcade-ui.js?v=3"></script>
+  <script defer src="arcade-shell.js?v=3"></script>
   <script defer src="arcade-input.js"></script>
   <script defer src="arcade-loop.js"></script>
   <script defer src="assets/world-atlas.js"></script>
@@ -25,14 +25,14 @@
   <script defer src="assets/courses/layouts.js"></script>
   <script defer src="courses.js"></script>
   <script defer src="mario-hazards.js"></script>
-  <script defer src="artwork.js"></script>
+  <script defer src="artwork.js?v=2"></script>
   <script defer src="test-mode.js"></script>
   <script defer src="assets/courses/autoplay.js"></script>
   <script defer src="mario-autoplay.js"></script>
   <script defer src="engine.js"></script>
-  <script defer src="render.js"></script>
+  <script defer src="render.js?v=2"></script>
   <script defer src="audio.js"></script>
-  <script defer src="main.js?v=6"></script>
+  <script defer src="main.js?v=8"></script>
   <script defer src="pwa.js" data-root="./"></script>
 </head>
 <body>
@@ -81,13 +81,19 @@
       <button type="button" id="pause" class="tool" aria-label="暫停遊戲" title="暫停遊戲" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
       <button type="button" id="full" class="tool" aria-label="全螢幕" title="全螢幕"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
     </div>
-    <div class="touch" id="touch" aria-label="觸控手把" hidden>
-      <div>
+    <div class="area-locator">
+      <b id="area-name"></b>
+      <span id="area-position" class="sr-only"></span>
+      <div class="area-track"><div id="area-position-fill"><img id="area-marker" alt=""></div></div>
+      <svg aria-hidden="true"><use href="#i-flag"/></svg>
+    </div>
+    <div class="touch handheld" id="touch" role="group" aria-label="觸控手把" hidden>
+      <div class="directions">
         <button type="button" data-key="left" aria-label="向左"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
         <button type="button" data-key="right" aria-label="向右"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
         <button type="button" data-key="down" aria-label="蹲下或進入水管"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
       </div>
-      <div>
+      <div class="actions">
         <button type="button" data-key="run">衝刺</button>
         <button class="jump" type="button" data-key="jump">跳躍</button>
       </div>
