@@ -31,7 +31,7 @@ header{background:#080f22ee;border-bottom:1px solid #24395d}
 .brand{font:italic 1000 22px/1 'Arial Black',system-ui,sans-serif;letter-spacing:-1px}
 .brand b{color:var(--aqua);margin-left:5px;font-weight:inherit}
 .brand img{object-fit:contain;margin-right:10px;width:42px}
-nav{height:100%;gap:clamp(16px,3vw,48px);font-weight:700;color:#9db2d1}
+nav{height:100%;gap:clamp(16px,2vw,32px);font-weight:700;color:#9db2d1}
 nav a{position:relative;display:grid;align-items:center;height:100%;white-space:nowrap}
 nav a:hover,nav [aria-current]{color:var(--aqua)}
 nav [aria-current]::after{position:absolute;content:"";bottom:-1px;height:3px;background:var(--aqua);box-shadow:0 0 14px #00c3ff;inset-inline:-5px}
@@ -167,7 +167,7 @@ output{margin-left:8px;color:#77e8fc}
 }
 @media (max-width:760px){
   .bar{height:auto;flex-wrap:wrap;padding:8px 0 0}
-  nav{order:3;width:100%;height:34px;justify-content:space-around;font-size:15px}
+  nav{order:3;width:100%;height:36px;justify-content:space-around;font-size:14px;gap:6px}
   .playing .bar{flex-wrap:nowrap;padding:0;height:46px;gap:5px}
   #power,.running .mode-toggle{font-size:13px;padding:0 7px}
   .mode-toggle svg,#power svg{display:none}
@@ -228,3 +228,19 @@ output{margin-left:8px;color:#77e8fc}
   .panel .primary,.panel .secondary{min-height:36px;font-size:15px;padding:6px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+nav .series{display:flex;height:100%}
+nav .series a{justify-content:center;min-width:32px;padding-inline:5px}
+nav .series [aria-current]::after{inset-inline:3px}
+.bar{width:min(94vw,1240px)}
+@media (min-width:761px) and (max-width:980px){
+  .brand{font-size:0}
+  nav{gap:12px;font-size:14px}
+}
+@media (max-width:720px){
+  .bar:not(.playing .bar){height:auto;flex-wrap:wrap;padding-top:6px;row-gap:4px}
+  nav{order:3;width:100%;height:auto;display:grid;grid-template-columns:auto auto;justify-content:space-evenly;gap:0 6px;font-size:13px}
+  nav .series{height:34px;justify-content:space-between}
+  nav>a:last-child{grid-area:2/1}
+  nav .series a{min-width:30px;padding-inline:2px}
+}

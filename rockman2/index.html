@@ -47,8 +47,22 @@
     <div class="bar">
       <a class="brand" href="../index.html"><img src="../assets/miabubu-icon.png" width="49" height="42" alt="">Miabubu <b>Arcade</b></a>
       <nav aria-label="切換遊戲">
-        <a href="../index.html">大冒險</a><a href="../rockman/index.html">洛克人</a>
-        <a href="index.html" aria-current="page">洛克人系列</a><a href="../ninja/index.html">忍者喵 2</a>
+        <a href="../index.html">大冒險</a>
+        <span class="series">
+          <a href="../rockman/index.html">洛克人</a>
+          <a href="index.html?game=2" aria-label="洛克人 ２">２</a>
+          <a href="index.html?game=3" aria-label="洛克人 ３">３</a>
+          <a href="index.html?game=4" aria-label="洛克人 ４">４</a>
+          <a href="index.html?game=5" aria-label="洛克人 ５">５</a>
+          <a href="index.html?game=6" aria-label="洛克人 ６">６</a>
+        </span>
+        <span class="series">
+          <a href="index.html?game=X" aria-label="洛克人 Ｘ">洛克人 Ｘ</a>
+          <a href="index.html?game=X2" aria-label="洛克人 Ｘ２">Ｘ２</a>
+          <a href="index.html?game=X3" aria-label="洛克人 Ｘ３">Ｘ３</a>
+          <a href="index.html?game=X4" aria-label="洛克人 Ｘ４">Ｘ４</a>
+        </span>
+        <a href="../ninja/index.html">忍者喵 2</a>
       </nav>
       <div class="running" hidden>
         <button id="leave" aria-label="返回選關" title="返回選關"><svg><use href="#backIcon"/></svg></button>

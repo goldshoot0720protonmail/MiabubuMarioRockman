@@ -34,6 +34,7 @@ class RingMenu{
   setCampaign(){
     const $=id=>document.getElementById(id);
     $('cab').dataset.series=RingX?'x':'classic';
+    document.querySelector('nav a[href="index.html?game='+RingId+'"]')?.setAttribute('aria-current','page');
     $('number').textContent=RingId;
     $('subtitle').textContent=RingEpisode.title;
     $('tip').textContent=RingEpisode.hint;
