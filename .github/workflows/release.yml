@@ -12,7 +12,6 @@ on:
       tag:
         description: '要發佈的 tag（例如 desktop-1.0.0）'
         required: true
-        default: 'desktop-1.0.0'
 
 jobs:
   build:
@@ -21,12 +20,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # macos-14 的 arm64 runner 在部分帳號下不可用，改用 macos-13 並交叉發佈兩種架構。
-          - os: macos-13
+          - os: macos-15
             target: macos
             args: arm64
             artifact: MiabubuArcade-macOS-arm64.zip
-          - os: macos-13
+          - os: macos-15-intel
             target: macos
             args: x64
             artifact: MiabubuArcade-macOS-x64.zip
