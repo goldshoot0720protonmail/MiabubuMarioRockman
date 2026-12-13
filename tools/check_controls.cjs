@@ -50,6 +50,7 @@ async function checkInput(page, game) {
   await page.setViewportSize({width:390,height:844});
   await page.goto(new URL(game.url, base).href);
   await page.locator(game.start).click();
+  if (game.start === '#play') await page.locator('#story-skip').click();
   await page.evaluate(installPad);
   const right = page.locator('.touch [data-key="right"]');
   const pressed = () => right.evaluate(el => el.classList.contains('pressed'));
@@ -126,6 +127,7 @@ async function checkMenu(page) {
     assert.equal(await selected(), 'elec');
     await page.evaluate(() => { pressPad(0,true); pressPad(0,false); });
     assert.equal(await page.locator('#mission').textContent(), '電力人');
+    await page.locator('#story-skip').click();
     await page.keyboard.press('Escape');
     await page.locator('#return').click();
     assert.equal(await selected(), 'elec', '返回選關時應保留剛才的關卡');
@@ -149,6 +151,7 @@ async function checkDeferredStart(page, game) {
   await page.locator(game.start + ':enabled').waitFor({state:'attached'});
   assert(await page.locator(game.start).isVisible(), '圖片載入完成時，設定仍開著就應留在首頁');
   await page.keyboard.press('Escape');
+  if (game.start === '#play') await page.locator('#story-skip').click();
   await page.locator('#pause').waitFor({state:'visible'});
 }
 
@@ -159,6 +162,7 @@ async function checkResume(page, game) {
   const overlay = page.locator('#overlay');
   const changeFocus = type => page.evaluate(type => window.dispatchEvent(new Event(type)), type);
   await page.locator('#autoplay').check();
+  if (game.start === '#play') await page.locator('#story-skip').click();
   await overlay.waitFor({state:'hidden'});
   await changeFocus('blur');
   assert(await overlay.isVisible(), '遊戲失焦應暫停');
@@ -203,6 +207,7 @@ async function checkLayout(page, game) {
     await page.keyboard.press('Escape');
     await page.locator('#preferences').waitFor({state:'hidden'});
     await page.locator(game.start).click();
+    if (game.start === '#play') await page.locator('#story-skip').click();
     const controls = '#auto-scope, #autoplay, #quick-invincible, #full, #pause, #settings, .touch button, #weapons';
     await checkButtons(page, controls);
     if (height > width && width <= 760) {
@@ -248,6 +253,7 @@ async function checkPlayModes(page, game) {
   }, game.start === '#start');
   await guard.check();
   await auto.check();
+  if (game.start === '#play') await page.locator('#story-skip').click();
   await page.waitForFunction(() => window.activeGame?.mode === 'play');
   await checkButtons(page, '.rail #autoplay, .rail #quick-invincible');
   const damage = () => page.evaluate(() => {
@@ -278,6 +284,7 @@ async function checkPlayModes(page, game) {
 async function checkHud(page, game) {
   await page.goto(new URL(game.url, base).href);
   await page.locator(game.start).click();
+  if (game.start === '#play') await page.locator('#story-skip').click();
   const lives = page.locator('#lives');
   const before = await lives.textContent();
   await lives.evaluate(el => {

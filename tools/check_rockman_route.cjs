@@ -27,6 +27,7 @@ async function check(browser, shortcut, save) {
       ['剪刀人', '電力人', '冰凍人', '火焰人', '炸彈人', '力量人']);
     await page.locator('#autoplay').check();
     for (const [i, id] of missions.entries()) {
+      await page.locator('#story-skip').click();
       await page.waitForFunction(id => window.testGame?.mode === 'play' && window.testGame.level.id === id, id);
       assert.equal(await page.locator('#route-stops [data-state="done"]').count(), Math.min(i, 6));
       assert.equal(await page.locator('#route-stops [aria-current="step"]').count(), i < 6 ? 1 : 0);
@@ -37,6 +38,7 @@ async function check(browser, shortcut, save) {
         g.enter(g.level.rooms.length - 1, 32, 192);
         g.finishBoss(g.boss.type);
       });
+      await page.locator('#story-skip').click();
       await page.locator('#overlay').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#route-stops [data-state="done"]').count(), Math.min(i + 1, 6));
       // Cover both automatic advance and the victory dialog's next button.
@@ -72,6 +74,7 @@ async function checkSelected(browser, stage, scope, expected) {
     });
     await p.locator('#play').click();
     await p.locator('[data-stage="' + stage + '"]').click();
+    await p.locator('#story-skip').click();
     await p.locator('#pause').click();
     await p.getByRole('combobox', {name:'自動遊玩範圍'}).selectOption(scope);
     if (scope === 'series' && masters.includes(stage)) {
@@ -86,7 +89,10 @@ async function checkSelected(browser, stage, scope, expected) {
         currentGame.enter(currentGame.level.rooms.length - 1, 32, 192);
         currentGame.finishBoss(currentGame.boss.type);
       });
+      await p.clock.runFor(40);
+      await p.locator('#story-skip').click();
       await p.clock.runFor(1650);
+      if (await p.locator('#story').isVisible()) await p.locator('#story-skip').click();
     }
     await p.clock.runFor(1800);
     assert.deepEqual(await p.evaluate(() => startedStages), expected);

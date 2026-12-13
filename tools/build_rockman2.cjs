@@ -7,7 +7,7 @@ const read=name=>fs.readFileSync(path.resolve(dir,name),'utf8');
 const png=name=>'data:image/png;base64,'+fs.readFileSync(path.resolve(dir,name)).toString('base64');
 const images={};
 for(const asset of fs.readdirSync(dir)){
-  if(/^(?:worlds|fc[2-5]|earth|space|classic|guardians(?:[3-6]|X[2-4]?)?)\.png$/.test(asset))images[asset]=png(asset);
+  if(/^(?:worlds|story[2-5]|fc[2-5]|earth|space|classic|guardians(?:[3-6]|X[2-4]?)?)\.png$/.test(asset))images[asset]=png(asset);
 }
 const cast=vm.runInNewContext(read('../characters.js')+'\nArcadeCharacters.list');
 for(const hero of cast)for(const asset of [hero.portrait,hero.rockman])images['../'+asset]=png('../'+asset);
@@ -23,6 +23,7 @@ const html=read('index.html')
     if(!name.endsWith('pwa.js'))scripts.push(read(name));
     return '';
   })
+  .replace('<link rel="stylesheet" href="../arcade-story.css">',()=>'<style>\n'+read('../arcade-story.css')+'\n</style>')
   .replace('</body>',()=>scripts.map(s=>'<script>\n'+s+'\n</script>').join('\n')+'\n</body>');
 fs.mkdirSync(path.dirname(out),{recursive:true});
 fs.writeFileSync(out,html);

@@ -136,7 +136,7 @@
       shell.stats[type] = (shell.stats[type] || 0) + 1;
     };
 
-    const overlayOn = () => shown($('overlay'));
+    const overlayOn = () => shown($('overlay')) || shown($('story'));
     const inPlay = () => {
       if (overlayOn()) return false;
       if (game === 'mario') { const cover = $('cover'); return !!cover && cover.hidden; }
@@ -160,6 +160,7 @@
         shell.stats.activate++;
         return true;
       };
+      if (shown($('story'))) return click($('story-next'));
       if (overlayOn()) return click($('action')) || click($('resume'));
       if (game === 'mario') {
         if (!shown($('cover'))) return false;

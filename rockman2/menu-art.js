@@ -361,5 +361,5 @@ const RingMenuArt=(()=>{
     });
     text(c,m.buttons.indexOf(m.active)?'ZERO　近身連斬':'X　蓄力射擊',160,220,13,'#ffea7b');
   }
-  return {title,stages,players};
+  return {title,stages,players,type,text};
 })();

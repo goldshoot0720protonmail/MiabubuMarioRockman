@@ -27,12 +27,16 @@ async function check(browser){
   const click=selector=>page.locator(selector).click();
   const text=selector=>page.locator(selector).innerText();
   const state=()=>page.locator('#stages').getAttribute('data-view');
+  const skip=async()=>{
+    if(await page.locator('#story').count())await click('#story-skip');
+  };
   const win=async()=>{
     await page.evaluate(()=>{
       const game=currentRun;
       game.summon();game.boss.hp=1;
       game.shots.push({x:game.boss.x,y:game.boss.y,k:0,damage:2,r:6,hits:new Set(),vx:0,vy:0,age:0});
     });
+    await skip();
     await page.waitForSelector('#overlay:not([hidden])');
   };
   for(const [id,count] of Object.entries(lengths)){
@@ -59,6 +63,7 @@ async function check(browser){
     await page.waitForSelector('#screen:visible');
     assert.equal(await page.evaluate(()=>currentRun.zone.index),0);
     if(id==='X4')assert.equal(await page.evaluate(()=>currentRun.zero),true);
+    await skip();
     await key('p');assert.equal(await text('#heading'),'暫停遊戲');
     await click('#resume');await key('z');
     await page.waitForFunction(()=>currentRun.p.vy<0);
@@ -92,11 +97,12 @@ async function check(browser){
     assert.equal(await page.locator('#stages button[aria-disabled=true]').count(),0);
     await click('#play');
     assert.equal(await page.evaluate(()=>currentRun.zone.index),8);
+    await skip();
     await key('e');assert.equal(await page.evaluate(()=>currentRun.power),1);
     await click('#leave');await click('#password');
     await page.fill('#pass',await page.evaluate(()=>ringPassword(RingZones.slice(0,-1).map(z=>z.index))));
     await click('#restore .primary');await click('#play');
-    await win();assert.match(await text('#heading'),/全破/);
+    await skip();await win();assert.match(await text('#heading'),/全破/);
     await click('#resume');assert.equal(await state(),'title');
     assert.equal(await text('#progress'),count+' / '+count);
     console.log('PASS',id,'title, controls, password, fortress, ending');
@@ -108,10 +114,11 @@ async function check(browser){
   await page.waitForFunction(()=>document.getElementById('playerName').textContent==='背包白貓');
   assert.notEqual(await artHash(),oldHero,'換角時標題應重畫');
   await page.keyboard.press('Escape');
-  await click('#demo');
+  await click('#demo');await skip();
   assert.equal(await page.evaluate(()=>currentRun.zone.index),5);
   await click('#guard');
   await win();
+  await skip();
   await page.waitForFunction(()=>currentRun.zone.index===4&&currentRun.mode==='play');
   assert(await page.evaluate(()=>currentRun.invincible));
   await click('#guard');

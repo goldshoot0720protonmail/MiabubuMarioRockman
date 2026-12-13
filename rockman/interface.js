@@ -36,6 +36,16 @@
   const game=new RockGame(levels,notify,saved);
   const autoplay=new RockAutoPlayer(game);
   let auto=false,parkedPilot=null;
+  let opening=true;
+  const story=bindArcadeStory(screen,256,120,()=>auto,
+    (c,page,t)=>RockStory.paint(c,view,game.level.id,page.scene,t));
+  function tell(pages,after){
+    loop.stop();controls.clear();game.mode='story';sync();
+    story.play(pages,()=>{
+      game.mode=after;sync();
+      if(after==='play')loop.wake();
+    });
+  }
   // The save unlocks weapons and manual stages. This cursor tracks this run's victories.
   const scope=el('auto-scope');
   let clearedThisRun=null, selectedStage=null, missions=ROCK_MISSIONS;
@@ -49,7 +59,9 @@
   function openMenu(){if(auto)setAuto(false);planRoute(null);parkedPilot=null;controls.clear();loop.stop();game.mode='menu';sync();}
   function start(id,chosen=false){if(!view)return;
     if(!auto||chosen){planRoute(id);parkedPilot=null;if(auto)clearedThisRun=0;}
-    unlock();controls.clear();activity.cancel();if(!game.start(id))return;autoplay.reset(auto);nextNote=.15;beat=0;sync();loop.wake();}
+    unlock();controls.clear();activity.cancel();if(!game.start(id))return;autoplay.reset(auto);nextNote=.15;beat=0;
+    tell(RockStory.start(id,opening),'play');opening=false;
+  }
   function togglePause(){
     activity.cancel();
     if(game.mode==='paused'){game.mode='play';controls.clear();sync();loop.wake();}
@@ -276,6 +288,9 @@
       if(game.mode==='play')music(dt);
     },
     draw(){
+      if(game.mode==='clear'||game.mode==='ending'){
+        tell(RockStory.clear(game.level.id),game.mode);return;
+      }
       if(auto && game.mode==='play' && game.level.id==='elec' && missions===ROCK_MISSIONS && missions[clearedThisRun]==='wily1' && game.progress.magnet){
         start('wily1');return;
       }
@@ -294,7 +309,7 @@
   el('play').addEventListener('click',()=>requested&&game.unlocked(requested)?start(requested):openMenu());
   el('to-title').addEventListener('click',()=>{
     if(auto)setAuto(false);
-    game.mode='title';sync();el('play').focus({preventScroll:true});
+    opening=true;game.mode='title';sync();el('play').focus({preventScroll:true});
   });
   el('pause').addEventListener('click',togglePause);el('return').addEventListener('click',openMenu);
   el('resume').addEventListener('click',()=>{if(game.mode==='paused')togglePause();else if(game.mode==='over')start(game.level.id);
@@ -312,6 +327,7 @@
   const catalogue=ArcadeCharacters;
   async function stageArt(){
     const paths=levels.map(stage=>stage.background);
+    paths.push('assets/new/fc1.png');
     for(const name of ['cut-block','guts-block','cut-gate','ice-platform'])paths.push('level-data/'+name+'.png');
     return new Map(await Promise.all(paths.map(async path=>[path,await artwork.image(path)])));
   }

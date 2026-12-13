@@ -16,6 +16,18 @@
   let lobby;
   g.zero=RingId==='X4'&&!!data.zero;
   let view,automatic=false,advanceTimer,pending=false,series=[],resumeAfterSettings=false,loadingToken=0;
+  let opening=true;
+  const story=RingX?null:bindArcadeStory(screen,320,120,()=>automatic,
+    (c,page,t)=>RingStory.paint(c,view.art,g.zone,page.scene,t));
+  function tell(pages,after){
+    loop.stop();controls.clear();controls.setEnabled(false);
+    g.mode='story';$('pause').hidden=true;$('overlay').hidden=true;
+    $('power').disabled=true;
+    story.play(pages,()=>{
+      $('power').disabled=false;
+      after();
+    });
+  }
   const controls=bindArcadeInput({game:g,screen,tapFrames:13,shortMoveFrames:7,keys:{
     ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right',
     KeyC:'run',KeyZ:'jump',Space:'jump',KeyK:'jump',KeyX:'fire',KeyJ:'fire',ShiftLeft:'next',ShiftRight:'next',KeyE:'next',KeyQ:'prev'
@@ -70,7 +82,10 @@
     cab.classList.add('playing');
     menu.hidden=true;$('arena').hidden=false;document.querySelector('.running').hidden=false;
     cab.scrollTop=0;window.scrollTo(0,0);
-    run();
+    if(story){
+      tell(RingStory.start(z,opening),run);
+      opening=false;
+    }else run();
   }
   function run(){
     g.mode='play';$('pilot').disabled=false;
@@ -79,6 +94,7 @@
     view.draw(g);loop.wake();
   }
   function toMenu(){
+    story?.stop();$('power').disabled=false;
     cancelAdvance();loop.stop();controls.clear();controls.setEnabled(false);
     const target=g.mode==='clear'?first():g.zone;
     g.mode='menu';updateAuto(false);
@@ -91,13 +107,24 @@
     controls.clear();controls.setEnabled(false);loop.stop();
     const z=g.zone;
     $('pilot').disabled=g.mode!=='paused';
+    if(g.mode==='clear'){
+      const prev=data[z.id];
+      data[z.id]={clear:true,stars:Math.max(prev?.stars||0,g.stars.size),best:Math.min(prev?.best||Infinity,g.time)};
+      save();
+      if(story){
+        const openedGate=z.index<8&&!prev?.clear&&open(RingZones[8]);
+        tell(RingStory.clear(z,openedGate),()=>{g.mode='clear';showResult();});
+        return;
+      }
+    }
+    showResult();
+  }
+  function showResult(){
+    const z=g.zone;
     let heading,detail,action;
     if(g.mode==='paused'){
       heading='暫停遊戲';detail=z.name+'  ·  '+z.boss+'\n'+(z.weak>=0?'弱點能力  ·  '+RingZones[z.weak].power:'閃過守衛連續攻勢，救回星環！');action='繼續遊戲';
     }else if(g.mode==='clear'){
-      const prev=data[z.id];
-      data[z.id]={clear:true,stars:Math.max(prev?.stars||0,g.stars.size),best:Math.min(prev?.best||Infinity,g.time)};
-      save();
       heading=z.final?RingEpisode.title+'　全破！':'擊敗'+z.boss+'！';
       detail=(z.final?RingEpisode.ending:z.index>=8?'開放  ·  '+RingZones[z.index+1].name:'獲得能力  ·  '+z.power)+'\n★ '+g.stars.size+' / 3　·　'+g.time.toFixed(1)+' 秒';
       action=z.final?'回到標題':'下一關';
@@ -127,7 +154,7 @@
     if(g.mode==='paused')run();
     else if(g.mode==='lost'){g.spawn();run();}
     else if(g.mode==='clear'){
-      if(g.zone.final){toMenu();lobby.show('title');return;}
+      if(g.zone.final){opening=true;toMenu();lobby.show('title');return;}
       const next=series.shift()||first();
       start(next,automatic,true);
     }else if(g.mode==='over')start(g.zone,automatic);
@@ -238,11 +265,12 @@
     if(g.mode==='menu')lobby?.draw();
     else view.draw(g);
   }
-  const [worlds,guardians,classic]=await Promise.all([
+  const [worlds,guardians,classic,cinema]=await Promise.all([
     ringArt(RingEpisode.world+'.png'),ringArt('guardians'+(RingId==='2'?'':RingId)+'.png'),
-    RingId==='2'?ringArt('classic.png'):null
+    RingId==='2'?ringArt('classic.png'):null,
+    RingEpisode.world.startsWith('fc')?ringArt('story'+RingId+'.png'):null
   ]);
-  view=new RingView(screen,{worlds,guardians,classic});
+  view=new RingView(screen,{worlds,guardians,classic,story:cinema});
   for(const character of ArcadeCharacters.list){
     const b=document.createElement('button');
     b.type='button';b.title=character.name;

@@ -135,7 +135,10 @@ class RockView {
   roomArt(game,g){
     const c=this.ctx;
     const sheet=this.art.get(g.level.background), painted=sheet?.complete && sheet.naturalWidth>0;
-    if(painted){
+    if(g.room.boss==='machine'){
+      this.rect(0,0,256,240,'#000');
+      for(let x=0;x<256;x+=64)c.drawImage(this.art.get('assets/new/fc1.png'),96,624,64,40,x,192,64,48);
+    }else if(painted){
       const cols=Math.floor(sheet.naturalWidth/256);
       c.drawImage(sheet,(g.roomIndex%cols)*256,Math.floor(g.roomIndex/cols)*240,256,240,0,0,256,240);
     }else this.backdrop(g);
@@ -167,6 +170,7 @@ class RockView {
     }
     const shutter=this.art.get('level-data/cut-gate.png');
     for(const gate of g.gates){
+      if(g.room.boss==='machine')continue;
       const raised=Math.min(gate.h,Math.round(gate.opening/4)*4),height=gate.h-raised;
       if(!height)continue;
       if(g.level.id==='cut' && shutter?.naturalWidth){
@@ -227,7 +231,14 @@ class RockView {
     for(const e of g.enemies){this.robot(e.type+(f%2),e.x,e.y,e.w,e.h,e.face<0,e.hurt>0||e.frozen>0);}
     const b=g.boss;
     if(b){
-      if(b.type==='copy')this.character({...b,invul:b.hurt},b.ground?1+(f%2):3,game.weapon,true,g.level.id);
+      if(b.type==='machine'){
+        // Both forms share the same cockpit anchor and the existing combat hitboxes.
+        c.save();
+        if(b.hurt>0&&f%2)c.filter='brightness(1.6)';
+        c.drawImage(this.art.get('assets/new/fc1.png'),104*b.phase,448,104,112,
+          Math.min(174,Math.round(b.x)-12),Math.min(104,Math.round(b.y)-32),82,88);
+        c.restore();
+      }else if(b.type==='copy')this.character({...b,invul:b.hurt},b.ground?1+(f%2):3,game.weapon,true,g.level.id);
       else{
         c.save();if(b.type==='devil'&&b.build!==undefined){c.beginPath();c.rect(b.x,b.y+b.h*(1-b.build),b.w,b.h*b.build);c.clip();}
         const sprite=rockBossForm(b);
@@ -260,7 +271,14 @@ class RockView {
       this.character({...p,x:heroX,y:heroY},frame,g.weapon,false,g.level.id);
     }
     const b=g.boss;
-    if(b){
+    if(b?.type==='machine'){
+      c.fillStyle='white';c.textAlign='center';c.font='bold 11px monospace';
+      c.fillText(String(g.score).padStart(7,'0'),128,23);
+      for(let i=0;i<28;i++){
+        if(b.hp>i)this.rect(17,79-2*i,6,1,'#ff6227');
+        if(p.hp>i)this.rect(25,79-2*i,6,1,'#fff2b0');
+      }
+    }else if(b){
       this.rect(241,9,9,59,'#0c1721');this.rect(243,11,5,55,'#344754');
       const amount=rockBossHealth(b);
       for(let i=0;i<amount;i++)this.rect(243,65-i*2,5,1,'#ffb362');

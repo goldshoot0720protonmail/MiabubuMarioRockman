@@ -1,0 +1,43 @@
+#story[hidden] { display: none; }
+#story {
+  position: absolute; inset: 0; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-rows: minmax(0,1fr) auto auto;
+  container-type: size; background: #020614; color: white;
+  text-align: left; font-family: "PingFang TC","Microsoft JhengHei",sans-serif;
+}
+#story canvas {
+  position: static; width: 100%; height: 100%; min-height: 0; min-width: 0;
+  display: block; image-rendering: pixelated; object-fit: contain;
+  background: #000; cursor: pointer;
+}
+#story .story-copy {
+  border-top: max(2px,.55cqh) solid #68dbff;
+  padding: 2.2cqh 5cqw 0; cursor: pointer; background: #040b21;
+  box-shadow: inset 0 .65cqh #18448e;
+}
+#story .story-speaker, #story .story-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: clamp(12px,min(3.1cqw,4.2cqh),30px); font-weight: 800; line-height: 1.4;
+}
+#story strong { color: #ffdb57; letter-spacing: .08em; }
+#story .story-speaker span { color: #84dfff; font-size: .87em; }
+#story p {
+  font: 700 clamp(13px,min(3.7cqw,4.65cqh),34px)/1.43 "PingFang TC","Microsoft JhengHei",sans-serif;
+  margin: 1cqh 0 0; min-height: 2.86em; overflow-wrap: anywhere;
+}
+#story .story-actions {
+  padding: .6cqh 4cqw 1.6cqh; background: #040b21; color: #afc1e0;
+  font: 700 clamp(11px,min(2.8cqw,3.25cqh),23px)/1.25 monospace;
+}
+#story button {
+  min-height: min(32px,14cqh); font: inherit; padding: 1cqh 1cqw;
+  color: inherit; background: transparent; box-shadow: none; border: 0;
+  border-radius: 0; cursor: pointer;
+}
+#story #story-next { color: #ffdf68; }
+#story button:is(:hover,:focus-visible) { outline: 2px solid #74e8ff; background: #132958; }
+@container (height < 255px) {
+  #story .story-copy { padding-top: 1.3cqh; }
+  #story p { min-height: 0; margin: 0; line-height: 1.25; }
+  #story .story-actions { padding-block: .5cqh; }
+}

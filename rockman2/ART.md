@@ -32,6 +32,29 @@ node tools/fc/extract.cjs 5 "/path/to/episode5.mp4"
 
 原片尺寸為 1234 × 1080，幀率為 60 fps。腳本以每秒 15 個取樣點定位畫格，使用最近鄰取樣轉成 256 × 224 的可見區域，再從各畫格的常見顏色建立調色盤。各關從乾淨區塊重組背景與地形，避開遮擋和狀態列。剪輯時序或畫面邊界不同的影片需要重新標記取樣位置。
 
+## 劇情畫面
+
+[一代台詞與繪圖](../rockman/story.js)和[二至六代台詞與繪圖](story.js)配合本作的角色、關卡與能力編寫。繁中對話是為遊戲新寫的內容。登場橫幅上的 CLEAR POINTS 沿用影片當時的數字，實際戰鬥分數由遊戲計算。
+
+| 篇章 | 圖片與取樣位置 |
+| --- | --- |
+| [一代](../rockman/assets/new/fc1.png) | 六位頭目登場、17:48 威利登場、17:56 飛碟、28:58 和 29:13 兩個機甲階段、29:33 投降、29:59 山路、31:26 返家 |
+| [二代](story2.png) | 00:37 夜景、42:35 草地 |
+| [三代](story3.png) | 51:04 研究所、52:04 樹下。將研究所片段用於開場通訊 |
+| [四代](story4.png) | 00:37 月夜、54:54 列車 |
+| [五代](story5.png) | 00:07 剪影、49:36 荒野 |
+| 六代 | 用專案的 [earth.png](earth.png) 和 [guardians6.png](guardians6.png) 繪製世界大賽與返家路程 |
+
+使用 [cinema.cjs](../tools/fc/cinema.cjs) 從對應影片重建一至五代劇情圖集。第二個參數是本機檔案路徑。小型精靈保留低頻顏色，避免壓色時失去頭目身上的亮部。
+
+```sh
+node tools/fc/cinema.cjs 1 "/path/to/episode1.mp4"
+node tools/fc/cinema.cjs 2 "/path/to/episode2.mp4"
+node tools/fc/cinema.cjs 3 "/path/to/episode3.mp4"
+node tools/fc/cinema.cjs 4 "/path/to/episode4.mp4"
+node tools/fc/cinema.cjs 5 "/path/to/episode5.mp4"
+```
+
 ## 章節參考
 
 2～6 的建議挑戰順序參考影片章節。[二代](https://www.youtube.com/watch?v=NvCiNkcBYts)、[三代](https://www.youtube.com/watch?v=BxRR-SlLPfA)、[四代](https://www.youtube.com/watch?v=9XDMjfsIpic)、[五代](https://www.youtube.com/watch?v=xtvyB6ZuWwE)、[六代](https://www.youtube.com/watch?v=EPU-kBTX9FY)。
