@@ -26,7 +26,7 @@ class RingGame {
   spawn(){
     this.map=ringMap(this.zone);
     const {arena,checkpoint}=this.map;
-    const start=[{x:72,y:296},checkpoint,{x:arena+70,y:296}][this.savePoint];
+    const start=[{x:72,y:this.map.path[0].y},checkpoint,{x:arena+70,y:296}][this.savePoint];
     this.p={x:start.x,y:start.y,vx:0,vy:0,hp:this.maxHp,face:1,iframes:1,energy:100,cool:0,
       dash:0,recover:0,airDash:true,fuel:1,charge:0,assist:0,slash:0,wall:0,
       jumps:2,buffer:0,coyote:0,flash:0,shield:0,floor:this.map.path.find(a=>ringOn(a,start.x))};

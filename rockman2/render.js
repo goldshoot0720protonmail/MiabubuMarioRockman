@@ -22,6 +22,7 @@ class RingView{
   constructor(canvas,art){
     this.c=canvas.getContext('2d',{alpha:false});
     this.art=art;
+    this.fc=RingEpisode.world.startsWith('fc');
   }
   rect(x,y,w,h,color){
     this.c.fillStyle=color;this.c.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));
@@ -40,34 +41,41 @@ class RingView{
     const c=this.c;
     c.fillStyle=color;c.font='900 '+size+'px "PingFang TC", system-ui, sans-serif';c.textAlign=align;c.fillText(text,x,y);
   }
-  backdrop(g){
-    const c=this.c,z=g.zone,n=z.scene,t=g.time;
-    const mill=RingId==='2'&&z.index===5;
-    const img=mill?this.art.factory:this.art.worlds,w=img.width/3,h=img.height/3;
-    const tile=mill?3:n;
+  // A row contains the approach and the arena. Pan the distant scenery
+  // independently, reflecting at the edges to keep the sky continuous.
+  fcBackdrop(g){
+    const c=this.c,atlas=this.art.worlds,sy=g.zone.index*192;
+    const scroll=Math.floor(g.cam*.18);
+    const split=Math.round(g.map.sceneChange-g.cam);
     c.imageSmoothingEnabled=false;
-    c.drawImage(img,tile%3*w+3,Math.floor(tile/3)*h+3,w-6,h-6,-g.cam/g.map.arena*85,-9,730,402);
+    for(const side of [0,1]){
+      const start=side?Math.max(0,split):0,end=side?640:Math.min(640,split);
+      if(start>=end)continue;
+      c.save();c.beginPath();c.rect(start,0,end-start,360);c.clip();
+      for(let i=Math.floor(scroll/640);i*640-scroll<640;i++){
+        c.save();
+        c.translate(i*640-scroll+(i%2?640:0),0);
+        if(i%2)c.scale(-1,1);
+        c.drawImage(atlas,side*256,sy,256,144,0,0,640,360);
+        c.restore();
+      }
+      c.restore();
+    }
+    const entry=Math.round(g.map.arena-g.cam);
+    if(entry<640)c.drawImage(atlas,256,sy,256,144,entry,0,640,360);
+    const shade=c.createLinearGradient(0,0,0,360);
+    shade.addColorStop(0,'#04081e52');shade.addColorStop(.55,'#050a2145');shade.addColorStop(1,'#030523aa');
+    this.rect(0,0,640,360,shade);
+  }
+  backdrop(g){
+    if(this.fc)return this.fcBackdrop(g);
+    const c=this.c,z=g.zone,n=z.scene,t=g.time;
+    const img=this.art.worlds,w=img.width/3,h=img.height/3;
+    c.imageSmoothingEnabled=false;
+    c.drawImage(img,n%3*w+3,Math.floor(n/3)*h+3,w-6,h-6,-g.cam/g.map.arena*85,-9,730,402);
     const shade=c.createLinearGradient(0,0,0,360);
     shade.addColorStop(0,'#020e3433');shade.addColorStop(.5,'#06153805');shade.addColorStop(1,'#070f324d');
     this.rect(0,0,640,360,shade);
-    if(mill){
-      this.rect(0,0,640,360,'#220e2a6b');
-      const scroll=g.cam*.56;
-      for(let i=Math.floor(scroll/206);i*206-scroll<760;i++){
-        c.save();c.translate(i*206-scroll,i%2?136:247);c.rotate(t*(i%2?.42:-.42));
-        c.globalAlpha=.78;
-        for(let j=0;j<12;j++){
-          c.rotate(Math.PI/6);
-          this.rect(-12,-92,24,30,'#43213d');this.rect(-9,-89,18,29,'#ce4a38');
-          if(j%2)this.rect(-8,-71,16,140,'#d26a45');
-        }
-        for(const [r,color] of [[69,'#452843'],[61,'#dd5838'],[49,'#f6a34f'],[23,'#452843']]){
-          c.lineWidth=10;c.strokeStyle=color;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();
-        }
-        this.circle(0,0,18,'#b14537');this.circle(0,0,8,'#281d39');
-        c.restore();
-      }
-    }
     // Mid-ground towers and suspended guide cables move independently of the horizon.
     const shift=Math.floor(g.cam*.34);
     for(let i=Math.floor(shift/310);i*310-shift<680;i++){
@@ -88,10 +96,29 @@ class RingView{
       this.rect(x,y,j%3===0?3:1.5,2,n===1?'#ffcc61':'#fffaffad');
     }
   }
-  platform(f,color,t){
+  fcPlatform(g,f,y,floating){
+    const c=this.c,atlas=this.art.worlds;
+    const sx=f.x>=g.map.sceneChange?256:0,sy=g.zone.index*192+144;
+    if(RingId==='2'&&!sx&&g.zone.index<=1)floating=true;
+    const depth=floating?24:Math.max(32,370-y);
+    c.save();
+    c.beginPath();c.rect(f.x,y,f.w,depth);c.clip();
+    for(let x=f.x;x<f.x+f.w;x+=512){
+      c.drawImage(atlas,sx,sy,256,16,x,y,512,32);
+      for(let dy=32;dy<depth;dy+=64)c.drawImage(atlas,sx,sy+16,256,32,x,y+dy,512,64);
+    }
+    this.rect(f.x,y,f.w,2,'#fffbd4b3');
+    this.rect(f.x,y+2,2,depth,'#fffcd953');
+    this.rect(f.x+f.w-3,y+2,3,depth,'#05081c88');
+    if(floating)this.rect(f.x,y+depth-3,f.w,3,'#060819');
+    c.restore();
+  }
+  platform(f,color,t,g){
     const c=this.c,{x,w}=f,y=Math.round(f.y),floating=f.thin||f.kind==='m'||f.kind==='v';
     const dark='#08152e';
-    if(!floating){
+    if(this.fc){
+      this.fcPlatform(g,f,y,floating);
+    }else if(!floating){
       const depth=Math.max(190,360-y);
       this.rect(x+9,y+8,w-18,depth,dark);
       for(let u=x+14;u<x+w-18;u+=46){
@@ -110,13 +137,15 @@ class RingView{
         this.poly([x+dx+4,y+25,x+dx+12,y+25,x+dx+8,y+34+Math.sin(t*36)*3],'#80ffffbc');
       }
     }
-    this.rect(x,y,w,19,dark);this.rect(x+2,y+2,w-4,6,color);
-    this.rect(x+2,y+1,w-4,2,'#e2ffff');this.rect(x+3,y+10,w-6,6,'#3a5274');
-    for(let u=x+17;u<x+w-13;u+=34){
-      this.poly([u,y+2,u+5,y+2,u,y+8,u-5,y+8],'#0b1b3755');
-      this.rect(u+4,y+12,9,2,dark);
+    if(!this.fc){
+      this.rect(x,y,w,19,dark);this.rect(x+2,y+2,w-4,6,color);
+      this.rect(x+2,y+1,w-4,2,'#e2ffff');this.rect(x+3,y+10,w-6,6,'#3a5274');
+      for(let u=x+17;u<x+w-13;u+=34){
+        this.poly([u,y+2,u+5,y+2,u,y+8,u-5,y+8],'#0b1b3755');
+        this.rect(u+4,y+12,9,2,dark);
+      }
+      for(const u of [x+3,x+w-12]){this.rect(u,y+9,9,9,'#7e9db5');this.rect(u+3,y+12,3,3,dark);}
     }
-    for(const u of [x+3,x+w-12]){this.rect(u,y+9,9,9,'#7e9db5');this.rect(u+3,y+12,3,3,dark);}
     if(f.belt){
       const step=Math.sign(f.belt);
       this.rect(x+4,y+2,w-8,14,'#261e35');
@@ -233,7 +262,7 @@ class RingView{
     c.save();c.translate(-Math.round(g.cam),Math.round(g.shake*12*Math.sin(t*122)));
     for(const f of g.map.platforms){
       if(f.x+f.w<g.cam-20||f.x>g.cam+660)continue;
-      this.platform(f,z.color,t);
+      this.platform(f,z.color,t,g);
     }
     for(const trap of g.map.traps){
       const {x,y}=trap;
@@ -262,10 +291,12 @@ class RingView{
     this.rect(marker.x,marker.y-72,4,72,'#13203e');
     this.poly([marker.x+4,marker.y-72,marker.x+39,marker.y-61,marker.x+4,marker.y-48],g.savePoint?'#50ffba':'#ffcc29');
     if(g.cam<300){
+      c.save();c.translate(0,g.map.path[0].y-296);
       for(const x of [181,196,211]){
         this.poly([x,239,x+8,239,x+19,250,x+8,261,x,261,x+10,250],'#082546');
         this.poly([x+2,240,x+7,240,x+17,250,x+7,260,x+2,260,x+12,250],'#ffe360');
       }
+      c.restore();
     }
     for(const d of g.map.drops){
       if(d.taken||g.stars.has(d.x)||Math.abs(d.x-g.cam-320)>360)continue;

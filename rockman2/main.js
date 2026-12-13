@@ -238,12 +238,11 @@
     if(g.mode==='menu')lobby?.draw();
     else view.draw(g);
   }
-  const [worlds,guardians,classic,factory]=await Promise.all([
+  const [worlds,guardians,classic]=await Promise.all([
     ringArt(RingEpisode.world+'.png'),ringArt('guardians'+(RingId==='2'?'':RingId)+'.png'),
-    RingId==='2'?ringArt('classic.png'):null,
-    RingId==='2'?ringArt('earth.png'):null
+    RingId==='2'?ringArt('classic.png'):null
   ]);
-  view=new RingView(screen,{worlds,guardians,classic,factory});
+  view=new RingView(screen,{worlds,guardians,classic});
   for(const character of ArcadeCharacters.list){
     const b=document.createElement('button');
     b.type='button';b.title=character.name;

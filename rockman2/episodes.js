@@ -4,7 +4,7 @@
 // Each guardian pilots its own mech. A victory unlocks the corresponding skill slot.
 const RingEditions={
   2:{
-    title:'星環救援',world:'worlds',skill:'雙重跳躍',hint:'空中再跳一次可收集星星。走到梯子前按 ↑ 攀爬，黃燈亮起時跳過光柱。',
+    title:'星環救援',world:'fc2',skill:'雙重跳躍',hint:'空中再跳一次可收集星星。走到梯子前按 ↑ 攀爬，黃燈亮起時跳過光柱。',
     bosses:'泡泡人 空氣人 快速人 熱力人 木頭人 金屬人 閃光人 衝撞人',
     names:'珊瑚井 雲端航港 赤色快線 熔岩回廊 螢光林地 齒輪工場 極夜稜鏡 雷電高塔',
     powers:'波紋泡沫 風翼連射 疾速迴旋 熔核爆裂 森林屏障 合金穿透 閃光追蹤 星火散射',
@@ -12,7 +12,7 @@ const RingEditions={
     ending:'雲海上方，八座星站重新接通。喵布布乘著第一列快車回家。'
   },
   3:{
-    title:'荒星密令',world:'earth',skill:'滑壘',hint:'在地面按 C 滑壘，短暫避開敵人的攻擊。',
+    title:'荒星密令',world:'fc3',skill:'滑壘',hint:'在地面按 C 滑壘，短暫避開敵人的攻擊。',
     bosses:'火花人 蛇人 針刺人 堅硬人 陀螺人 雙子人 磁力人 暗影人',
     names:'火花車間 蛇紋雨林 針葉棧道 鋼岩山谷 旋轉碼頭 雙影海窟 磁極冰原 夜櫻神社',
     powers:'火花散射 蛇行波 刺針連射 硬殼爆裂 旋風屏障 雙影穿透 磁力追蹤 暗影回刃',
@@ -21,7 +21,7 @@ const RingEditions={
     ending:'荒星傳來最後一封密電。失聯的探索隊全員平安。'
   },
   4:{
-    title:'深海曙光',world:'earth',skill:'蓄力',hint:'按住 X 連射集氣，光環亮起時放開，發出穿透光束。C 可滑壘。',
+    title:'深海曙光',world:'fc4',skill:'蓄力',hint:'按住 X 連射集氣，光環亮起時放開，發出穿透光束。C 可滑壘。',
     bosses:'圓環人 潛水人 骷髏人 法老人 燈泡人 蟾蜍人 鑽頭人 灰塵人',
     names:'光輪工廠 深海航道 白骨冰川 沙海遺跡 晨光樹海 暴雨海岸 掘進竹林 廢棄神社',
     powers:'圓環迴旋 潛流追蹤 白骨屏障 烈日爆發 光束連射 落雨波紋 地鑽穿透 塵埃散射',

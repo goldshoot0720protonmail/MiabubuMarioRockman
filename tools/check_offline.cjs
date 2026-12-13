@@ -6,7 +6,7 @@ const base = new URL((process.env.ARCADE_URL || 'http://127.0.0.1:8000').replace
 const games = [
   {path:'', stage:'2-1', start:'#start'},
   {path:'rockman/', stage:'elec', start:'#play'},
-  {path:'rockman2/', edition:'X', start:'#play'},
+  ...['2','3','4','X'].map(edition=>({path:'rockman2/',edition,start:'#play'})),
   {path:'ninja/', start:'#play'}
 ];
 
@@ -61,7 +61,7 @@ async function firstVisit(browser, {path, stage, edition, start}) {
       assert.equal(page.url(), new URL(path + (edition ? query : ''), base).href);
     }
     assert.deepEqual(errors, []);
-    console.log('PASS  首次載入後離線開啟、進入關卡及暫停', path || '/');
+    console.log('PASS  首次載入後離線開啟、進入關卡及暫停', path || '/', edition || '');
   } finally {
     await context.close();
   }

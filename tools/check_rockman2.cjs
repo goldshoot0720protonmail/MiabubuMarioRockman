@@ -60,6 +60,17 @@ function checkStarRing(game,zones){
   assert.equal(new Set(zones.map(z=>z.route.join(' '))).size,14);
   for(const z of zones){
     game.start(z.index,zones.slice(0,z.index).map(a=>a.index));
+    const {path:floor,arena,sceneChange}=game.map;
+    assert.equal(arena,z.route.length*512);
+    assert.equal(game.p.y,game.p.floor.y);
+    assert.equal(floor.filter(f=>f.exit).length,z.route.length);
+    for(const f of floor){
+      assert.equal(f.x%32,0);
+      assert.equal(f.w%32,0);
+      assert.equal((f.base-8)%24,0);
+      if(f.exit==='up')assert(f.ladder&&f.ladder.landing.y<f.y);
+    }
+    assert.equal(sceneChange<arena,[0,7].includes(z.index));
     game.savePoint=1;
     game.spawn();
     assert.equal(game.p.x,game.map.checkpoint.x);
@@ -105,6 +116,14 @@ for(const id of ['2','3','4','5','6','X','X2','X3','X4']){
   assert.equal(RingId,id);
   assert.equal(new Set(RingOrder).size,RingZones.length);
   assert.equal(new Set(RingZones.slice(0,8).map(z=>z.effect)).size,8);
+  if(['2','3','4'].includes(id)){
+    const atlas=fs.readFileSync(path.join(__dirname,'../rockman2/fc'+id+'.png'));
+    assert.equal(atlas.readUInt32BE(16),512);
+    assert.equal(atlas.readUInt32BE(20),192*RingZones.length);
+    const scenes=require('./fc/scenes'+id+'.cjs');
+    assert.equal(scenes.length,RingZones.length);
+    assert(scenes.every(pair=>pair.length===2));
+  }
   const game=new RingGame();
   assert.equal(game.start(8,[]),false,'Final stage must be locked');
   assert.equal(game.start(9,[0,1,2,3,4,5,6,7]),false,'Gate sequence');

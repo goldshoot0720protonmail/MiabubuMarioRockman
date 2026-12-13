@@ -4,11 +4,35 @@
 
 標題、選關、X4 模式選擇都由 [menu-art.js](menu-art.js) 即時繪製。像素字、星空、城市、行星、地圖和金屬外框由程式生成。標題和模式選擇會跟著設定中的角色更新。各關使用戰鬥中的機甲圖集，保留原本的關卡編號與進度密碼。
 
-## 影片
+## FC 影片場景
+
+二至四代使用提供的三部 FC 通關影片取樣。每代一張 PNG，橫向左半為一般路段，右半為頭目場景。每列一關，由上至下採用遊戲選關編號，八位頭目之後接續追加關卡。三代的回聲關依場景比對，對應各自的夜間或改造配置。
+
+| 篇章 | 影片長度 | 關卡 | 圖集 | 取樣時間與區域 |
+| --- | --- | ---: | --- | --- |
+| 星環救援 | 44 分 33 秒 | 14 | [fc2.png](fc2.png) | [二代](../tools/fc/scenes2.cjs) |
+| 荒星密令 | 54 分 22 秒 | 19 | [fc3.png](fc3.png) | [三代](../tools/fc/scenes3.cjs) |
+| 深海曙光 | 56 分 52 秒 | 16 | [fc4.png](fc4.png) | [四代](../tools/fc/scenes4.cjs) |
+
+每格為 256 × 192 像素。前 144 列是遠景，接著 16 列是可踩表面，最後 32 列是向下重複的地基。[繪圖程式](render.js) 讓遠景緩慢捲動，依實際碰撞平台寬度剪裁地形。二代泡泡人下水後和衝撞人爬到夜空後會切換場景。遊戲沿用喵布布角色、機甲和音效。
+
+[二代地形](zones.js) 依影片中可見的落腳點與換房順序，編成 14 關共 250 個房間段落。以 16 欄、15 列表示平台高度與缺口，將上下換房展開為寬螢幕路線的梯子與高低差。畫面未顯示的碰撞、路線分支和敵人配置由本作補足。保留雙跳、三顆星和中繼站。這是依畫面改編的資料，沒有讀取 NES ROM 或匯入原始碰撞表。三、四代只更換場景，沿用原有關卡路線。
+
+### 從本機影片重建
+
+使用 Node.js 和 FFmpeg，在專案根目錄執行下列命令，將路徑換成對應的原始影片。遠端倉庫不包含影片或音軌。
+
+```sh
+node tools/fc/extract.cjs 2 "/path/to/episode2.mp4"
+node tools/fc/extract.cjs 3 "/path/to/episode3.mp4"
+node tools/fc/extract.cjs 4 "/path/to/episode4.mp4"
+```
+
+原片尺寸為 1234 × 1080，幀率為 60 fps。腳本以每秒 15 個取樣點定位畫格，使用最近鄰取樣轉成 256 × 224 的可見區域，再從各畫格的常見顏色建立調色盤。各關從乾淨區塊重組背景與地形，避開遮擋和狀態列。剪輯時序或畫面邊界不同的影片需要重新標記取樣位置。
+
+## 章節參考
 
 2～6 的建議挑戰順序參考影片章節。[二代](https://www.youtube.com/watch?v=NvCiNkcBYts)、[三代](https://www.youtube.com/watch?v=BxRR-SlLPfA)、[四代](https://www.youtube.com/watch?v=9XDMjfsIpic)、[五代](https://www.youtube.com/watch?v=xtvyB6ZuWwE)、[六代](https://www.youtube.com/watch?v=EPU-kBTX9FY)。
-
-二代《星環救援》的 14 條路線在 [zones.js](zones.js) 分關編排。影片章節中，雷電高塔對應的第六站與城堡第四段到頭目戰前各約 170 秒，城堡最後一段只有 32 秒。遊戲用多段爬梯、機關接力和短程決戰呈現這些長短差異，保留二段跳和每關三顆星的玩法。
 
 X 系列的選單布局參考使用者提供的畫面。遊戲不顯示原作截圖。對照連結為 [X](https://www.youtube.com/watch?v=uYBtawJRDug)、[X2 截圖所示網址](https://www.youtube.com/watch?v=4HW4scbQZXg)、[X3](https://www.youtube.com/watch?v=1GAIZ-woRvY)、[X4](https://www.youtube.com/watch?v=MuspQDD77bY)。遊戲沒有載入影片或影片音軌。
 

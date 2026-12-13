@@ -44,6 +44,12 @@ function ringPilot(game){
     const landing=map.path.find(a=>a.x+a.w>p.x+20);
     if(!landing)return keys;
     const height=landing.kind==='m'?landing.base-29:landing.y;
+    // A high ledge can already be overhead at the first jump's apex.
+    if(RingId==='2'&&p.jumps===1&&p.vy>=0&&p.y>height){
+      keys.jumpPressed=true;
+      if(p.x>=landing.x+18)keys.right=false;
+      return keys;
+    }
     const t=(p.vy+Math.sqrt(Math.max(0,p.vy*p.vy+2*g*(height-p.y))))/g;
     const end=p.x+216*t;
     if(p.jumps===1 && p.vy>=0 && (end<landing.x+14 || p.y>height-12 && p.x<landing.x))keys.jumpPressed=true;
