@@ -6,7 +6,7 @@ const path=require('node:path');
 const {spawnSync}=require('node:child_process');
 const assert=require('node:assert/strict');
 const [episode,source]=process.argv.slice(2);
-assert(/^[234]$/.test(episode)&&source,'Expected episode and local video file');
+assert(/^[2-5]$/.test(episode)&&source,'Expected episode and local video file');
 const scenes=require('./scenes'+episode+'.cjs');
 const width=256, height=224, bytes=width*height*3;
 const frames=[...new Set(scenes.flat(2).map(([time])=>Math.round(time*15)))].sort((a,b)=>a-b);

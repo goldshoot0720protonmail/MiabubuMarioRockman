@@ -116,7 +116,7 @@ for(const id of ['2','3','4','5','6','X','X2','X3','X4']){
   assert.equal(RingId,id);
   assert.equal(new Set(RingOrder).size,RingZones.length);
   assert.equal(new Set(RingZones.slice(0,8).map(z=>z.effect)).size,8);
-  if(['2','3','4'].includes(id)){
+  if(['2','3','4','5'].includes(id)){
     const atlas=fs.readFileSync(path.join(__dirname,'../rockman2/fc'+id+'.png'));
     assert.equal(atlas.readUInt32BE(16),512);
     assert.equal(atlas.readUInt32BE(20),192*RingZones.length);

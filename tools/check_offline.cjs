@@ -6,7 +6,7 @@ const base = new URL((process.env.ARCADE_URL || 'http://127.0.0.1:8000').replace
 const games = [
   {path:'', stage:'2-1', start:'#start'},
   {path:'rockman/', stage:'elec', start:'#play'},
-  ...['2','3','4','X'].map(edition=>({path:'rockman2/',edition,start:'#play'})),
+  ...['2','3','4','5','X'].map(edition=>({path:'rockman2/',edition,start:'#play'})),
   {path:'ninja/', start:'#play'}
 ];
 
