@@ -6,7 +6,7 @@ const base = new URL((process.env.ARCADE_URL || 'http://127.0.0.1:8000').replace
 const games = [
   {path:'', stage:'2-1', start:'#start'},
   {path:'rockman/', stage:'elec', start:'#play'},
-  ...['2','3','4','5','6','X'].map(edition=>({path:'rockman2/',edition,start:'#play'})),
+  ...['2','3','4','5','6','X','X2','X3','X4'].map(edition=>({path:'rockman2/',edition,start:'#play'})),
   {path:'ninja/', start:'#play'}
 ];
 
@@ -50,7 +50,8 @@ async function firstVisit(browser, {path, stage, edition, start}) {
     }
     await page.locator(start).click();
     if (path === 'ninja/') await page.locator('#fight').click();
-    if (edition) await page.locator('#stages button[data-id="stage1"]').click();
+    if (edition === 'X4') await page.locator(start).click();
+    if (edition && !edition.startsWith('X')) await page.locator('#stages button[data-id="stage1"]').click();
     await page.locator('#screen').waitFor();
     if (path === 'rockman/') assert.equal(await page.textContent('#mission'), '電力人');
     if(await page.locator('#story').count())await page.locator('#story-skip').click();

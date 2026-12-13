@@ -110,12 +110,23 @@ function checkStarRing(game,zones){
 }
 const failed=[];
 for(const id of ['2','3','4','5','6','X','X2','X3','X4']){
-  const {RingGame,RingZones,RingOrder,ringPilot,ringPassword,readPassword,RingId}=vm.runInNewContext(
-    source+'\n;({RingGame,RingZones,RingOrder,ringPilot,ringPassword,readPassword,RingId})',
+  const {RingGame,RingZones,RingOrder,RingIntro,ringPilot,ringPassword,readPassword,RingId}=vm.runInNewContext(
+    source+'\n;({RingGame,RingZones,RingOrder,RingIntro,ringPilot,ringPassword,readPassword,RingId})',
     {URLSearchParams,location:{search:'?game='+id}});
   assert.equal(RingId,id);
   assert.equal(new Set(RingOrder).size,RingZones.length);
   assert.equal(new Set(RingZones.slice(0,8).map(z=>z.effect)).size,8);
+  assert.equal(!!RingIntro,id.startsWith('X'));
+  if(RingIntro){
+    const {rows,movie}=require('./fc/x-scenes.cjs')[id];
+    assert.equal(rows.length,RingZones.length+1);
+    assert.equal(movie.length,8);
+    for(const [name,height] of [['world',rows.length*192],['story',(rows.length+4)*144]]){
+      const atlas=fs.readFileSync(path.join(__dirname,'../rockman2/'+name+id+'.png'));
+      assert.equal(atlas.readUInt32BE(16),512);
+      assert.equal(atlas.readUInt32BE(20),height);
+    }
+  }
   if(['2','3','4','5'].includes(id)){
     const atlas=fs.readFileSync(path.join(__dirname,'../rockman2/fc'+id+'.png'));
     assert.equal(atlas.readUInt32BE(16),512);
@@ -134,8 +145,9 @@ for(const id of ['2','3','4','5','6','X','X2','X3','X4']){
     game.invincible=mode==='invincible'; game.zero=mode==='zero';
     const wins=[];
     let duration=0,stars=0;
-    for(const zone of RingOrder){
+    for(const zone of RingIntro?[RingIntro,...RingOrder]:RingOrder){
       assert(game.start(zone.index,wins));
+      if(zone.intro)assert.equal(game.map.sceneChange,game.map.checkpoint.x);
       assert.equal(game.map.drops.filter(d=>d.kind==='star').length,3);
       for(let i=0;i<120*110;i++){
         game.step(tick,ringPilot(game));
@@ -146,11 +158,11 @@ for(const id of ['2','3','4','5','6','X','X2','X3','X4']){
       if(game.mode!=='clear'||game.stars.size!==3)failed.push([id,mode,zone.name,game.mode,game.stars.size,game.lives,Math.round(game.p.x),game.boss?.hp]);
       if(id==='5')assert(game.p.assist>0,'Star companion should be active');
       stars+=game.stars.size;
-      wins.push(zone.index);
+      if(!zone.intro)wins.push(zone.index);
       assert.deepEqual([...readPassword(ringPassword(wins))],wins.slice().sort((a,b)=>a-b));
       duration+=game.time;
     }
-    console.log(id,mode,wins.length,'stages',stars,'stars',Math.round(duration)+'s');
+    console.log(id,mode,wins.length+Number(!!RingIntro),'stages',stars,'stars',Math.round(duration)+'s');
   }
 }
 assert.deepEqual(failed,[]);

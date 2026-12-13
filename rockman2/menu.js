@@ -52,6 +52,7 @@ class RingMenu{
     }
     $('gate').onchange=()=>this.highlight(this.buttons.find(b=>b.gate),RingZones[Number($('gate').value)]);
     $('home').onclick=()=>this.back();
+    $('intro').onclick=()=>this.actions.start(RingIntro);
     $('play').onclick=()=>this.confirm();
     $('password').onclick=this.actions.password;
   }
@@ -62,6 +63,7 @@ class RingMenu{
     this.mode=view;this.el.dataset.view=view;
     this.el.setAttribute('aria-label',{title:'標題選單',players:'選擇戰鬥模式',stages:'選擇關卡'}[view]);
     $('home').hidden=view==='title';
+    $('intro').hidden=!RingX||view!=='stages';
     $('progress').textContent=wins.length+' / '+RingZones.length;
     $('meter').innerHTML=RingZones.map(z=>wins.includes(z.index)?'<i class="done"></i>':'<i></i>').join('');
     $('gate').replaceChildren();
@@ -70,10 +72,10 @@ class RingMenu{
       $('gate').add(new Option(z.name+(wins.includes(z.index)?' ✓':''),z.index));
     }
     if(view==='title'){
-      const start=()=>this.show(RingId==='X4'?'players':'stages');
+      const start=()=>RingId==='X4'?this.show('players'):this.actions.begin();
       if(RingId==='X4'){
         this.add([112,119,96,19],'GAME START',start);
-        this.add([112,139,96,19],'CONTINUE',()=>this.show('stages',this.actions.next()));
+        this.add([112,139,96,19],'CONTINUE',this.actions.begin);
         this.add([112,159,96,19],'OPTION',()=>$('settings').click());
       }else if(RingX){
         this.add([83,118,90,19],'GAME START',start);
@@ -86,7 +88,7 @@ class RingMenu{
     }else if(view==='players'){
       for(const [i,name] of ['X','ZERO'].entries()){
         this.add([6+i*156,42,150,156],name,()=>{
-          this.actions.role(i===1);this.show('stages');
+          this.actions.role(i===1);this.actions.begin();
         });
       }
     }else{
@@ -148,7 +150,7 @@ class RingMenu{
       if(!locked)detail.append(document.createElement('br'),'★ '+(record?.stars||0)+' / 3　'+
         (record?.best?'最佳 '+record.best.toFixed(1)+' 秒':record?.clear?'已通關':'尚無通關紀錄'));
     }else if(title){
-      line.innerHTML='<svg><use href="#bolt"/></svg>'+RingEpisode.skill;
+      line.innerHTML='<svg><use href="#bolt"/></svg>'+(this.actions.needsIntro()?'序關　'+RingIntro.name:RingEpisode.skill);
       detail.append(RingEpisode.hint);
     }else{
       line.textContent=button.getAttribute('aria-label');

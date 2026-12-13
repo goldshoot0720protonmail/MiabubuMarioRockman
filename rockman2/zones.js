@@ -114,6 +114,17 @@ function buildRoute(index,scene){
   if(stars.length<3)route.splice(2,0,'2*');
   return route;
 }
+// Keep the prologue outside the numbered slots used by powers, saves and passwords.
+const RingIntro=(()=>{
+  if(!RingX)return null;
+  const [name,boss,scene,style,route]={
+    X:['夜襲高速公路','霸法',4,2,'0 0r 0* 1h 1> 0+ 0f 1* 1r 0 0* 0+'],
+    X2:['荒漠兵工廠','巨型機械 CF-0',1,7,'0 0> 1* 1f 0r 0+ 1* 2h 1m 0* 0r 0+'],
+    X3:['獵人總部','巨型機甲瑪歐',3,6,'0 1f 2* 1r 0h 0+ 1r 1* 2f 1* 0h 0+'],
+    X4:['空中都市','巨龍機甲',6,3,'0 0f 1* 1> 2r 1+ 0* 0h 1m 2* 1f 0+']
+  }[RingId];
+  return {name,boss,scene,style,route:route.split(' '),index:-1,id:'intro',intro:true,weak:-1,color:'#6ee7ff'};
+})();
 const RingZones=(()=>{
   const {names,bosses,powers,scenes,styles,effects,forts,order}=RingEpisode;
   const colors=['#42d5ff','#ff794b','#63ee99','#ffc83e','#bf8fff','#22e4dc','#ff87bb','#a9ddff','#ff5473'];
@@ -131,6 +142,15 @@ const RingZones=(()=>{
   }
   const last=zones.at(-1);
   last.final=true;last.boss='暗星核心';
+  if(RingX){
+    const guards={
+      X:['機械蜘蛛','巨壁之眼','機械暴龍','西格瑪'],
+      X2:['巴雷恩','薩格斯','亞吉爾','再戰守衛','西格瑪病毒'],
+      X3:['合體守衛','霸法','多普拉博士','凱撒西格瑪'],
+      X4:['卡尼爾','達布魯','將軍','西格瑪']
+    }[RingId];
+    guards.forEach((boss,i)=>zones[8+i].boss=boss);
+  }
   return zones;
 })();
 const RingOrder=[...Array.from(RingEpisode.order,Number),...RingZones.slice(8).map(z=>z.index)].map(i=>RingZones[i]);
@@ -183,7 +203,7 @@ function ringMap(zone) {
   const arena=rooms?zone.route.length*512:x;
   // In the video Bubble dives after two drops and Crash reaches the
   // night sky on the seventh climb. Other stages change at the boss door.
-  let sceneChange=arena;
+  let sceneChange=zone.intro?checkpoint.x:arena;
   if(rooms&&(zone.index===0||zone.index===7)){
     const turn=zone.index===0?path.filter(f=>f.exit==='down')[1]:path.filter(f=>f.exit==='up')[6];
     sceneChange=turn.x+turn.w;

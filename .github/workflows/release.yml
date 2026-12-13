@@ -88,6 +88,13 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+      - name: 打包洛克人系列單檔網頁
+        run: |
+          node tools/build_rockman2.cjs
+          mkdir -p artifacts
+          cp build/喵布布洛克人系列.html artifacts/MiabubuRockman-Web.html
+
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
@@ -102,9 +109,14 @@ jobs:
             artifacts/*.zip
             artifacts/*.apk
             artifacts/*.ipa
+            artifacts/*.html
+          fail_on_unmatched_files: true
           generate_release_notes: true
           body: |
-            導航列可直接切換洛克人 2～6 和 X～X4。各版本內含離線遊戲。
+            洛克人 X～X4 新增四個可操作序關、影片取樣場景、繁中對話和結局。已有進度可在選關畫面按「重玩序關」。一至六代也加入劇情及通關對話。
+
+            WebView 版包含大冒險、洛克人、洛克人 2～6、X～X4 和忍者喵 2。
+            若只想玩洛克人 2～6 和 X～X4，請下載 `MiabubuRockman-Web.html`，用瀏覽器離線開啟。
 
             - macOS：解壓後把 `MiabubuArcade.app` 拖進「應用程式」。Apple Silicon 用 `arm64`、
               Intel 用 `x64`。首次開啟若被 Gatekeeper 擋下，請在 App 上按右鍵 →「打開」。

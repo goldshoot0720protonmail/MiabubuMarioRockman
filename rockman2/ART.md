@@ -165,3 +165,20 @@ Top row: blue alien space cat, orange rocket dolphin, green alien praying beetle
 #### guardiansX4.png
 
 Top row: sapphire armored griffin, red blazing salamander, mint winged horse. Middle row: fierce golden kirin with horn, violet three-headed dog, turquoise ice yeti. Bottom row: rose-colored unicorn, platinum eagle, a final villain crowned menacing obsidian and fire red two-headed hydra with wings and golden horns.
+
+## X 系列的序關和劇情
+
+四部通關影片共選用 189 個時間點。每篇從可遊玩的序關開始，中繼站切換背景並播放第二段對話。八位頭目都有出擊和通關台詞，接著依序挑戰要塞。過場使用影片畫格，戰鬥沿用喵布布角色和機甲。路線、碰撞和[繁中台詞](x-story.js)為本作編排。
+
+| 篇章 | 序關 | 影片取樣舉例 | 關數含序關 | 圖集 |
+| --- | --- | --- | ---: | --- |
+| X | 夜襲高速公路 | 04:54 霸法攔路、05:02 傑洛救援、54:30 山崖 | 13 | [關卡](worldX.png) · [過場](storyX.png) |
+| X2 | 荒漠兵工廠 | 02:31 巨型機械、03:20 通訊、56:10 夕陽 | 14 | [關卡](worldX2.png) · [過場](storyX2.png) |
+| X3 | 獵人總部 | 04:11 被俘、04:18 獲救、02:08:20 研究所廢墟 | 13 | [關卡](worldX3.png) · [過場](storyX3.png) |
+| X4 | 空中都市 | 00:28 巨龍、02:24 墜落現場、02:30 卡尼爾、50:31 返航 | 13 | [關卡](worldX4.png) · [過場](storyX4.png) |
+
+X3 的全路線影片有重複段落，取不同路線的畫面組合成一條劇情。X4 影片是艾克斯路線，ZERO 共用戰鬥場景，有另寫的序關、軍港通訊與結局。序關記錄獨立於原有密碼。
+
+[場景清單](../tools/fc/x-scenes.cjs)列出各畫格的秒數與可見區域。X～X3 按 256 × 224 取樣。X4 去除兩側黑邊後按 320 × 240 取樣。關卡圖集每列高 192 像素，開頭一列是序關。左右兩格各 256 × 144，下方 48 像素為地形。過場圖集每列左邊是行動畫面，右邊是出擊背景，最後四列放八張劇情畫面。
+
+重建時在專案根目錄執行 `node tools/fc/x-art.cjs X4 "/path/to/X4.mp4"`，依篇章替換代號及影片路徑。需要 Node.js 和 FFmpeg。影片不隨遊戲發佈。

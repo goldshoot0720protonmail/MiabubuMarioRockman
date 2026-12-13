@@ -53,6 +53,12 @@ async function check(browser){
       assert.equal(await state(),'players');
       await key('ArrowRight');await key('Enter');
     }
+    if(id.startsWith('X')){
+      assert.equal(await page.evaluate(()=>currentRun.zone.id),'intro');
+      await skip();await win();await click('#resume');
+      assert.equal(await text('#progress'),'0 / '+count);
+      assert(await page.locator('#intro').isVisible());
+    }
     assert.equal(await state(),'stages');
     assert.equal(await page.locator('#stages button').count(),9);
     assert.equal(await page.locator('#stages button[aria-disabled=true]').count(),1);
@@ -136,10 +142,11 @@ async function check(browser){
     await page.evaluate(i=>pad.buttons[i].pressed=true,i);await page.waitForTimeout(80);
     await page.evaluate(i=>pad.buttons[i].pressed=false,i);await page.waitForTimeout(65);
   }
-  await tap(0);assert.equal(await state(),'stages');
+  await tap(0);await skip();await win();await click('#resume');
+  assert.equal(await state(),'stages');
   await tap(15);await tap(0);await page.waitForSelector('#screen:visible');
   assert.equal(await page.evaluate(()=>currentRun.zone.index),1);
-  await tap(3);assert(await page.evaluate(()=>currentRun.p.recover>0));
+  await skip();await tap(3);assert(await page.evaluate(()=>currentRun.p.recover>0));
   for(const [width,height] of [[320,568],[375,812],[390,844],[568,320],[844,390],[768,1024],[1280,720]]){
     await page.setViewportSize({width,height});
     for(const toggle of ['#pilot','#guard'])assert(await page.locator(toggle).isVisible());

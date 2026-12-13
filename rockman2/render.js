@@ -22,7 +22,7 @@ class RingView{
   constructor(canvas,art){
     this.c=canvas.getContext('2d',{alpha:false});
     this.art=art;
-    this.fc=RingEpisode.world.startsWith('fc');
+    this.tiled=RingX||RingEpisode.world.startsWith('fc');
   }
   rect(x,y,w,h,color){
     this.c.fillStyle=color;this.c.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));
@@ -43,8 +43,8 @@ class RingView{
   }
   // A row contains the approach and the arena. Pan the distant scenery
   // independently, reflecting at the edges to keep the sky continuous.
-  fcBackdrop(g){
-    const c=this.c,atlas=this.art.worlds,sy=g.zone.index*192;
+  tiledBackdrop(g){
+    const c=this.c,atlas=this.art.worlds,sy=(g.zone.index+Number(RingX))*192;
     const scroll=Math.floor(g.cam*.18);
     const split=Math.round(g.map.sceneChange-g.cam);
     c.imageSmoothingEnabled=false;
@@ -68,7 +68,7 @@ class RingView{
     this.rect(0,0,640,360,shade);
   }
   backdrop(g){
-    if(this.fc)return this.fcBackdrop(g);
+    if(this.tiled)return this.tiledBackdrop(g);
     const c=this.c,z=g.zone,n=z.scene,t=g.time;
     const img=this.art.worlds,w=img.width/3,h=img.height/3;
     c.imageSmoothingEnabled=false;
@@ -96,9 +96,9 @@ class RingView{
       this.rect(x,y,j%3===0?3:1.5,2,n===1?'#ffcc61':'#fffaffad');
     }
   }
-  fcPlatform(g,f,y,floating){
+  tiledPlatform(g,f,y,floating){
     const c=this.c,atlas=this.art.worlds;
-    const sx=f.x>=g.map.sceneChange?256:0,sy=g.zone.index*192+144;
+    const sx=f.x>=g.map.sceneChange?256:0,sy=(g.zone.index+Number(RingX))*192+144;
     if(RingId==='2'&&!sx&&g.zone.index<=1)floating=true;
     const depth=floating?24:Math.max(32,370-y);
     c.save();
@@ -116,8 +116,8 @@ class RingView{
   platform(f,color,t,g){
     const c=this.c,{x,w}=f,y=Math.round(f.y),floating=f.thin||f.kind==='m'||f.kind==='v';
     const dark='#08152e';
-    if(this.fc){
-      this.fcPlatform(g,f,y,floating);
+    if(this.tiled){
+      this.tiledPlatform(g,f,y,floating);
     }else if(!floating){
       const depth=Math.max(190,360-y);
       this.rect(x+9,y+8,w-18,depth,dark);
@@ -137,7 +137,7 @@ class RingView{
         this.poly([x+dx+4,y+25,x+dx+12,y+25,x+dx+8,y+34+Math.sin(t*36)*3],'#80ffffbc');
       }
     }
-    if(!this.fc){
+    if(!this.tiled){
       this.rect(x,y,w,19,dark);this.rect(x+2,y+2,w-4,6,color);
       this.rect(x+2,y+1,w-4,2,'#e2ffff');this.rect(x+3,y+10,w-6,6,'#3a5274');
       for(let u=x+17;u<x+w-13;u+=34){
@@ -318,7 +318,7 @@ class RingView{
       c.imageSmoothingEnabled=true;
       if(b.timer<.34){c.strokeStyle='#ffed95';c.lineWidth=2;this.circle(0,0,56,'#ff451933');c.stroke();}
       const classic=RingId==='2'&&z.index<8;
-      const sprite=classic?z.index+Number(z.index>=4):z.final?8:z.index%8;
+      const sprite=classic?z.index+Number(z.index>=4):z.final||z.intro?8:z.index%8;
       const atlas=classic?this.art.classic:this.art.guardians;
       ringSprite(c,atlas,sprite,0,Math.sin(t*6)*2,z.index>=8?120:106);
       if(z.index>=8){

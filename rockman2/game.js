@@ -10,8 +10,9 @@ class RingGame {
     this.invincible=false;
   }
   start(index,clears=[]){
-    if(!RingZones[index] || !ringOpen(RingZones[index],clears))return false;
-    this.zone=RingZones[index];
+    const zone=index===-1?RingIntro:RingZones[index];
+    if(!zone||!ringOpen(zone,clears))return false;
+    this.zone=zone;
     this.unlocked=[0,...RingZones.slice(0,8).filter(z=>clears.includes(z.index)).map(z=>z.index+1)];
     this.armour=RingX?Math.floor((this.unlocked.length-1)/2):0;
     this.maxHp=20+this.armour*2;
@@ -61,7 +62,7 @@ class RingGame {
     this.savePoint=2;
     this.cam=this.map.arena;
     this.bolts=[];this.shots=[];
-    const hp=this.zone.final?86:index>=8?58+index%4*3:40+index*2;
+    const hp=this.zone.intro?30:this.zone.final?86:index>=8?58+index%4*3:40+index*2;
     this.boss={x:this.cam+516,y:245,hp,max:hp,age:0,cycle:0,timer:1.6,hit:0,face:-1};
     this.p.hp=Math.min(this.maxHp,this.p.hp+6);
     this.p.energy=100;
