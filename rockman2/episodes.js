@@ -4,7 +4,7 @@
 // Each guardian pilots its own mech. A victory unlocks the corresponding skill slot.
 const RingEditions={
   2:{
-    title:'星環救援',world:'worlds',skill:'雙重跳躍',hint:'空中再按一次跳躍，可以跳上藏有星星的平台。',
+    title:'星環救援',world:'worlds',skill:'雙重跳躍',hint:'空中再跳一次可收集星星。走到梯子前按 ↑ 攀爬，黃燈亮起時跳過光柱。',
     bosses:'泡泡人 空氣人 快速人 熱力人 木頭人 金屬人 閃光人 衝撞人',
     names:'珊瑚井 雲端航港 赤色快線 熔岩回廊 螢光林地 齒輪工場 極夜稜鏡 雷電高塔',
     powers:'波紋泡沫 風翼連射 疾速迴旋 熔核爆裂 森林屏障 合金穿透 閃光追蹤 星火散射',

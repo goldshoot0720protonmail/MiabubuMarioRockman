@@ -89,16 +89,17 @@ class RingView{
     }
   }
   platform(f,color,t){
-    const c=this.c,{x,w}=f,y=Math.round(f.y),floating=f.thin||f.kind==='m';
+    const c=this.c,{x,w}=f,y=Math.round(f.y),floating=f.thin||f.kind==='m'||f.kind==='v';
     const dark='#08152e';
     if(!floating){
-      this.rect(x+9,y+8,w-18,190,dark);
+      const depth=Math.max(190,360-y);
+      this.rect(x+9,y+8,w-18,depth,dark);
       for(let u=x+14;u<x+w-18;u+=46){
         const width=Math.min(42,x+w-u-13);
-        this.rect(u,y+18,width,170,'#1d3250');
-        this.rect(u+2,y+20,width-4,170,'#10223c');
+        this.rect(u,y+18,width,depth-20,'#1d3250');
+        this.rect(u+2,y+20,width-4,depth-20,'#10223c');
         if(width>28){
-          this.rect(u+6,y+30,5,146,'#30476b');
+          this.rect(u+6,y+30,5,depth-44,'#30476b');
           for(let v=0;v<4;v++)this.rect(u+17,y+33+v*7,width-22,3,v===1?color:'#203d5f');
           this.rect(u+4,y+77,width-9,4,'#080f2b');
         }
@@ -116,6 +117,44 @@ class RingView{
       this.rect(u+4,y+12,9,2,dark);
     }
     for(const u of [x+3,x+w-12]){this.rect(u,y+9,9,9,'#7e9db5');this.rect(u+3,y+12,3,3,dark);}
+    if(f.belt){
+      const step=Math.sign(f.belt);
+      this.rect(x+4,y+2,w-8,14,'#261e35');
+      for(let u=x+14+(t*f.belt%24+24)%24;u<x+w-10;u+=24){
+        const d=step*6;
+        this.poly([u-d,y+3,u,y+3,u+d,y+9,u,y+15,u-d,y+15,u,y+9],'#ffcf4d');
+      }
+    }
+    if(f.ladder){
+      const {x:cx,landing}=f.ladder;
+      const top=landing.y;
+      this.rect(cx-18,top,36,y-top,'#0a193ecc');
+      for(let v=y-14;v>top;v-=14){
+        this.rect(cx-16,v,32,6,'#b35518');
+        this.rect(cx-16,v,32,3,'#ffe184');
+      }
+      for(const dx of [-19,13]){
+        this.rect(cx+dx,top,6,y-top,'#15254b');
+        this.rect(cx+dx+1,top,3,y-top,'#f6ab45');
+      }
+      this.rect(cx-19,y-44,38,32,'#102145');
+      this.print('↑',cx,y-19,23,'#fff6b6','center');
+    }
+    if(f.kind==='v'){
+      for(let u=x+4;u<x+w-18;u+=22){
+        const drop=8+Math.sin(t*3+u)*3;
+        this.poly([u,y+10,u+22,y+10,u+17,y+23+drop,u+5,y+19],'#086758');
+        this.poly([u,y+6,u+22,y+6,u+13,y+19+drop,u+6,y+16],'#79dc63');
+      }
+    }
+    if(f.kind==='~'){
+      for(let j=0;j<10;j++){
+        const a=(t*1.3+j/10)%1;
+        c.globalAlpha=1-a;
+        this.circle(f.pad+Math.sin(j*37+a*5)*19,y-10-a*92,3+4*a,'#99fbff');
+      }
+      c.globalAlpha=1;
+    }
     if(f.pad){
       this.rect(f.pad-22,y-5,44,9,'#ffba21');
       for(let i=0;i<3;i++){
@@ -151,7 +190,7 @@ class RingView{
   }
   hero(g){
     const {p,time}=g,c=this.c;
-    const frame=!p.floor?3:p.flash>0?4:Math.abs(p.vx)>10?1+Math.floor(time*11)%2:0;
+    const frame=p.ladder?1+Math.floor(time*9)%2:!p.floor?3:p.flash>0?4:Math.abs(p.vx)>10?1+Math.floor(time*11)%2:0;
     c.save();c.translate(Math.round(p.x),Math.round(p.y));c.scale(p.face,1);
     if(p.floor){c.fillStyle='#11183070';c.beginPath();c.ellipse(0,0,21,3,0,0,7);c.fill();}
     if(p.iframes>0&&p.hp<g.maxHp&&Math.floor(p.iframes*15)%2)c.globalAlpha=.46;
@@ -198,6 +237,21 @@ class RingView{
     }
     for(const trap of g.map.traps){
       const {x,y}=trap;
+      if(trap.pulse){
+        if(x<g.cam-40||x>g.cam+680)continue;
+        const lamp=trap.active?'#ff395e':trap.warning?'#ffce45':'#6dfdef';
+        this.rect(x-14,y-7,46,13,'#101327');
+        this.rect(x-10,y-5,38,5,lamp);
+        if(trap.active){
+          this.rect(x-4,y-62,26,60,'#fd23585e');
+          this.rect(x,y-62,18,60,lamp);
+          this.rect(x+6,y-61,6,59,'#fff6c5');
+        }else if(trap.warning){
+          for(let i=0;i<6;i++)this.rect(x+7,y-12-i*10,4,6,lamp);
+          this.print('!',x+9,y-69,19,lamp,'center');
+        }
+        continue;
+      }
       for(let i=x;i<x+68;i+=14){
         this.poly([i-2,y,i+7,y-22,i+15,y],'#4d142e');
         this.poly([i,y,i+7,y-18,i+13,y],'#ff345a');

@@ -24,6 +24,8 @@ function ringPilot(game){
     return keys;
   }
   const f=p.floor;
+  if(p.ladder)return {up:true};
+  if(f?.ladder&&p.x>=f.ladder.x-15)return {up:true};
   // Stay inside the base platform (at least 192 px wide) while aiming for
   // the star. The ledge is 27 px below it, so save the second jump if clear.
   const star=map.drops.find(d=>d.kind==='star'&&!game.stars.has(d.x)&&Math.abs(d.x-p.x)<90);
@@ -49,6 +51,8 @@ function ringPilot(game){
     return keys;
   }
   const edge=f.x+f.w-p.x;
+  if(f.landing)return keys;
+  if(f.kind==='|'&&edge>215&&edge<232)keys.jumpPressed=true;
   if(f.thin){
     keys.jumpPressed=edge<20;
     return keys;

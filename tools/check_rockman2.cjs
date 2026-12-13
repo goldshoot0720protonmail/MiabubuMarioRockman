@@ -49,6 +49,54 @@ function checkMoves(id,game,pilot){
     assert(game.p.slash>0,'ZERO should resume slashing after a charged power');
   }
 }
+function checkStarRing(game,zones){
+  const dt=1/120;
+  function stand(index,kind){
+    game.start(index);
+    const f=game.map.path.find(f=>f.kind===kind);
+    Object.assign(game.p,{x:f.x+f.w/2,y:f.y,floor:f});
+    return f;
+  }
+  assert.equal(new Set(zones.map(z=>z.route.join(' '))).size,14);
+  for(const z of zones){
+    game.start(z.index,zones.slice(0,z.index).map(a=>a.index));
+    game.savePoint=1;
+    game.spawn();
+    assert.equal(game.p.x,game.map.checkpoint.x);
+    assert.equal(game.p.floor.kind,'+');
+  }
+  for(const dir of ['>','<']){
+    const f=stand(5,dir),x=game.p.x;
+    game.step(dt,{});
+    assert.equal(Math.sign(game.p.x-x),dir==='>'?1:-1);
+  }
+  const leaf=stand(4,'v');
+  game.step(dt,{});
+  assert(game.p.y>leaf.base);
+  game.step(dt,{jumpPressed:true});
+  game.step(dt,{});
+  game.step(dt,{});
+  assert.equal(leaf.y,leaf.base);
+  const shaft=stand(7,'l');
+  for(let i=0;i<100;i++)game.step(dt,{right:true});
+  assert(game.p.x<shaft.x+shaft.w);
+  game.step(dt,{up:true});
+  assert(game.p.ladder);
+  for(let i=0;i<160;i++)game.step(dt,{});
+  assert.equal(game.p.floor,shaft.ladder.landing);
+  assert.equal(game.p.y,shaft.ladder.landing.y);
+  stand(2,'|');
+  const gate=game.map.traps.find(t=>t.pulse);
+  game.p.iframes=0;
+  game.time=3.1-gate.phase;
+  game.step(dt,{});
+  assert(gate.warning&&!gate.active);
+  assert.equal(game.p.hp,game.maxHp);
+  game.time=3.5-gate.phase;
+  game.step(dt,{});
+  assert(gate.active&&!gate.warning);
+  assert.equal(game.p.hp,game.maxHp-3);
+}
 const failed=[];
 for(const id of ['2','3','4','5','6','X','X2','X3','X4']){
   const {RingGame,RingZones,RingOrder,ringPilot,ringPassword,readPassword,RingId}=vm.runInNewContext(
@@ -62,6 +110,7 @@ for(const id of ['2','3','4','5','6','X','X2','X3','X4']){
   assert.equal(game.start(9,[0,1,2,3,4,5,6,7]),false,'Gate sequence');
   assert.equal(readPassword(ringPassword([8])),null);
   checkMoves(id,new RingGame(),ringPilot);
+  if(id==='2')checkStarRing(new RingGame(),RingZones);
   for(const mode of id==='X4'?['normal','invincible','zero']:['normal','invincible']){
     game.invincible=mode==='invincible'; game.zero=mode==='zero';
     const wins=[];
@@ -74,6 +123,7 @@ for(const id of ['2','3','4','5','6','X','X2','X3','X4']){
         if(game.mode==='lost')game.spawn();
         if(game.mode!=='play')break;
       }
+      if(id==='2')assert.equal(game.lives,3,zone.name);
       if(game.mode!=='clear'||game.stars.size!==3)failed.push([id,mode,zone.name,game.mode,game.stars.size,game.lives,Math.round(game.p.x),game.boss?.hp]);
       if(id==='5')assert(game.p.assist>0,'Star companion should be active');
       stars+=game.stars.size;

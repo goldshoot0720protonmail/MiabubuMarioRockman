@@ -107,7 +107,15 @@ class RingGame {
         p.energy=Math.min(100,p.energy+25);
         this.burst(d.x,d.y,'#ffdf5d');this.sound('star');
       }
-      for(const t of this.map.traps)if(p.x>t.x-6&&p.x<t.x+t.w+6&&Math.abs(p.y-t.y)<17)this.hurt(3);
+      for(const t of this.map.traps){
+        if(t.pulse){
+          const phase=(this.time+t.phase)%2;
+          t.warning=phase>=.9&&phase<1.4;
+          t.active=phase>=1.4;
+          if(!t.active)continue;
+        }
+        if(p.x>t.x-6&&p.x<t.x+t.w+6&&Math.abs(p.y-t.y)<(t.pulse?62:17))this.hurt(3);
+      }
     }else this.guard(dt);
     if(this.mode!=='play')return;
     const melee=RingId==='X4'&&this.zero&&!this.power;
@@ -136,8 +144,10 @@ class RingGame {
   }
   move(dt,input){
     const p=this.p;
-    for(const f of this.map.path)if(f.kind==='m'){
-      f.y=f.base+29*Math.sin(this.time*2+f.phase);
+    for(const f of this.map.path){
+      if(f.kind==='m')f.y=f.base+29*Math.sin(this.time*2+f.phase);
+      else if(f.kind==='v')f.y=clampRing(f.y+dt*(p.floor===f?62:-86),f.base,f.base+62);
+      else continue;
       if(p.floor===f)p.y=f.y;
     }
     p.iframes-=dt;p.cool-=dt;p.shield-=dt;p.flash-=dt;
@@ -158,8 +168,34 @@ class RingGame {
     if(RingId==='6'&&!p.floor&&input.run&&p.fuel>0){
       p.fuel-=dt;p.vy=Math.max(-240,p.vy-1950*dt);
     }
+    const ladder=p.floor?.ladder;
+    if(ladder && input.up && !input.jumpPressed && Math.abs(ladder.x-p.x)<30){
+      p.ladder=ladder;p.floor=null;p.vx=0;p.vy=0;p.x=ladder.x;
+    }
+    if(p.ladder){
+      if(input.jumpPressed||(dir<0&&!input.up)){
+        p.ladder=null;p.jumps=2;
+      }else{
+        p.vx=0;p.vy=0;
+        p.y=Math.max(p.ladder.landing.y,p.y-154*dt);
+        if(p.y===p.ladder.landing.y){
+          p.floor=p.ladder.landing;
+          p.jumps=2;p.ladder=null;
+        }
+        return;
+      }
+    }
     const fromX=p.x;
-    p.x=clampRing(p.x+p.vx*dt,this.boss?this.map.arena+18:16,this.map.width-18);
+    p.x=clampRing(p.x+(p.vx+(p.floor?.belt||0))*dt,this.boss?this.map.arena+18:16,this.map.width-18);
+    // Keep the climber at the base of the shaft until they climb or jump up.
+    if(RingId==='2'&&!this.boss){
+      for(const f of this.map.path){
+        if(f.ladder&&fromX<f.x+f.w&&p.y>f.ladder.landing.y&&p.x>f.ladder.x+17){
+          p.x=f.ladder.x+17;
+          break;
+        }
+      }
+    }
     p.wall=0;
     if(RingX&&!p.floor&&p.y<375){
       // Catch the vertical faces of solid platforms, including the boss-room walls.

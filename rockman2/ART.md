@@ -8,6 +8,8 @@
 
 2～6 的建議挑戰順序參考影片章節。[二代](https://www.youtube.com/watch?v=NvCiNkcBYts)、[三代](https://www.youtube.com/watch?v=BxRR-SlLPfA)、[四代](https://www.youtube.com/watch?v=9XDMjfsIpic)、[五代](https://www.youtube.com/watch?v=xtvyB6ZuWwE)、[六代](https://www.youtube.com/watch?v=EPU-kBTX9FY)。
 
+二代《星環救援》的 14 條路線在 [zones.js](zones.js) 分關編排。影片章節中，雷電高塔對應的第六站與城堡第四段到頭目戰前各約 170 秒，城堡最後一段只有 32 秒。遊戲用多段爬梯、機關接力和短程決戰呈現這些長短差異，保留二段跳和每關三顆星的玩法。
+
 X 系列的選單布局參考使用者提供的畫面。遊戲不顯示原作截圖。對照連結為 [X](https://www.youtube.com/watch?v=uYBtawJRDug)、[X2 截圖所示網址](https://www.youtube.com/watch?v=4HW4scbQZXg)、[X3](https://www.youtube.com/watch?v=1GAIZ-woRvY)、[X4](https://www.youtube.com/watch?v=MuspQDD77bY)。遊戲沒有載入影片或影片音軌。
 
 ## 生成美術
